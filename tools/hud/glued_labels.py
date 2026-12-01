@@ -44,6 +44,14 @@ SPEC={
  'enUS':[(1,28,28,kan('体力',1)+word('HP')),(2,104,47,sp1(word('Stance'))+kan('気',1)+word('BP')),(3,192,48,word('Energy')+kan('霊')+word('MP'))],
  'ptBR':[(1,28,28,kan('体力',1)+word('HP')),(2,106,43,sp1(word('Prumo'))+kan('気',1)+word('BP')),(3,192,48,word('Energia',nogap=(5,),subs={0:'e4'})+kan('霊')+word('MP'))],
 }
+if '--kanji-first' in sys.argv:
+    SPEC={
+     'enUS':[(1,28,28,kan('体力',1)+word('HP')),(2,104,47,kan('気',1)+word('Stance')+word('BP')),(3,192,48,kan('霊')+word('Energy')+word('MP'))],
+     'ptBR':[(1,28,28,kan('体力',1)+word('HP')),(2,106,43,kan('気',1)+word('Prumo')+word('BP')),(3,192,48,kan('霊')+word('Energia',nogap=(5,),subs={0:'e4'})+word('MP'))],
+    }
+    # sigla glued to the word with a 1 px separator
+    for l in SPEC:
+        SPEC[l]=[(c,x,w,[(it,(1 if (c==2 and j+1<len(its) and its[j+1][0]==('g','B')) else g)) for j,(it,g) in enumerate(its)]) for c,x,w,its in SPEC[l]]
 def tile_bytes(px):
     out=bytearray(32)
     for r in range(8):
