@@ -44,7 +44,7 @@ SPEC={
  'enUS':[(1,28,28,kan('体力',1)+word('HP')),(2,104,47,sp1(word('Stance'))+kan('気',1)+word('BP')),(3,192,48,word('Energy')+kan('霊')+word('MP'))],
  'ptBR':[(1,28,28,kan('体力',1)+word('HP')),(2,106,43,sp1(word('Prumo'))+kan('気',1)+word('BP')),(3,192,48,word('Energia',nogap=(5,),subs={0:'e4'})+kan('霊')+word('MP'))],
 }
-if '--kanji-first' in sys.argv:
+if '--kanji-mid' not in sys.argv:  # default: kanji first
     SPEC={
      'enUS':[(1,28,28,kan('体力',1)+word('HP')),(2,104,47,kan('気',1)+word('Stance')+word('BP')),(3,192,48,kan('霊')+word('Energy')+word('MP'))],
      'ptBR':[(1,28,28,kan('体力',1)+word('HP')),(2,106,43,kan('気',1)+word('Prumo')+word('BP')),(3,192,48,kan('霊')+word('Energia',nogap=(5,),subs={0:'e4'})+word('MP'))],
