@@ -5,6 +5,8 @@ import numpy as np, sys
 from PIL import Image
 def dec(d):
     t=open(f'{d}/HUD/hud_tiles.bin','rb').read(); row=np.frombuffer(open(f'{d}/HUD/hud_row.bin','rb').read(),'<u2')
+    return dec_from(t,row)
+def dec_from(t,row):
     img=np.full((8,256),-1); 
     for c in range(32):
         k=(row[c]&0x3ff)-143
@@ -57,21 +59,30 @@ def render(img0,cols,word,kan,x0,gap=2):
         x+=len(g[0])+1
     return img,x-1
 def main(write):
-    cfg={'enUS':('Stance',range(13,18)),'ptBR':('Prumo',range(14,19))}
+    cfg={'enUS':('Stance',range(14,19)),'ptBR':('Prumo',range(14,19))}
     out={}
     for d,(word,cols) in cfg.items():
         img,row,t=dec(d)
+        row=row.copy(); blank=int(row[0])
+        old=[c for c in range(8,23) if int(row[c])!=blank]
+        if old!=list(cols):   # relocate blue tiles to the target columns
+            words=[row[c] for c in old]
+            for c in old: row[c]=blank
+            for c,wd in zip(cols,words): row[c]=wd
+            img,_,_=dec_from(t,row)
         # existing kanji (first blue run)
         kan=kanji('気')
         wpx=sum(len(GL[c][1][0]) for c in word)+len(word)-1
-        total=kan.shape[1]+2+wpx; x0=8*cols[0]+(40-total)//2
+        total=kan.shape[1]+2+wpx; x0=8*cols[0]
         new,end=render(img,cols,word,kan,x0)
         assert x0>=8*cols[0] and end<8*cols[-1]+8,(d,x0,end)
         t2=bytearray(t)
         for c in cols:
             k=(row[c]&0x3ff)-143; t2[k*32:k*32+32]=tile_bytes(new[:,c*8:c*8+8])
         out[d]=(new,bytes(t2),x0,end)
-        if write: open(f'{d}/HUD/hud_tiles.bin','wb').write(bytes(t2))
+        if write:
+            open(f'{d}/HUD/hud_tiles.bin','wb').write(bytes(t2))
+            open(f'{d}/HUD/hud_row.bin','wb').write(row.astype('<u2').tobytes())
         print(d,word,'x',x0,end,'centre',(x0+end)/2)
     # preview
     pal={1:(230,60,60),2:(80,200,230),3:(240,220,60),4:(10,10,30),-1:(10,10,30),0:(0,0,0)}
