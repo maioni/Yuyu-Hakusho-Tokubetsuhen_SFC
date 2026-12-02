@@ -80,13 +80,16 @@ def main(write):
         assert len(cols)<=16,(lang,cols)
         tiles=b''; row=[None]*32
         for k,c in enumerate(cols):
-            tiles+=tile_bytes(img[:,c*8:c*8+8]); row[c]=0x400|(143+k)
+            t=img[:,c*8:c*8+8].copy(); attr=0x400
+            if (t==3).any():          # yellow: palette 0, colour $0A (255,255,123); bg = palette-0 black ($07)
+                t[t==3]=10; t[t==4]=7; attr=0
+            tiles+=tile_bytes(t); row[c]=attr|(143+k)
         blank=143+len(cols); tiles+=tile_bytes(np.full((8,8),4)); row=[r if r is not None else 0x400|blank for r in row]
         tiles=tiles.ljust(17*32,b'\0')
         print(lang,len(cols),'cols',cols)
         if write:
             open(f'{lang}/HUD/hud_tiles.bin','wb').write(tiles); open(f'{lang}/HUD/hud_row.bin','wb').write(struct.pack('<32H',*row))
-        pal={1:(230,60,60),2:(80,200,230),3:(240,220,60),4:(10,10,30)}
+        pal={1:(255,40,41),2:(115,222,255),3:(255,255,123),4:(0,0,0)}
         a=np.array([[pal[int(v)] for v in r] for r in img],np.uint8); prev.append(np.kron(a,np.ones((6,6,1),np.uint8)))
     Image.fromarray(np.vstack([prev[0],np.zeros((12,1536,3),np.uint8),prev[1]])).save('/tmp/hud_preview2.png')
 main('--write' in sys.argv)
