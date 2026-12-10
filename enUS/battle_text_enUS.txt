@@ -275,7 +275,7 @@ Yūsuke 「Take this!」<end>
 
 #WRITE(Ptr, $1D59C)
 //幽助 ｢<$53><$20>霊<$15><$20>光<$32><$20>弾!!」<end>
-Yūsuke 「<$00><$20>Spiri<$0C><$20>t Ligh<$0D><$20>t Bullet!!」<end>
+Yūsuke 「<$00><$20>Spi<$0C><$20>rit W<$0D><$20>ave!!」<end>
 
 //POINTER #45 @ $1D59E - STRING #45 @ $1DD54
 
@@ -371,7 +371,7 @@ Kuwabara 「I am a tough one!!」<end>
 
 #WRITE(Ptr, $1D5BC)
 //桑原 ｢<$11><$20>剣よ!!」<end>
-Kuwabara 「<$08><$20>Sword, come!!」<end>
+Kuwabara 「<$08><$20>Sword, rise!!」<end>
 
 //POINTER #61 @ $1D5BE - STRING #61 @ $1DF50
 
@@ -575,7 +575,7 @@ Hiei 「<$02><$20>Evil Flame」<end>
 
 #WRITE(Ptr, $1D600)
 //<$D7><$10><$D7><$10><$D7><$10><$D7><$10> <$53><$20>霊<$D7><$10><$15><$20>光<$D7><$10><$32><$20>弾<end>
-             <$00><$20>Spiri<$0C><$20>t Light<$0D><$20> Bullet<end>
+                  <$00><$20>Spir<$0C><$20>it W<$0D><$20>ave<end>
 
 //POINTER #95 @ $1D602 - STRING #95 @ $1E382
 
@@ -824,7 +824,7 @@ Jin 「Here I come~!」<end>
 
 #WRITE(Ptr, $1D652)
 //陣 ｢<$22><$20>修<$4E><$20>羅<$2D><$20>旋<$47><$20>風<$11><$20>拳!!」<end>
-Jin 「<$23><$20>Asur<$24><$20>a Wh<$25><$20>irlw<$26><$20>ind <$08><$20>Fist!」<end>
+Jin 「<$23><$20>Shur<$24><$20>a Wh<$25><$20>irlw<$26><$20>ind <$08><$20>Fist!」<end>
 
 //POINTER #136 @ $1D654 - STRING #136 @ $1E83C
 
@@ -841,13 +841,13 @@ Jin 「<$49><$20>Double<$4A><$20> W<$25><$20>hirlw<$26><$20>ind <$08><$20>Fist!�
 
 #WRITE(Ptr, $1D658)
 //<$D7><$10><$D7><$10><$D7><$10><$D7><$10> <$22><$20>修<$4E><$20>羅<$36><$20>突<$47><$20>風<$12><$20>撃<end>
-Jin 「<$23><$20>Asura<$24><$20> Thr<$73><$20>ust G<$74><$20>ale St<$75><$20>rike」<end>
+Jin 「<$23><$20>Shura<$24><$20> Thr<$73><$20>ust G<$74><$20>ale St<$75><$20>rike」<end>
 
 //POINTER #139 @ $1D65A - STRING #139 @ $1E8A0
 
 #WRITE(Ptr, $1D65A)
 //陣 ｢<$22><$20>修<$4E><$20>羅<$54><$20>烈<$47><$20>風<$1F><$20>斬!!」<end>
-Jin 「<$23><$20>Asur<$24><$20>a Rag<$48><$20>ing W<$26><$20>ind S<$3F><$20>lash!」<end>
+Jin 「<$23><$20>Shur<$24><$20>a Rag<$48><$20>ing W<$26><$20>ind S<$3F><$20>lash!」<end>
 
 //POINTER #140 @ $1D65C - STRING #140 @ $1E8C2
 
@@ -961,7 +961,7 @@ Shishiwakamaru 「Hmph!」<end>
 
 #WRITE(Ptr, $1D680)
 //<$D7><$10><$D7><$10><$D7><$10><$D7><$10> <$57><$20>支<$58><$20>配<$59><$20>者<$5A><$20>機<$5B><$20>雷<end>
-               <$D5><$20>Mine<$D6><$20> of t<$D7><$20>he Rul<$D8><$20>er <$D9><$20>   <end>
+                    <$D5><$20>Ruler<$D6><$20> Min<$D7><$20>e      <$D8><$20>    <$D9><$20><end>
 
 //POINTER #159 @ $1D682 - STRING #159 @ $1EB34
 

@@ -7,6 +7,10 @@ Tag sugerida: `ptBR-vX.Y` / `enUS-vX.Y`; anexe o `.ips` correspondente (`ptBR/pa
 
 ## PT-BR
 
+### ptBR-v2.0 — `Yuyu_PTBR_v2.0.ips`
+- Nomes dos golpes unificados com a tradução de 1993 (v1.0): Onda Espiritual (antes Bala de Luz Espiritual), Espada, surja!, Grande Roda (antes Roda Demoníaca), Barreira de Vento Explosivo, Punho do Furacão/Golpe da Rajada/Corte do Vendaval **Shura** (antes Asura), Réquiem do Inferno (antes Canção do Inferno), 16 Cortes, Dança da Morte.
+- Numeração: v2.0 é a nova linha unificada dos dois jogos (substitui a série 8.x).
+
 ### ptBR-v8.2 — `Yuyu_PTBR_v8.2.ips`
 - Rótulos do HUD de luta refeitos com kanji + palavra + sigla: 体力HP · 気PrumoBP (体勢, postura/firmeza) · 霊EnergiaMP.
 
@@ -35,6 +39,10 @@ Tag sugerida: `ptBR-vX.Y` / `enUS-vX.Y`; anexe o `.ips` correspondente (`ptBR/pa
 ---
 
 ## English (EN-US)
+
+### enUS-v2.0 — `Yuyu_enUS_v2.0.ips`
+- Move names unified with the 1993 translation (v1.0): Spirit Wave (was Spirit Light Bullet), Sword, rise!, Ruler Mine (was Mine of the Ruler), Shura Whirlwind Fist / Shura Thrust Gale Strike / Shura Raging Wind Slash (was Asura).
+- Numbering: v2.0 is the new unified line for both games.
 
 ### enUS-v1.2 — `Yuyu_enUS_v1.2.ips`
 - Fight-HUD labels redone as kanji + word + abbreviation: 体力HP · 気StanceBP (体勢, posture) · 霊EnergyMP.
