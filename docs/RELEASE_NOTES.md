@@ -7,7 +7,7 @@ Tag sugerida: `ptBR-vX.Y` / `enUS-vX.Y`; anexe o `.ips` correspondente (`ptBR/pa
 
 ## PT-BR
 
-### ptBR-v2.6 — `Yuyu_PTBR_v2.6.ips` (patch único)
+### ptBR-v2.6 — `YuYuHakusho1994_ptBR_v2.6.ips` (patch único; mesmo conteúdo de `Yuyu_PTBR_v2.6.ips`, renomeado para seguir o padrão do 1993)
 - A partir daqui só existe o logo japonês original (sem variante de logo personalizado): conteúdo idêntico ao `Yuyu_PTBR_v2.5_LogoOriginal`. Subtítulo fino, linha de versão "PT-BR MAIONI-STONEBOAT", PRESS START serifado, J largo.
 
 ### ptBR-v2.5 — `Yuyu_PTBR_v2.5.ips` / `Yuyu_PTBR_v2.5_LogoOriginal.ips`
@@ -62,7 +62,7 @@ Tag sugerida: `ptBR-vX.Y` / `enUS-vX.Y`; anexe o `.ips` correspondente (`ptBR/pa
 
 ## English (EN-US)
 
-### enUS-v2.6 — `Yuyu_enUS_v2.6.ips` (single patch)
+### enUS-v2.6 — `YuYuHakusho1994_enUS_v2.6.ips` (single patch; same content as `Yuyu_enUS_v2.6.ips`, renamed to match the 1993 naming)
 - From now on only the original Japanese logo exists (no custom-logo variant): identical to `Yuyu_enUS_v2.5_LogoOriginal`.
 
 ### enUS-v2.5 — `Yuyu_enUS_v2.5.ips` / `Yuyu_enUS_v2.5_LogoOriginal.ips`
