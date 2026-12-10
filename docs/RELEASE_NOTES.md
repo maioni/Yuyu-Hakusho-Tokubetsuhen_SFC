@@ -7,6 +7,9 @@ Tag sugerida: `ptBR-vX.Y` / `enUS-vX.Y`; anexe o `.ips` correspondente (`ptBR/pa
 
 ## PT-BR
 
+### ptBR-v2.2 — `Yuyu_PTBR_v2.2.ips` / `Yuyu_PTBR_v2.2_LogoOriginal.ips`
+- `_LogoOriginal`: subtítulo completo "Yu Yu Hakusho - Relatório do Mundo Espiritual" (mesma fonte do v2.0). Sem espaço de tiles, a linha de crédito da tela foi removida nesta variante. A variante de logo personalizado é idêntica à v2.1.
+
 ### ptBR-v2.1 — `Yuyu_PTBR_v2.1.ips` (logo personalizado) e `Yuyu_PTBR_v2.1_LogoOriginal.ips` (logo japonês original)
 - Etiquetas de jogador: 1P/2P → **1J/2J** e COM → **CPU** (`ptBR/Narrator/preset2.bin`, `tools/plates/jogador.py`).
 - `_LogoOriginal`: título com o logo 幽遊白書 original; subtítulo "Relatório do Mundo Espiritual" no lugar do furigana, faixa "Edição Especial", copyright e PRESS START do jogo japonês (`tools/title/orig_logo.py`). Crédito na tela encurtado (sem espaço de tiles).
@@ -44,6 +47,9 @@ Tag sugerida: `ptBR-vX.Y` / `enUS-vX.Y`; anexe o `.ips` correspondente (`ptBR/pa
 ---
 
 ## English (EN-US)
+
+### enUS-v2.2 — `Yuyu_enUS_v2.2.ips` / `Yuyu_enUS_v2.2_LogoOriginal.ips`
+- `_LogoOriginal`: full subtitle "Yu Yu Hakusho - Ghost Files" (same font as v2.0); credit line shortened to "EN-US MAIONI-STONEBOAT". The custom-logo variant is identical to v2.1.
 
 ### enUS-v2.1 — `Yuyu_enUS_v2.1.ips` (custom logo, same as v2.0) and `Yuyu_enUS_v2.1_LogoOriginal.ips` (original Japanese logo)
 - `_LogoOriginal`: title with the original 幽遊白書 logo; "Ghost Files" subtitle in the furigana slot, "Special Edition" banner, translated copyright/version line and the original PRESS START (`tools/title/orig_logo.py`).

@@ -33,6 +33,33 @@ SUB={0:0,1:1,10:4}                                    # branco / contorno roxo (
 BAN={0:0,1:14,2:15,4:2,5:3,7:8,11:12,12:13,13:10,15:11} # paleta 0 do JP (mais proxima)
 COPY={0:0,1:1}
 VER={0:0,14:1,2:4,3:1}
+SUBT={'enUS':'Yu Yu Hakusho - Ghost Files','ptBR':'Yu Yu Hakusho - Relatório do Mundo Espiritual'}
+def subtitle():
+    # texto completo em Poppins Bold (mesma fonte do v2.0): branco com contorno roxo, nas linhas 1-2 (onde ficava o furigana)
+    from PIL import Image,ImageDraw,ImageFont
+    SS=8;t=SUBT[lang]
+    for size in range(13,6,-1):
+        f=ImageFont.truetype('/usr/share/fonts/truetype/google-fonts/Poppins-Bold.ttf',size*SS)
+        im=Image.new('L',(256*SS,16*SS),0);dd=ImageDraw.Draw(im);w=dd.textlength(t,font=f)
+        if w<=246*SS:break
+    dd.text(((256*SS-w)/2,12*SS),t,font=f,fill=255,anchor='ls')
+    m=[[v>120 for v in row] for row in __import__('numpy').array(im.resize((256,16),Image.BOX))]
+    g=[[0]*256 for _ in range(16)]
+    for y in range(16):
+        for x in range(256):
+            if m[y][x]:g[y][x]=1
+    for y in range(16):
+        for x in range(256):
+            if not m[y][x] and any(0<=y+dy<16 and 0<=x+dx<256 and m[y+dy][x+dx] for dx in(-1,0,1) for dy in(-1,0,1)):g[y][x]=4
+    for r_ in (0,1):
+        for c in range(32):
+            p=tuple(g[r_*8+y][c*8+x] for y in range(8) for x in range(8))
+            if not any(p):continue
+            if p not in GOT:
+                if not pool:raise SystemExit('faltam tiles subtitulo')
+                n=pool.pop(0);GOT[p]=n;js[n*32:n*32+32]=enc(p)
+            jm[(1+r_)*32+c]=0x400|GOT[p]
+    print('size',size,'w',w/SS)
 GOT={}
 def move(rows,dr,pal,cmap):
     got=GOT
@@ -46,11 +73,10 @@ def move(rows,dr,pal,cmap):
                 if not pool:raise SystemExit('faltam tiles %d %d'%(r_,len(got)))
                 n=pool.pop(0);got[p]=n;js[n*32:n*32+32]=enc(p)
             jm[(r_+dr)*32+c]=(e&0xC000)|(pal<<10)|got[p]
-move((1,2),0,1,SUB);move(range(12,16),1,0,BAN);move(range(21,25),1,1,COPY);print('spare antes da versao',len(pool))
-if lang=='enUS':move((26,),0,1,VER)
-else:                                                  # ptBR: sobram so ~11 tiles -> credito curto em fonte 3x5
+subtitle();move(range(12,16),1,0,BAN);move(range(21,25),1,1,COPY);print('spare antes da versao',len(pool))
+if len(pool)>=11:                                            # ptBR: sobram so ~11 tiles -> credito curto em fonte 3x5
     import json;F=json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'font3x5.json')))
-    T='PT-BR MAIONI-STONEBOAT';bm=[[0]*88 for _ in range(8)]
+    T=('EN-US' if lang=='enUS' else 'PT-BR')+' MAIONI-STONEBOAT';bm=[[0]*88 for _ in range(8)]
     for i,ch in enumerate(T):
         if ch==' ':continue
         for y,row in enumerate(F[ch]):
