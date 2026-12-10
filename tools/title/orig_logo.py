@@ -34,23 +34,30 @@ BAN={0:0,1:14,2:15,4:2,5:3,7:8,11:12,12:13,13:10,15:11} # paleta 0 do JP (mais p
 COPY={0:0,1:1}
 VER={0:0,14:1,2:4,3:1}
 SUBT={'enUS':'Yu Yu Hakusho - Ghost Files','ptBR':'Yu Yu Hakusho - Relatório do Mundo Espiritual'}
+# fonte de pixel fina (tracos de 1 px) no estilo do furigana JP: (linha_topo, [linhas]); capitais/ascendentes 6 linhas, altura-x 4
+FN={'Y':(0,["101","101","010","010","010","010"]),'H':(0,["101","101","111","101","101","101"]),'G':(0,["011","100","100","101","101","011"]),
+ 'F':(0,["111","100","110","100","100","100"]),'R':(0,["110","101","101","110","101","101"]),'E':(0,["111","100","110","100","100","111"]),
+ 'M':(0,["10001","11011","10101","10001","10001","10001"]),
+ 'a':(2,["011","001","101","011"]),'e':(2,["011","111","100","011"]),'o':(2,["010","101","101","010"]),'u':(2,["101","101","101","011"]),
+ 's':(2,["011","100","001","110"]),'h':(0,["100","100","110","101","101","101"]),'k':(0,["100","100","101","110","101","101"]),
+ 't':(1,["010","111","010","010","011"]),'i':(0,["1","","1","1","1","1"]),'l':(0,["1"]*6),'r':(2,["011","100","100","100"]),
+ 'd':(0,["001","001","011","101","101","011"]),'n':(2,["110","101","101","101"]),'p':(2,["110","101","101","110","100","100"]),
+ 'ó':(0,["001","010","010","101","101","010"]),'-':(3,["111"]),' ':(0,[""]*0)}
 def subtitle():
-    # texto completo em Poppins Bold (mesma fonte do v2.0): branco com contorno roxo, nas linhas 1-2 (onde ficava o furigana)
-    from PIL import Image,ImageDraw,ImageFont
-    SS=8;t=SUBT[lang]
-    for size in range(13,6,-1):
-        f=ImageFont.truetype('/usr/share/fonts/truetype/google-fonts/Poppins-Bold.ttf',size*SS)
-        im=Image.new('L',(256*SS,16*SS),0);dd=ImageDraw.Draw(im);w=dd.textlength(t,font=f)
-        if w<=246*SS:break
-    dd.text(((256*SS-w)/2,12*SS),t,font=f,fill=255,anchor='ls')
-    m=[[v>120 for v in row] for row in __import__('numpy').array(im.resize((256,16),Image.BOX))]
+    t=SUBT[lang];cols=[];x=0
+    for ch in t:
+        top,rows=FN[ch];w=max((len(r) for r in rows),default=3);cols.append((x,top,rows));x+=w+1
+    W=x-1;ox=(256-W)//2;oy=4
+    m=set()
+    for x0,top,rows in cols:
+        for r,row in enumerate(rows):
+            for c,v in enumerate(row):
+                if v=='1':m.add((ox+x0+c,oy+1+top+r))
     g=[[0]*256 for _ in range(16)]
+    for (x,y) in m:g[y][x]=1
     for y in range(16):
         for x in range(256):
-            if m[y][x]:g[y][x]=1
-    for y in range(16):
-        for x in range(256):
-            if not m[y][x] and any(0<=y+dy<16 and 0<=x+dx<256 and m[y+dy][x+dx] for dx in(-1,0,1) for dy in(-1,0,1)):g[y][x]=4
+            if (x,y) not in m and any((x+dx,y+dy) in m for dx in(-1,0,1) for dy in(-1,0,1)):g[y][x]=4
     for r_ in (0,1):
         for c in range(32):
             p=tuple(g[r_*8+y][c*8+x] for y in range(8) for x in range(8))
@@ -59,7 +66,7 @@ def subtitle():
                 if not pool:raise SystemExit('faltam tiles subtitulo')
                 n=pool.pop(0);GOT[p]=n;js[n*32:n*32+32]=enc(p)
             jm[(1+r_)*32+c]=0x400|GOT[p]
-    print('size',size,'w',w/SS)
+    print('subtitulo largura',W)
 GOT={}
 def move(rows,dr,pal,cmap):
     got=GOT

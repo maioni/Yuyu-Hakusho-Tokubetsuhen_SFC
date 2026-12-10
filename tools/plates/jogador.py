@@ -2,7 +2,7 @@
 """ptBR: etiquetas 1P/2P (Narrator/preset2.bin, tiles 0-3 e 4-7, linhas 0-1) viram 1J/2J: troca o 'P' por um 'J' no mesmo estilo
 (contorno 1, corpo 5). uso: jogador.py <arquivo preset2.bin> [preview.png]"""
 import sys
-J=["..xxxxxx.",".....xx..",".....xx..",".....xx..",".....xx..",".....xx..",".....xx..",".....xx..","xx...xx..","xxx.xxx..",".xxxxxx..","..xxxx..."]
+J=["xxxxxxxx","xxxxxxxx",".....xx.",".....xx.",".....xx.",".....xx.",".....xx.",".....xx.","xx...xx.","xx...xx.","xxxxxxx.",".xxxxx.."]
 d=bytearray(open(sys.argv[1],'rb').read())
 def tp(x,y):return (y//8)*16+x//8,(y%8)*2,7-x%8
 def get(x,y):

@@ -7,6 +7,11 @@ Tag sugerida: `ptBR-vX.Y` / `enUS-vX.Y`; anexe o `.ips` correspondente (`ptBR/pa
 
 ## PT-BR
 
+### ptBR-v2.3 — `Yuyu_PTBR_v2.3.ips` / `Yuyu_PTBR_v2.3_LogoOriginal.ips`
+- PRESSIONE START redesenhado no estilo serifado fino do original japonês (antes: sans grosso com sombra) — `tools/title/pressstart.py`. Na `_LogoOriginal` continua o PRESS START do JP.
+- `_LogoOriginal`: subtítulo em fonte de pixel fina (traço de 1 px, branco com contorno roxo), no estilo do furigana japonês.
+- Etiqueta "J" (1J/2J) com a barra de cima na largura das letras de CPU.
+
 ### ptBR-v2.2 — `Yuyu_PTBR_v2.2.ips` / `Yuyu_PTBR_v2.2_LogoOriginal.ips`
 - `_LogoOriginal`: subtítulo completo "Yu Yu Hakusho - Relatório do Mundo Espiritual" (mesma fonte do v2.0). Sem espaço de tiles, a linha de crédito da tela foi removida nesta variante. A variante de logo personalizado é idêntica à v2.1.
 
