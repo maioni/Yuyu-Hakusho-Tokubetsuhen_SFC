@@ -7,6 +7,9 @@ Tag sugerida: `ptBR-vX.Y` / `enUS-vX.Y`; anexe o `.ips` correspondente (`ptBR/pa
 
 ## PT-BR
 
+### ptBR-v2.6 — `Yuyu_PTBR_v2.6.ips` (patch único)
+- A partir daqui só existe o logo japonês original (sem variante de logo personalizado): conteúdo idêntico ao `Yuyu_PTBR_v2.5_LogoOriginal`. Subtítulo fino, linha de versão "PT-BR MAIONI-STONEBOAT", PRESS START serifado, J largo.
+
 ### ptBR-v2.5 — `Yuyu_PTBR_v2.5.ips` / `Yuyu_PTBR_v2.5_LogoOriginal.ips`
 - Logo personalizado: a linha de versão de baixo agora é branca com contorno roxo (antes verde), como na `_LogoOriginal`. A `_LogoOriginal` é visualmente igual à v2.4.
 
@@ -58,6 +61,9 @@ Tag sugerida: `ptBR-vX.Y` / `enUS-vX.Y`; anexe o `.ips` correspondente (`ptBR/pa
 ---
 
 ## English (EN-US)
+
+### enUS-v2.6 — `Yuyu_enUS_v2.6.ips` (single patch)
+- From now on only the original Japanese logo exists (no custom-logo variant): identical to `Yuyu_enUS_v2.5_LogoOriginal`.
 
 ### enUS-v2.5 — `Yuyu_enUS_v2.5.ips` / `Yuyu_enUS_v2.5_LogoOriginal.ips`
 - Custom logo: the bottom version line is now white with a purple outline (was green), like `_LogoOriginal`. `_LogoOriginal` looks the same as v2.4.
