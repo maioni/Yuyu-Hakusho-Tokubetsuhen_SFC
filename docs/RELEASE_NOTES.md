@@ -7,6 +7,11 @@ Tag sugerida: `ptBR-vX.Y` / `enUS-vX.Y`; anexe o `.ips` correspondente (`ptBR/pa
 
 ## PT-BR
 
+### ptBR-v2.1 — `Yuyu_PTBR_v2.1.ips` (logo personalizado) e `Yuyu_PTBR_v2.1_LogoOriginal.ips` (logo japonês original)
+- Etiquetas de jogador: 1P/2P → **1J/2J** e COM → **CPU** (`ptBR/Narrator/preset2.bin`, `tools/plates/jogador.py`).
+- `_LogoOriginal`: título com o logo 幽遊白書 original; subtítulo "Relatório do Mundo Espiritual" no lugar do furigana, faixa "Edição Especial", copyright e PRESS START do jogo japonês (`tools/title/orig_logo.py`). Crédito na tela encurtado (sem espaço de tiles).
+- Pendente: placas "1P vs COM / 1P vs 2P" da tela de tipo de combate (gráfico comprimido, ainda não localizado).
+
 ### ptBR-v2.0 — `Yuyu_PTBR_v2.0.ips`
 - Nomes dos golpes unificados com a tradução de 1993 (v1.0): Onda Espiritual (antes Bala de Luz Espiritual), Espada, surja!, Grande Roda (antes Roda Demoníaca), Barreira de Vento Explosivo, Punho do Furacão/Golpe da Rajada/Corte do Vendaval **Shura** (antes Asura), Réquiem do Inferno (antes Canção do Inferno), 16 Cortes, Dança da Morte.
 - Numeração: v2.0 é a nova linha unificada dos dois jogos (substitui a série 8.x).
