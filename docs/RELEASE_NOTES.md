@@ -45,6 +45,9 @@ Tag sugerida: `ptBR-vX.Y` / `enUS-vX.Y`; anexe o `.ips` correspondente (`ptBR/pa
 
 ## English (EN-US)
 
+### enUS-v2.1 — `Yuyu_enUS_v2.1.ips` (custom logo, same as v2.0) and `Yuyu_enUS_v2.1_LogoOriginal.ips` (original Japanese logo)
+- `_LogoOriginal`: title with the original 幽遊白書 logo; "Ghost Files" subtitle in the furigana slot, "Special Edition" banner, translated copyright/version line and the original PRESS START (`tools/title/orig_logo.py`).
+
 ### enUS-v2.0 — `Yuyu_enUS_v2.0.ips`
 - Move names unified with the 1993 translation (v1.0): Spirit Wave (was Spirit Light Bullet), Sword, rise!, Ruler Mine (was Mine of the Ruler), Shura Whirlwind Fist / Shura Thrust Gale Strike / Shura Raging Wind Slash (was Asura).
 - Numbering: v2.0 is the new unified line for both games.
