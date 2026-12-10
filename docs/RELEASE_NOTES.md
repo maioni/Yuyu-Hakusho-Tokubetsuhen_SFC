@@ -7,6 +7,9 @@ Tag sugerida: `ptBR-vX.Y` / `enUS-vX.Y`; anexe o `.ips` correspondente (`ptBR/pa
 
 ## PT-BR
 
+### ptBR-v2.5 — `Yuyu_PTBR_v2.5.ips` / `Yuyu_PTBR_v2.5_LogoOriginal.ips`
+- Logo personalizado: a linha de versão de baixo agora é branca com contorno roxo (antes verde), como na `_LogoOriginal`. A `_LogoOriginal` é visualmente igual à v2.4.
+
 ### ptBR-v2.4 — `Yuyu_PTBR_v2.4.ips` / `Yuyu_PTBR_v2.4_LogoOriginal.ips`
 - Logo personalizado: subtítulo de cima ("Relatório do Mundo Espiritual") na mesma fonte de pixel fina da `_LogoOriginal`, e linha de versão de baixo no formato curto "PT-BR MAIONI-STONEBOAT" (`tools/title/toptext.py`). A `_LogoOriginal` é visualmente igual à v2.3.
 
@@ -55,6 +58,9 @@ Tag sugerida: `ptBR-vX.Y` / `enUS-vX.Y`; anexe o `.ips` correspondente (`ptBR/pa
 ---
 
 ## English (EN-US)
+
+### enUS-v2.5 — `Yuyu_enUS_v2.5.ips` / `Yuyu_enUS_v2.5_LogoOriginal.ips`
+- Custom logo: the bottom version line is now white with a purple outline (was green), like `_LogoOriginal`. `_LogoOriginal` looks the same as v2.4.
 
 ### enUS-v2.4 — `Yuyu_enUS_v2.4.ips` / `Yuyu_enUS_v2.4_LogoOriginal.ips`
 - Custom logo: top subtitle ("Ghost Files") in the same thin pixel font as `_LogoOriginal`, and the bottom version line in the short "EN-US MAIONI-STONEBOAT" format (`tools/title/toptext.py`). `_LogoOriginal` looks the same as v2.3.

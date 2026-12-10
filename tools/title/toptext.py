@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Titulo v2.x (logo personalizado): subtitulo de cima em fonte de pixel fina (como o LogoOriginal) e linha de versao de baixo
 no mesmo formato curto do LogoOriginal ('EN-US MAIONI-STONEBOAT' / 'PT-BR MAIONI-STONEBOAT', fonte 3x5).
-uso: toptext.py <rom_v2_in> <rom_out> <enUS|ptBR>   (cores de cada paleta ficam: subtitulo 1/10, versao 14/2)"""
+uso: toptext.py <rom_v2_in> <rom_out> <enUS|ptBR>   (cores de cada paleta ficam: subtitulo e versao 1/10 = branco com contorno roxo)"""
 import sys,os,struct,json
 sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 from pixfont import FN
@@ -36,10 +36,10 @@ for i,ch in enumerate(T):
     for yy,row in enumerate(F[ch]):
         for xx,v in enumerate(row):
             if v=='1':mv.add((vx+i*4+xx,210+yy))
-for (x,y) in mv:img[y,x]=14
+for (x,y) in mv:img[y,x]=1
 for y in range(208,216):
     for x in range(256):
-        if (x,y) not in mv and any((x+dx,y+dy) in mv for dx in(-1,0,1) for dy in(-1,0,1)):img[y,x]=2
+        if (x,y) not in mv and any((x+dx,y+dy) in mv for dx in(-1,0,1) for dy in(-1,0,1)):img[y,x]=10
 cells=[rr*32+c for rr in (0,1,2,26) for c in range(32)];cs=set(cells)
 outside={e&0x3ff for i,e in enumerate(nm) if i not in cs and e&0x3ff}
 attrs={}
