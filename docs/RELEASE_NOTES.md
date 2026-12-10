@@ -8,7 +8,7 @@ Tag sugerida: `ptBR-vX.Y` / `enUS-vX.Y`; anexe o `.ips` correspondente (`ptBR/pa
 ## PT-BR
 
 ### ptBR-v2.4 — `Yuyu_PTBR_v2.4.ips` / `Yuyu_PTBR_v2.4_LogoOriginal.ips`
-- Logo personalizado: subtítulo de cima ("Relatório do Mundo Espiritual") na mesma fonte de pixel fina da `_LogoOriginal`, e linha de versão de baixo no formato curto "PT-BR MAIONI-STONEBOAT" (`tools/title/toptext.py`). A `_LogoOriginal` é idêntica à v2.3.
+- Logo personalizado: subtítulo de cima ("Relatório do Mundo Espiritual") na mesma fonte de pixel fina da `_LogoOriginal`, e linha de versão de baixo no formato curto "PT-BR MAIONI-STONEBOAT" (`tools/title/toptext.py`). A `_LogoOriginal` é visualmente igual à v2.3.
 
 ### ptBR-v2.3 — `Yuyu_PTBR_v2.3.ips` / `Yuyu_PTBR_v2.3_LogoOriginal.ips`
 - PRESSIONE START redesenhado no estilo serifado fino do original japonês (antes: sans grosso com sombra) — `tools/title/pressstart.py`. Na `_LogoOriginal` continua o PRESS START do JP.
@@ -57,7 +57,7 @@ Tag sugerida: `ptBR-vX.Y` / `enUS-vX.Y`; anexe o `.ips` correspondente (`ptBR/pa
 ## English (EN-US)
 
 ### enUS-v2.4 — `Yuyu_enUS_v2.4.ips` / `Yuyu_enUS_v2.4_LogoOriginal.ips`
-- Custom logo: top subtitle ("Ghost Files") in the same thin pixel font as `_LogoOriginal`, and the bottom version line in the short "EN-US MAIONI-STONEBOAT" format (`tools/title/toptext.py`). `_LogoOriginal` is identical to v2.3.
+- Custom logo: top subtitle ("Ghost Files") in the same thin pixel font as `_LogoOriginal`, and the bottom version line in the short "EN-US MAIONI-STONEBOAT" format (`tools/title/toptext.py`). `_LogoOriginal` looks the same as v2.3.
 
 ### enUS-v2.3 — `Yuyu_enUS_v2.3.ips` / `Yuyu_enUS_v2.3_LogoOriginal.ips`
 - PRESS START redrawn in the thin slab-serif style of the Japanese original (`tools/title/pressstart.py`).
