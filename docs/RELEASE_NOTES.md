@@ -53,6 +53,10 @@ Tag sugerida: `ptBR-vX.Y` / `enUS-vX.Y`; anexe o `.ips` correspondente (`ptBR/pa
 
 ## English (EN-US)
 
+### enUS-v2.3 — `Yuyu_enUS_v2.3.ips` / `Yuyu_enUS_v2.3_LogoOriginal.ips`
+- PRESS START redrawn in the thin slab-serif style of the Japanese original (`tools/title/pressstart.py`).
+- `_LogoOriginal`: subtitle in a thin pixel font (1 px strokes), in the style of the Japanese furigana.
+
 ### enUS-v2.2 — `Yuyu_enUS_v2.2.ips` / `Yuyu_enUS_v2.2_LogoOriginal.ips`
 - `_LogoOriginal`: full subtitle "Yu Yu Hakusho - Ghost Files" (same font as v2.0); credit line shortened to "EN-US MAIONI-STONEBOAT". The custom-logo variant is identical to v2.1.
 
