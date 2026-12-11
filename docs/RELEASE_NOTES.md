@@ -7,6 +7,9 @@ Tag sugerida: `ptBR-vX.Y` / `enUS-vX.Y`; anexe o `.ips` correspondente (`ptBR/pa
 
 ## PT-BR
 
+### ptBR-v2.18 — `YuYuHakusho1994_ptBR_v2.18.ips`
+- Placas do tipo de combate: base dos J, do P de "CPU" e do "2" (placa 2J) com uma linha a mais, alinhada à base do C (retoque do Daniel).
+
 ### ptBR-v2.17 — `YuYuHakusho1994_ptBR_v2.17.ips`
 - Placa "1J vs 2J": contorno escuro nas pontas da barra superior dos dois J (como na placa do CPU).
 
