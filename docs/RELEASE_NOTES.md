@@ -7,6 +7,9 @@ Tag sugerida: `ptBR-vX.Y` / `enUS-vX.Y`; anexe o `.ips` correspondente (`ptBR/pa
 
 ## PT-BR
 
+### ptBR-v2.12 — `YuYuHakusho1994_ptBR_v2.12.ips`
+- Crédito "PT-BR MAIONI" centralizado e sem corte do contorno à esquerda (mesmo conteúdo visual do v2.11 no resto).
+
 ### ptBR-v2.11 — `YuYuHakusho1994_ptBR_v2.11.ips`
 - Placa "EDIÇÃO ESPECIAL": letras 1 px mais grossas. Crédito do rodapé uma linha mais abaixo, fora da área do "NAMCO". Continua só "PT-BR MAIONI" (faltam tiles para o crédito completo).
 
@@ -77,6 +80,9 @@ Tag sugerida: `ptBR-vX.Y` / `enUS-vX.Y`; anexe o `.ips` correspondente (`ptBR/pa
 ---
 
 ## English (EN-US)
+
+### enUS-v2.12 — `YuYuHakusho1994_enUS_v2.12.ips`
+- Crédito "EN-US MAIONI-2026 STONEBOAT-2017-2025" centralizado e sem corte do contorno à esquerda.
 
 ### enUS-v2.11 — `YuYuHakusho1994_enUS_v2.11.ips`
 - Placa "SPECIAL EDITION": letras 1 px mais grossas. Crédito do rodapé abaixo da linha NAMCO: "EN-US MAIONI-2026 STONEBOAT-2017-2025".

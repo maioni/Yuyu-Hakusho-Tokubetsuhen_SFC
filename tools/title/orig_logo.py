@@ -320,18 +320,24 @@ subtitle();banner();movec(range(21,25),1,1,COPY,[(0,min((-1,0,1,2,3),key=lambda 
 if lang=='ptBR':pressione()
 if len(pool)>=6:                                             # credito em fonte 3x5; com poucos tiles livres (ptBR, apos PRESSIONE) so 'PT-BR MAIONI'
     import json;F=json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'font3x5.json')))
-    T=('EN-US' if lang=='enUS' else 'PT-BR')+(' MAIONI-2026 STONEBOAT-2017-2025' if len(pool)>=19 else ' MAIONI');NT=(len(T)*4+7)//8;bm=[[0]*(NT*8) for _ in range(8)]
+    T=('EN-US' if lang=='enUS' else 'PT-BR')+(' MAIONI-2026 STONEBOAT-2017-2025' if len(pool)>=20 else ' MAIONI');TW_=len(T)*4-1
+    NT=(TW_+2+7)//8
+    while True:                                          # tiles suficientes p/ centralizar o texto em x=128 com 1 px de borda p/ o contorno
+        c0=(32-NT)//2;ox=round(128-TW_/2)-c0*8
+        if ox>=1 and ox+TW_+1<=NT*8:break
+        NT+=1
+    bm=[[0]*(NT*8) for _ in range(8)]
     for i,ch in enumerate(T):
         if ch==' ':continue
         for y,row in enumerate(F[ch]):
             for x,v in enumerate(row):
-                if v=='1':bm[1+y][i*4+x]=1
+                if v=='1':bm[1+y][ox+i*4+x]=1
     full=[[1 if bm[y][x] else 0 for x in range(NT*8)] for y in range(8)]
     for y in range(8):
         for x in range(NT*8):
             if not bm[y][x] and any(0<=y+dy<8 and 0<=x+dx<NT*8 and bm[y+dy][x+dx] for dx in(-1,0,1) for dy in(-1,0,1)):full[y][x]=4
     for t in range(NT):
-        p=[full[y][t*8+x] for y in range(8) for x in range(8)];n=pool.pop(0);js[n*32:n*32+32]=enc(p);jm[27*32+(32-NT)//2+t]=0x400|n
+        p=[full[y][t*8+x] for y in range(8) for x in range(8)];n=pool.pop(0);js[n*32:n*32+32]=enc(p);jm[27*32+c0+t]=0x400|n
 print('tiles livres no pool',len(pool))
 r[0x50A3:0x562B]=JP[0x50A3:0x562B]
 base=0x318140;assert not any(r[base:base+0x7ec0]),'area ocupada'
