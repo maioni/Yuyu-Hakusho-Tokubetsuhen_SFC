@@ -7,6 +7,9 @@ Tag sugerida: `ptBR-vX.Y` / `enUS-vX.Y`; anexe o `.ips` correspondente (`ptBR/pa
 
 ## PT-BR
 
+### ptBR-v2.16 — `YuYuHakusho1994_ptBR_v2.16.ips`
+- Placa "2J": faltava 1 pixel de contorno à direita do segundo J (2 px de altura).
+
 ### ptBR-v2.15 — `YuYuHakusho1994_ptBR_v2.15.ips`
 - Placas do tipo de combate com os retoques do Daniel sobre a v2.14: cantos sombreados do J, contorno do J na barra superior, fundo da arte ao redor do J, haste do P de "CPU" fechada e sombreado interno do P/U.
 
