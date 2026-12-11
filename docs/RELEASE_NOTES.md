@@ -7,6 +7,9 @@ Tag sugerida: `ptBR-vX.Y` / `enUS-vX.Y`; anexe o `.ips` correspondente (`ptBR/pa
 
 ## PT-BR
 
+### ptBR-v2.22 — `YuYuHakusho1994_ptBR_v2.22.ips`
+- Banner "EDIÇÃO ESPECIAL" com o texto da v2.7 (cores e sombra originais, sem esticar) sobre a placa do JP, com o brilho branco na base dourada acompanhando as letras (`orig_logo.py ... v27`). Base: v2.21.
+
 ### ptBR-v2.21 — `YuYuHakusho1994_ptBR_v2.21.ips`
 - Rótulo amarelo do HUD: 1 px de espaço entre o kanji 霊, "Energia" e "MP" (E de 3 px e r-g encostados para caber nos 6 tiles). Base: v2.19.
 
@@ -104,6 +107,9 @@ Tag sugerida: `ptBR-vX.Y` / `enUS-vX.Y`; anexe o `.ips` correspondente (`ptBR/pa
 ---
 
 ## English (EN-US)
+
+### enUS-v2.15 — `YuYuHakusho1994_enUS_v2.15.ips`
+- "SPECIAL EDITION" banner with the v2.7 text (original colours and shadow, not stretched) on the JP plate, white glow on the gold base following the letters. Base: v2.14.
 
 ### enUS-v2.14 — `YuYuHakusho1994_enUS_v2.14.ips`
 - Yellow HUD label: 1 px gap between the 霊 kanji, "Energy" and "MP" (3 px E to fit the 6 tiles).

@@ -8,6 +8,8 @@ import sys,os,struct
 sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 import lzp
 jp,rin,rout,lang=sys.argv[1:5]
+V27=len(sys.argv)>5 and sys.argv[5]=='v27'          # texto do v2.7: pixels do banner v2 (cores e sombra originais) sem esticar nem estreitar
+SERIF=len(sys.argv)>5 and sys.argv[5].startswith('serif')     # fonte serifada (Liberation Serif Bold) no banner; 'serifN' = limiar de cobertura 0.N
 FINO=len(sys.argv)>5 and sys.argv[5]=='fino'      # variante com letras 1 px mais finas (sem o engrossamento a esquerda nem os retoques do Daniel)
 JP=open(jp,'rb').read();r=bytearray(open(rin,'rb').read())
 jm=list(struct.unpack('<1024H',lzp.dec(JP[0x0E*0x8000+0x1E37:][:0x2000])));js=bytearray(lzp.dec(JP[0x0A*0x8000:][:0x6000]))
@@ -180,6 +182,16 @@ def banner():
                 if e&0x8000:t=t[::-1]
                 V[k*8:k*8+8,c*8:c*8+8]=t
     tm=np.isin(V,(1,11,12,13,15));tm[:4]=False;tm[19:]=False;tm[:,:56]=False;tm[:,201:]=False   # corpo das letras (sem a sombra do v2)
+    if SERIF:
+        from PIL import Image as _I,ImageDraw as _D,ImageFont as _F
+        txt='SPECIAL EDITION' if lang=='enUS' else 'EDIÇÃO ESPECIAL';thr=float('0.'+sys.argv[5][5:]) if len(sys.argv[5])>5 else 0.45
+        F_=_F.truetype('/usr/share/fonts/truetype/liberation/LiberationSerif-Bold.ttf',200)
+        eb=F_.getbbox('E',anchor='ls');Hc=eb[3]-eb[1];bx=F_.getbbox(txt,anchor='ls');Wt=bx[2]-bx[0]
+        big=_I.new('L',(Wt+40,Hc*3),0);_D.Draw(big).text((20-bx[0],Hc*2),txt,font=F_,fill=255,anchor='ls')
+        k=Hc/14;top=Hc*2-Hc-6*k;sm=big.crop((0,int(round(top)),Wt+40,int(round(top+24*k)))).resize((TW,24),_I.BOX)
+        tm=np.zeros((32,256),bool);x0_=(256-TW)//2;tm[0:24,x0_:x0_+TW]=np.array(sm)>=thr*255
+    tm0=tm.copy()
+    if V27:tm0=np.isin(V,(1,2,11,12,13,15));tm0[:4]=False;tm0[19:]=False;tm0[:,:56]=False;tm0[:,201:]=False
     cols=tm.any(0);runs=[];st0=None                       # estreita as letras na horizontal p/ sobrar folga nas laterais da placa (como o kanji do JP)
     for x in range(257):
         if x<256 and cols[x] and st0 is None:st0=x
@@ -202,7 +214,7 @@ def banner():
         for yy in range(CT,CB+1):put(yy,min(cb,ca+int((yy-CT)/Fc)),int((yy-CT)*17/(CB-CT)))
         for k in range(1,min(3,ca-ya+1)):put(CT-k,ca-k,0)                      # acento acima (ate 3 linhas, sem esticar)
         for k in range(1,min(3,yb-cb+1)):put(CB+k,cb+k,17)                      # cedilha abaixo (ate 2 linhas)
-        for y,x in ([] if FINO else zip(*np.where(B.copy()))):             # engrossa 1 px para a esquerda em todas as hastes (letras finas demais perto do kanji)
+        for y,x in ([] if (FINO or SERIF) else zip(*np.where(B.copy()))):             # engrossa 1 px para a esquerda em todas as hastes (letras finas demais perto do kanji)
             if x>0 and not B[y,x-1]:P[y,x-1]=P[y,x]
         B=B|np.roll(B,-1,1)
         for y,x in zip(*np.where(B)):                    # contorno preto em cima e a direita, como no JP
@@ -217,8 +229,25 @@ def banner():
                 if 0<=x+d<256 and not st[x+d] and P[31,x+d]==11:P[31,x+d]=v
         return P
     nt=lambda Q:len({tuple(int(v) for v in Q[(r_-12)*8:(r_-12)*8+8,c*8:c*8+8].flatten()) for (r_,c) in BCELLS})
+    if V27:
+        tmask=tm0|np.isin(V,(15,))&False;ys0=np.where(tm0.any(1))[0];DY=round(19.5-(ys0.min()+ys0.max())/2)
+        RM={1:14,2:15,11:12,12:13,13:10,15:11}   # indices do v2 -> cores do JP (medidas no v2.7: branco, sombra preta, creme, ouro...)
+        def draw(P0,dx=0):
+            P=P0.copy();B=np.zeros(P.shape,bool)
+            for y,x in zip(*np.where(tm0)):
+                if 0<=x+dx<256 and 0<=y+DY<32:P[y+DY,x+dx]=RM[V[y,x]];B[y+DY,x+dx]=1
+            cnt0=tm0.sum(1);cr0=np.where(cnt0>=0.45*cnt0.max())[0];bt=cr0.max()+DY      # linha de base das maiusculas
+            st=B[bt-2:bt+1].any(0)                           # brilho branco na base dourada sob os tracos (como o kanji do JP)
+            for x in np.where(st)[0]:
+                if P[31,x] in(11,12):P[31,x]=14
+                if P[32,x] in(11,12):P[32,x]=13
+            for x in np.where(st)[0]:
+                for d,v in((-1,13),(1,13),(-2,12),(2,12)):
+                    if 0<=x+d<256 and not st[x+d] and P[31,x+d]==11:P[31,x+d]=v
+            return P
+        tm=tm0
     F0=fill(0);xs_=np.where(tm.any(0))[0];base=round(127.5-(xs_.min()+xs_.max())/2);cand=[draw(F0,d) for d in range(base-2,base+3)];P=min(cand,key=nt)
-    if lang=='ptBR' and not FINO:                      # retoques do Daniel (v2.19): base mais clara e pixels de acento; chave 'x,y' da tela -> indice (None = cinza escuro da placa, idx de F0[11,102])
+    if lang=='ptBR' and not (FINO or SERIF or V27):                      # retoques do Daniel (v2.19): base mais clara e pixels de acento; chave 'x,y' da tela -> indice (None = cinza escuro da placa, idx de F0[11,102])
         import json,os
         for k,v in json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'fixt_ptbr.json'))).items():
             x,y=map(int,k.split(','));P[y-96,x]=F0[11,102] if v is None else v
