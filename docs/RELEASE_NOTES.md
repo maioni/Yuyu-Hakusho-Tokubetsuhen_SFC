@@ -7,6 +7,9 @@ Tag sugerida: `ptBR-vX.Y` / `enUS-vX.Y`; anexe o `.ips` correspondente (`ptBR/pa
 
 ## PT-BR
 
+### ptBR-v2.13 — `YuYuHakusho1994_ptBR_v2.13.ips`
+- Crédito completo "PT-BR MAIONI-2026 STONEBOAT-2017-2025" (sem tiles para centralizar na vertical como no enUS: fica numa linha de tiles, mais baixa). Para liberar tiles o subtítulo de cima passou a "Relatório do Mundo Espiritual" (sem "Yu Yu Hakusho -").
+
 ### ptBR-v2.12 — `YuYuHakusho1994_ptBR_v2.12.ips`
 - Crédito "PT-BR MAIONI" centralizado e sem corte do contorno à esquerda (mesmo conteúdo visual do v2.11 no resto).
 
@@ -80,6 +83,9 @@ Tag sugerida: `ptBR-vX.Y` / `enUS-vX.Y`; anexe o `.ips` correspondente (`ptBR/pa
 ---
 
 ## English (EN-US)
+
+### enUS-v2.13 — `YuYuHakusho1994_enUS_v2.13.ips`
+- Crédito "EN-US MAIONI-2026 STONEBOAT-2017-2025" centralizado na vertical entre o NAMCO e o fim da tela.
 
 ### enUS-v2.12 — `YuYuHakusho1994_enUS_v2.12.ips`
 - Crédito "EN-US MAIONI-2026 STONEBOAT-2017-2025" centralizado e sem corte do contorno à esquerda.

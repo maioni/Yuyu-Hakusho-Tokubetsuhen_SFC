@@ -64,7 +64,7 @@ SUB={0:0,1:1,10:4}                                    # branco / contorno roxo (
 BAN={0:0,1:14,2:15,4:2,5:3,7:8,11:12,12:13,13:10,15:11} # paleta 0 do JP (mais proxima)
 COPY={0:0,1:1}
 VER={0:0,14:1,2:4,3:1}
-SUBT={'enUS':'Yu Yu Hakusho - Ghost Files','ptBR':'Yu Yu Hakusho - Relatório do Mundo Espiritual'}
+SUBT={'enUS':'Yu Yu Hakusho - Ghost Files','ptBR':'Relatório do Mundo Espiritual'}
 from pixfont import FN
 def subtitle():
     t=SUBT[lang];cols=[];x=0
@@ -318,26 +318,42 @@ S1=lambda d:movec(range(21,25),1,1,COPY,[(0,d),(19,0)],True)
 print("copyright L1: tiles por deslocamento",{d:S1(d) for d in (-1,0,1,2,3)})
 subtitle();banner();movec(range(21,25),1,1,COPY,[(0,min((-1,0,1,2,3),key=lambda d:movec(range(21,25),1,1,COPY,[(0,d),(19,0)],True))),(19,0)]);print('spare antes da versao',len(pool))
 if lang=='ptBR':pressione()
-if len(pool)>=6:                                             # credito em fonte 3x5; com poucos tiles livres (ptBR, apos PRESSIONE) so 'PT-BR MAIONI'
+if len(pool)>=6:                                             # credito em fonte 3x5, centralizado; tiles repetidos sao reaproveitados
     import json;F=json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'font3x5.json')))
-    T=('EN-US' if lang=='enUS' else 'PT-BR')+(' MAIONI-2026 STONEBOAT-2017-2025' if len(pool)>=20 else ' MAIONI');TW_=len(T)*4-1
-    NT=(TW_+2+7)//8
-    while True:                                          # tiles suficientes p/ centralizar o texto em x=128 com 1 px de borda p/ o contorno
-        c0=(32-NT)//2;ox=round(128-TW_/2)-c0*8
-        if ox>=1 and ox+TW_+1<=NT*8:break
-        NT+=1
-    bm=[[0]*(NT*8) for _ in range(8)]
-    for i,ch in enumerate(T):
-        if ch==' ':continue
-        for y,row in enumerate(F[ch]):
-            for x,v in enumerate(row):
-                if v=='1':bm[1+y][ox+i*4+x]=1
-    full=[[1 if bm[y][x] else 0 for x in range(NT*8)] for y in range(8)]
-    for y in range(8):
-        for x in range(NT*8):
-            if not bm[y][x] and any(0<=y+dy<8 and 0<=x+dx<NT*8 and bm[y+dy][x+dx] for dx in(-1,0,1) for dy in(-1,0,1)):full[y][x]=4
-    for t in range(NT):
-        p=[full[y][t*8+x] for y in range(8) for x in range(8)];n=pool.pop(0);js[n*32:n*32+32]=enc(p);jm[27*32+c0+t]=0x400|n
+    T=('EN-US' if lang=='enUS' else 'PT-BR')+' MAIONI-2026 STONEBOAT-2017-2025';TW_=len(T)*4-1
+    def credit(T,TW_,two=True):
+        HH=16 if two else 8;G0=5 if two else 1
+        best=None
+        for sx in range(-3,4):                           # desloca 0-3 px p/ achar o alinhamento com menos tiles unicos (centro continua em 128+-3)
+            NT=(TW_+2+7)//8
+            while True:
+                c0=(32-NT)//2;ox=round(128-TW_/2)-c0*8+sx
+                if ox>=1 and ox+TW_+1<=NT*8:break
+                NT+=1
+            bm=[[0]*(NT*8) for _ in range(HH)]            # 2 linhas de tiles (y 208-223): caixa de 7 px em y 212-218, centrada entre o NAMCO e o fim da tela
+            for i,ch in enumerate(T):
+                if ch==' ':continue
+                for y,row in enumerate(F[ch]):
+                    for x,v in enumerate(row):
+                        if v=='1':bm[G0+y][ox+i*4+x]=1
+            full=[[1 if bm[y][x] else 0 for x in range(NT*8)] for y in range(HH)]
+            for y in range(HH):
+                for x in range(NT*8):
+                    if not bm[y][x] and any(0<=y+dy<HH and 0<=x+dx<NT*8 and bm[y+dy][x+dx] for dx in(-1,0,1) for dy in(-1,0,1)):full[y][x]=4
+            tl=[tuple(full[r_*8+y][t*8+x] for y in range(8) for x in range(8)) for r_ in range(HH//8) for t in range(NT)]
+            u=len(set(tl)-{(0,)*64})
+            if best is None or u<best[0]:best=(u,c0,tl,NT)
+        return best
+    two=True;full=credit(T,TW_)
+    if full[0]>len(pool):two=False;full=credit(T,TW_,False)       # sem tiles p/ 2 linhas: 1 linha (mais baixa)
+    if full[0]>len(pool):T=T.split(' ')[0]+' MAIONI';TW_=len(T)*4-1;full=credit(T,TW_,False)
+    u,c0,tl,NT=full;ids={}
+    for k_,k in enumerate(tl):
+        r_,t=divmod(k_,NT)
+        if not any(k):continue
+        if k not in ids:n=pool.pop(0);ids[k]=n;js[n*32:n*32+32]=enc(list(k))
+        jm[((26 if two else 27)+r_)*32+c0+t]=0x400|ids[k]
+    print('credito',T,'tiles unicos',u)
 print('tiles livres no pool',len(pool))
 r[0x50A3:0x562B]=JP[0x50A3:0x562B]
 base=0x318140;assert not any(r[base:base+0x7ec0]),'area ocupada'
