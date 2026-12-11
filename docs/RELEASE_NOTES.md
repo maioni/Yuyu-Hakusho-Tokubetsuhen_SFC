@@ -7,6 +7,9 @@ Tag sugerida: `ptBR-vX.Y` / `enUS-vX.Y`; anexe o `.ips` correspondente (`ptBR/pa
 
 ## PT-BR
 
+### ptBR-v2.10 — `YuYuHakusho1994_ptBR_v2.10.ips`
+- Placa "EDIÇÃO ESPECIAL": traço um pouco mais grosso (hastes de 1 px viram 2 px) e degradê com a mesma sequência de cores do kanji do JP (dourado claro, creme, branco, dourado escuro, volta ao branco).
+
 ### ptBR-v2.9 — `YuYuHakusho1994_ptBR_v2.9.ips`
 - Placa "EDIÇÃO ESPECIAL": traço mais fino e letras mais estreitas (texto de ~120 px), com folga nas laterais da placa e mais espaço entre as letras; mesmo contorno, degradê e brilho do v2.8.
 
@@ -71,6 +74,9 @@ Tag sugerida: `ptBR-vX.Y` / `enUS-vX.Y`; anexe o `.ips` correspondente (`ptBR/pa
 ---
 
 ## English (EN-US)
+
+### enUS-v2.10 — `YuYuHakusho1994_enUS_v2.10.ips`
+- Placa "SPECIAL EDITION": mesmo ajuste de traço e degradê do ptBR v2.10.
 
 ### enUS-v2.9 — `YuYuHakusho1994_enUS_v2.9.ips`
 - Placa "SPECIAL EDITION": mesmo ajuste de traço/largura/espaçamento do ptBR v2.9.

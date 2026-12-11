@@ -193,7 +193,7 @@ def banner():
     ys=np.where(tm.any(1))[0];ya,yb=ys.min(),ys.max();cnt=tm.sum(1);cr=np.where(cnt>=0.45*cnt.max())[0];ca,cb=cr.min(),cr.max()
     CT,CB=13,26                                          # layout unico (enUS igual ao ptBR): til em y10-12, maiusculas y13-26, cedilha y27-28, tudo dentro da placa cinza (y10-29)
     Fc=(CB-CT+1)/(cb-ca+1)
-    GRAD=[12,12,12,13,13,13,14,14,14,10,10,10,10,11,12,12,13,14]   # degrade do kanji do JP: dourado claro->branco, depois dourado escuro->branco
+    GRAD=[12,12,12,13,13,13,14,14,14,12,10,10,10,11,12,12,13,14]   # degrade do kanji do JP: dourado claro->branco, depois dourado escuro->branco
     def draw(P0,dx=0):
         P=P0.copy();B=np.zeros(P.shape,bool);tmx=np.roll(tm,dx,1)
         def put(yy,sy,gi):
@@ -201,6 +201,8 @@ def banner():
         for yy in range(CT,CB+1):put(yy,min(cb,ca+int((yy-CT)/Fc)),int((yy-CT)*17/(CB-CT)))
         for k in range(1,min(3,ca-ya+1)):put(CT-k,ca-k,0)                      # acento acima (ate 3 linhas, sem esticar)
         for k in range(1,min(3,yb-cb+1)):put(CB+k,cb+k,17)                      # cedilha abaixo (ate 2 linhas)
+        for y,x in zip(*np.where(B.copy())):             # engrossa de leve: tracos de 1 px na horizontal viram 2 px (o estreitamento deixou alguns finos demais)
+            if x>0 and not B[y,x-1] and not (x+1<256 and B[y,x+1]):P[y,x-1]=P[y,x];B[y,x-1]=True
         for y,x in zip(*np.where(B)):                    # contorno preto em cima e a direita, como no JP
             for dy,dx in((-1,0),(0,1),(-1,1)):
                 if y+dy>=10 and not B[y+dy,x+dx]:P[y+dy,x+dx]=15
