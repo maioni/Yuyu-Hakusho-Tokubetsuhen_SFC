@@ -8,6 +8,7 @@ import sys,os,struct
 sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 import lzp
 jp,rin,rout,lang=sys.argv[1:5]
+FINO=len(sys.argv)>5 and sys.argv[5]=='fino'      # variante com letras 1 px mais finas (sem o engrossamento a esquerda nem os retoques do Daniel)
 JP=open(jp,'rb').read();r=bytearray(open(rin,'rb').read())
 jm=list(struct.unpack('<1024H',lzp.dec(JP[0x0E*0x8000+0x1E37:][:0x2000])));js=bytearray(lzp.dec(JP[0x0A*0x8000:][:0x6000]))
 nm=struct.unpack('<1024H',r[0x290800:0x291000]);nsz={'enUS':15584,'ptBR':15808}[lang];ns=bytes(r[0x291000:0x291000+nsz])
@@ -201,7 +202,7 @@ def banner():
         for yy in range(CT,CB+1):put(yy,min(cb,ca+int((yy-CT)/Fc)),int((yy-CT)*17/(CB-CT)))
         for k in range(1,min(3,ca-ya+1)):put(CT-k,ca-k,0)                      # acento acima (ate 3 linhas, sem esticar)
         for k in range(1,min(3,yb-cb+1)):put(CB+k,cb+k,17)                      # cedilha abaixo (ate 2 linhas)
-        for y,x in zip(*np.where(B.copy())):             # engrossa 1 px para a esquerda em todas as hastes (letras finas demais perto do kanji)
+        for y,x in ([] if FINO else zip(*np.where(B.copy()))):             # engrossa 1 px para a esquerda em todas as hastes (letras finas demais perto do kanji)
             if x>0 and not B[y,x-1]:P[y,x-1]=P[y,x]
         B=B|np.roll(B,-1,1)
         for y,x in zip(*np.where(B)):                    # contorno preto em cima e a direita, como no JP
@@ -216,7 +217,12 @@ def banner():
                 if 0<=x+d<256 and not st[x+d] and P[31,x+d]==11:P[31,x+d]=v
         return P
     nt=lambda Q:len({tuple(int(v) for v in Q[(r_-12)*8:(r_-12)*8+8,c*8:c*8+8].flatten()) for (r_,c) in BCELLS})
-    F0=fill(0);xs_=np.where(tm.any(0))[0];base=round(127.5-(xs_.min()+xs_.max())/2);cand=[draw(F0,d) for d in range(base-2,base+3)];P=min(cand,key=nt);print('placa: tiles por deslocamento',[nt(q) for q in cand])
+    F0=fill(0);xs_=np.where(tm.any(0))[0];base=round(127.5-(xs_.min()+xs_.max())/2);cand=[draw(F0,d) for d in range(base-2,base+3)];P=min(cand,key=nt)
+    if lang=='ptBR' and not FINO:                      # retoques do Daniel (v2.19): base mais clara e pixels de acento; chave 'x,y' da tela -> indice (None = cinza escuro da placa, idx de F0[11,102])
+        import json,os
+        for k,v in json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'fixt_ptbr.json'))).items():
+            x,y=map(int,k.split(','));P[y-96,x]=F0[11,102] if v is None else v
+    print('placa: tiles por deslocamento',[nt(q) for q in cand])
     for (r_,c) in BCELLS:
         a=P[(r_-12)*8:(r_-12)*8+8,c*8:c*8+8];k=tuple(int(v) for v in a.flatten())
         if not any(k):jm[r_*32+c]=BLANK;continue
