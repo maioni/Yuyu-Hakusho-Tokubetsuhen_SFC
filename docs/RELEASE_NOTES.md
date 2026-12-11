@@ -7,6 +7,9 @@ Tag sugerida: `ptBR-vX.Y` / `enUS-vX.Y`; anexe o `.ips` correspondente (`ptBR/pa
 
 ## PT-BR
 
+### ptBR-v2.15 — `YuYuHakusho1994_ptBR_v2.15.ips`
+- Placas do tipo de combate com os retoques do Daniel sobre a v2.14: cantos sombreados do J, contorno do J na barra superior, fundo da arte ao redor do J, haste do P de "CPU" fechada e sombreado interno do P/U.
+
 ### ptBR-v2.14 — `YuYuHakusho1994_ptBR_v2.14.ips`
 - Tela "Escolha o tipo de combate": placas "1P vs COM / 1P vs 2P" → **1J vs CPU / 1J vs 2J**. O P vira J no mesmo estilo da letra (traço de 2 px, contorno 1 px) e em "COM" o C fica, O→P e M→U (`tools/plates/tipo_combate.py`; os gráficos estão em 0x188000 e 0x185FF9 da ROM, recomprimidos no mesmo lugar). enUS não muda.
 

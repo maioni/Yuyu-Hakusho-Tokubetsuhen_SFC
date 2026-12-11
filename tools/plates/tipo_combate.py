@@ -13,7 +13,7 @@ G=[[44,45,46,47,96,97,98,99,100,101,102,103],[60,61,62,63,112,113,114,115,116,11
 J=["xxxxxxxx.",".....xx..",".....xx..",".....xx..",".....xx..",".....xx..",".....xx..",".....xx..",".....xx..",
    "xx...xx..","xx...xx..",".xxxxxx.."]                      # 12 linhas, y 13..24
 # P (largura 7) e U (largura 8), y 13..25 como o C no estilo de C/O/M da placa (barra 1 px, hastes 2 px)
-P=[".#####.","##...##","##...##","##...##","##...##","##...##",".#####.","##.....","##.....","##.....","##.....","##.....","##....."]
+P=[".#####.","##...##","##...##","##...##","##...##","##...##","######.","##.....","##.....","##.....","##.....","##.....","##....."]
 U=["##....##"]*12+[".######."]
 def cut(d):
     n=len(d)//32;T=[]
@@ -53,7 +53,7 @@ def p2j(I,x0,bg):
             I[y][x]={13:0xF,14:1}.get(y) or bg(y,x)
     body={(x0+c,13+r) for r,row in enumerate(J) for c,ch in enumerate(row) if ch=='x'}
     for q in body:I[q[1]][q[0]]=2
-    ring(I,body,x0-1,x0+9,14,25)
+    ring(I,body,x0-1,x0+9,13,25)
 def com2cpu(I):
     """C fica (62..68); O (70..76) vira P; M (78..85) vira U"""
     X0,X1=69,86
@@ -70,6 +70,11 @@ def com2cpu(I):
     for y in range(17,25):                          # sombra interna: so longe do traco (como nos contra-furos do O original)
         for x in range(X0,X1+1):
             if I[y][x]==1 and all(abs(x-bx)>=2 or abs(y-by)>=2 for (bx,by) in allb):I[y][x]=3
+# retoques do Daniel sobre a 1a versao (v2.14), (coluna,linha)->indice, no espaco 96x32 da placa
+FIX={'com':{**{(24,13):3,(24,23):3,(24,15):10,(25,15):10,(26,15):1,(27,15):1,(32,15):1,(33,15):1,(24,16):1,(25,16):1,(32,16):1,
+               (33,16):7,(33,17):1,(32,19):1,(33,20):1},
+            **{(73,15):3,(73,16):3,(81,15):3,(82,15):3,(81,16):3,(82,16):3,(81,23):1,(82,23):1,(80,24):3,(83,24):3}},
+     '2p':{(23,13):15,(32,13):15,(74,13):15,(83,13):15,(24,13):3,(24,23):3,(75,13):3,(75,23):3}}
 def apply(rom):
     r=bytearray(open(rom,'rb').read())
     for off,fn in ((0x188000,'com'),(0x185FF9,'2p')):
@@ -89,6 +94,7 @@ def apply(rom):
             p2j(I,24,lambda y,x:0xD if x not in(23,) else I[y][22]);com2cpu(I)
         else:
             p2j(I,24,lambda y,x:8);p2j(I,75,lambda y,x:8)
+        for (x,y),v in FIX[fn].items():I[y][x]=v
         e=lzp.enc(putI(d,I))
         assert len(e)<=slot,(hex(off),len(e),slot)
         r[off:off+slot]=e+bytes(slot-len(e))
