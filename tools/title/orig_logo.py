@@ -144,6 +144,7 @@ def movec(rows,dr,pal,cmap,shifts,dry=False):
             jm[(r_+dr)*32+c]=(pal<<10)|GOT[p]
 PSIDS=[jm[r_*32+c] for r_ in(28,29) for c in range(32) if jm[r_*32+c]&0x3ff]
 
+TW=118                                                   # largura alvo do texto da placa (a placa tem ~150 uteis; sobra folga nas laterais)
 def banner():
     """placa 'SPECIAL EDITION': usa a placa do JP (marmore cinza + base dourada) sem o kanji (preenchida por amostragem de textura) e desenha o texto
     traduzido (do titulo v2) esticado na vertical (~1.6x) para ter a altura do kanji"""
@@ -178,6 +179,17 @@ def banner():
                 if e&0x8000:t=t[::-1]
                 V[k*8:k*8+8,c*8:c*8+8]=t
     tm=np.isin(V,(1,11,12,13,15));tm[:4]=False;tm[19:]=False;tm[:,:56]=False;tm[:,201:]=False   # corpo das letras (sem a sombra do v2)
+    cols=tm.any(0);runs=[];st0=None                       # estreita as letras na horizontal p/ sobrar folga nas laterais da placa (como o kanji do JP)
+    for x in range(257):
+        if x<256 and cols[x] and st0 is None:st0=x
+        if (x==256 or not cols[x]) and st0 is not None:runs.append((st0,x-1));st0=None
+    W0=runs[-1][1]-runs[0][0]+1;SC=min(1.0,TW/W0);pos=[];x_=0;tn=np.zeros_like(tm)
+    for i,(a,b2) in enumerate(runs):
+        w=b2-a+1;nw=max(3,round(w*SC));g=0 if i==0 else runs[i][0]-runs[i-1][1]-1;x_+=0 if i==0 else (max(2,round(g*SC)) if g>=7 else max(1,g))
+        src=[a+min(w-1,int((j+0.5)*w/nw)) for j in range(nw)]
+        for j,sx in enumerate(src):tn[:,(x_+j)]=tm[:,sx]
+        x_+=nw
+    sh=round(127.5-(x_-1)/2);tn=np.roll(tn,sh,1);tm=tn;print('largura do texto',x_,'de',W0)
     ys=np.where(tm.any(1))[0];ya,yb=ys.min(),ys.max();cnt=tm.sum(1);cr=np.where(cnt>=0.45*cnt.max())[0];ca,cb=cr.min(),cr.max()
     CT,CB=13,26                                          # layout unico (enUS igual ao ptBR): til em y10-12, maiusculas y13-26, cedilha y27-28, tudo dentro da placa cinza (y10-29)
     Fc=(CB-CT+1)/(cb-ca+1)
@@ -189,9 +201,6 @@ def banner():
         for yy in range(CT,CB+1):put(yy,min(cb,ca+int((yy-CT)/Fc)),int((yy-CT)*17/(CB-CT)))
         for k in range(1,min(3,ca-ya+1)):put(CT-k,ca-k,0)                      # acento acima (ate 3 linhas, sem esticar)
         for k in range(1,min(3,yb-cb+1)):put(CB+k,cb+k,17)                      # cedilha abaixo (ate 2 linhas)
-        for y,x in zip(*np.where(B)):                    # engrossa 1 px para a esquerda (tracos mais grossos, como o kanji)
-            if x>0 and not B[y,x-1]:P[y,x-1]=P[y,x]
-        B=B|np.roll(B,-1,1)
         for y,x in zip(*np.where(B)):                    # contorno preto em cima e a direita, como no JP
             for dy,dx in((-1,0),(0,1),(-1,1)):
                 if y+dy>=10 and not B[y+dy,x+dx]:P[y+dy,x+dx]=15
@@ -204,7 +213,7 @@ def banner():
                 if 0<=x+d<256 and not st[x+d] and P[31,x+d]==11:P[31,x+d]=v
         return P
     nt=lambda Q:len({tuple(int(v) for v in Q[(r_-12)*8:(r_-12)*8+8,c*8:c*8+8].flatten()) for (r_,c) in BCELLS})
-    F0=fill(0);cand=[draw(F0,d) for d in range(-4,5)];P=min(cand,key=nt);print('placa: tiles por deslocamento',[nt(q) for q in cand])
+    F0=fill(0);xs_=np.where(tm.any(0))[0];base=round(127.5-(xs_.min()+xs_.max())/2);cand=[draw(F0,d) for d in range(base-2,base+3)];P=min(cand,key=nt);print('placa: tiles por deslocamento',[nt(q) for q in cand])
     for (r_,c) in BCELLS:
         a=P[(r_-12)*8:(r_-12)*8+8,c*8:c*8+8];k=tuple(int(v) for v in a.flatten())
         if not any(k):jm[r_*32+c]=BLANK;continue
@@ -302,7 +311,9 @@ def pressione():
             if k not in asg:
                 t=pool.pop(0);asg[k]=t;js[t*32:t*32+32]=enc(list(k))
             jm[rr*32+c]=PSA|asg[k]
-subtitle();banner();movec(range(21,25),1,1,COPY,[(0,min((0,1,2),key=lambda d:movec(range(21,25),1,1,COPY,[(0,d),(19,0)],True))),(19,0)]);print('spare antes da versao',len(pool))
+S1=lambda d:movec(range(21,25),1,1,COPY,[(0,d),(19,0)],True)
+print("copyright L1: tiles por deslocamento",{d:S1(d) for d in (-1,0,1,2,3)})
+subtitle();banner();movec(range(21,25),1,1,COPY,[(0,min((-1,0,1,2,3),key=lambda d:movec(range(21,25),1,1,COPY,[(0,d),(19,0)],True))),(19,0)]);print('spare antes da versao',len(pool))
 if lang=='ptBR':pressione()
 if len(pool)>=6:                                             # credito em fonte 3x5; com poucos tiles livres (ptBR, apos PRESSIONE) so 'PT-BR MAIONI'
     import json;F=json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'font3x5.json')))

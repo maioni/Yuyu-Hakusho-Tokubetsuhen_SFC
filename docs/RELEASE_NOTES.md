@@ -7,6 +7,9 @@ Tag sugerida: `ptBR-vX.Y` / `enUS-vX.Y`; anexe o `.ips` correspondente (`ptBR/pa
 
 ## PT-BR
 
+### ptBR-v2.9 — `YuYuHakusho1994_ptBR_v2.9.ips`
+- Placa "EDIÇÃO ESPECIAL": traço mais fino e letras mais estreitas (texto de ~120 px), com folga nas laterais da placa e mais espaço entre as letras; mesmo contorno, degradê e brilho do v2.8.
+
 ### ptBR-v2.8 — `YuYuHakusho1994_ptBR_v2.8.ips`
 - Placa "EDIÇÃO ESPECIAL": usa a placa original do JP (mármore cinza + base dourada, sem o kanji); letras na altura do kanji, traço mais grosso, contorno preto em cima/à direita, degradê dourado claro→branco e dourado escuro→branco, brilho branco na base dourada, acentos e cedilha dentro da placa cinza.
 - PRESSIONE START (estilo serifado do original); crédito "PT-BR MAIONI".
@@ -68,6 +71,9 @@ Tag sugerida: `ptBR-vX.Y` / `enUS-vX.Y`; anexe o `.ips` correspondente (`ptBR/pa
 ---
 
 ## English (EN-US)
+
+### enUS-v2.9 — `YuYuHakusho1994_enUS_v2.9.ips`
+- Placa "SPECIAL EDITION": mesmo ajuste de traço/largura/espaçamento do ptBR v2.9.
 
 ### enUS-v2.8 — `YuYuHakusho1994_enUS_v2.8.ips`
 - Placa "SPECIAL EDITION" com o mesmo desenho da versão ptBR (placa original do JP, altura do kanji, contorno, degradê e brilho da base).
