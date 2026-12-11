@@ -144,7 +144,7 @@ def movec(rows,dr,pal,cmap,shifts,dry=False):
             jm[(r_+dr)*32+c]=(pal<<10)|GOT[p]
 PSIDS=[jm[r_*32+c] for r_ in(28,29) for c in range(32) if jm[r_*32+c]&0x3ff]
 
-TW=118                                                   # largura alvo do texto da placa (a placa tem ~150 uteis; sobra folga nas laterais)
+TW=122                                                   # largura alvo do texto da placa (a placa tem ~150 uteis; sobra folga nas laterais)
 def banner():
     """placa 'SPECIAL EDITION': usa a placa do JP (marmore cinza + base dourada) sem o kanji (preenchida por amostragem de textura) e desenha o texto
     traduzido (do titulo v2) esticado na vertical (~1.6x) para ter a altura do kanji"""
@@ -201,8 +201,9 @@ def banner():
         for yy in range(CT,CB+1):put(yy,min(cb,ca+int((yy-CT)/Fc)),int((yy-CT)*17/(CB-CT)))
         for k in range(1,min(3,ca-ya+1)):put(CT-k,ca-k,0)                      # acento acima (ate 3 linhas, sem esticar)
         for k in range(1,min(3,yb-cb+1)):put(CB+k,cb+k,17)                      # cedilha abaixo (ate 2 linhas)
-        for y,x in zip(*np.where(B.copy())):             # engrossa de leve: tracos de 1 px na horizontal viram 2 px (o estreitamento deixou alguns finos demais)
-            if x>0 and not B[y,x-1] and not (x+1<256 and B[y,x+1]):P[y,x-1]=P[y,x];B[y,x-1]=True
+        for y,x in zip(*np.where(B.copy())):             # engrossa 1 px para a esquerda em todas as hastes (letras finas demais perto do kanji)
+            if x>0 and not B[y,x-1]:P[y,x-1]=P[y,x]
+        B=B|np.roll(B,-1,1)
         for y,x in zip(*np.where(B)):                    # contorno preto em cima e a direita, como no JP
             for dy,dx in((-1,0),(0,1),(-1,1)):
                 if y+dy>=10 and not B[y+dy,x+dx]:P[y+dy,x+dx]=15
@@ -319,7 +320,7 @@ subtitle();banner();movec(range(21,25),1,1,COPY,[(0,min((-1,0,1,2,3),key=lambda 
 if lang=='ptBR':pressione()
 if len(pool)>=6:                                             # credito em fonte 3x5; com poucos tiles livres (ptBR, apos PRESSIONE) so 'PT-BR MAIONI'
     import json;F=json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'font3x5.json')))
-    T=('EN-US' if lang=='enUS' else 'PT-BR')+(' MAIONI-STONEBOAT' if len(pool)>=11 else ' MAIONI');NT=(len(T)*4+7)//8;bm=[[0]*(NT*8) for _ in range(8)]
+    T=('EN-US' if lang=='enUS' else 'PT-BR')+(' MAIONI-2026 STONEBOAT-2017-2025' if len(pool)>=19 else ' MAIONI');NT=(len(T)*4+7)//8;bm=[[0]*(NT*8) for _ in range(8)]
     for i,ch in enumerate(T):
         if ch==' ':continue
         for y,row in enumerate(F[ch]):
@@ -330,7 +331,7 @@ if len(pool)>=6:                                             # credito em fonte 
         for x in range(NT*8):
             if not bm[y][x] and any(0<=y+dy<8 and 0<=x+dx<NT*8 and bm[y+dy][x+dx] for dx in(-1,0,1) for dy in(-1,0,1)):full[y][x]=4
     for t in range(NT):
-        p=[full[y][t*8+x] for y in range(8) for x in range(8)];n=pool.pop(0);js[n*32:n*32+32]=enc(p);jm[26*32+(32-NT)//2+t]=0x400|n
+        p=[full[y][t*8+x] for y in range(8) for x in range(8)];n=pool.pop(0);js[n*32:n*32+32]=enc(p);jm[27*32+(32-NT)//2+t]=0x400|n
 print('tiles livres no pool',len(pool))
 r[0x50A3:0x562B]=JP[0x50A3:0x562B]
 base=0x318140;assert not any(r[base:base+0x7ec0]),'area ocupada'

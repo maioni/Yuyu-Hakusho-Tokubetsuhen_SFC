@@ -7,6 +7,9 @@ Tag sugerida: `ptBR-vX.Y` / `enUS-vX.Y`; anexe o `.ips` correspondente (`ptBR/pa
 
 ## PT-BR
 
+### ptBR-v2.11 — `YuYuHakusho1994_ptBR_v2.11.ips`
+- Placa "EDIÇÃO ESPECIAL": letras 1 px mais grossas. Crédito do rodapé uma linha mais abaixo, fora da área do "NAMCO". Continua só "PT-BR MAIONI" (faltam tiles para o crédito completo).
+
 ### ptBR-v2.10 — `YuYuHakusho1994_ptBR_v2.10.ips`
 - Placa "EDIÇÃO ESPECIAL": traço um pouco mais grosso (hastes de 1 px viram 2 px) e degradê com a mesma sequência de cores do kanji do JP (dourado claro, creme, branco, dourado escuro, volta ao branco).
 
@@ -74,6 +77,9 @@ Tag sugerida: `ptBR-vX.Y` / `enUS-vX.Y`; anexe o `.ips` correspondente (`ptBR/pa
 ---
 
 ## English (EN-US)
+
+### enUS-v2.11 — `YuYuHakusho1994_enUS_v2.11.ips`
+- Placa "SPECIAL EDITION": letras 1 px mais grossas. Crédito do rodapé abaixo da linha NAMCO: "EN-US MAIONI-2026 STONEBOAT-2017-2025".
 
 ### enUS-v2.10 — `YuYuHakusho1994_enUS_v2.10.ips`
 - Placa "SPECIAL EDITION": mesmo ajuste de traço e degradê do ptBR v2.10.
