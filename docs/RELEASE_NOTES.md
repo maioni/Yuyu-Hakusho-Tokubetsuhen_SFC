@@ -7,6 +7,9 @@ Tag sugerida: `ptBR-vX.Y` / `enUS-vX.Y`; anexe o `.ips` correspondente (`ptBR/pa
 
 ## PT-BR
 
+### ptBR-v2.21 — `YuYuHakusho1994_ptBR_v2.21.ips`
+- Rótulo amarelo do HUD: 1 px de espaço entre o kanji 霊, "Energia" e "MP" (E de 3 px e r-g encostados para caber nos 6 tiles). Base: v2.19.
+
 ### ptBR-v2.19 / v2.20 — `YuYuHakusho1994_ptBR_v2.19.ips`, `..._v2.20.ips`
 - v2.19: banner "EDIÇÃO ESPECIAL" com os retoques do Daniel (linha de base mais clara, pés das letras, til e cedilha; `tools/title/fixt_ptbr.json`).
 - v2.20 (alternativa): mesma base, mas letras 1 px mais finas (sem o engrossamento à esquerda; `orig_logo.py ... ptBR fino`) e sem os retoques.
@@ -101,6 +104,9 @@ Tag sugerida: `ptBR-vX.Y` / `enUS-vX.Y`; anexe o `.ips` correspondente (`ptBR/pa
 ---
 
 ## English (EN-US)
+
+### enUS-v2.14 — `YuYuHakusho1994_enUS_v2.14.ips`
+- Yellow HUD label: 1 px gap between the 霊 kanji, "Energy" and "MP" (3 px E to fit the 6 tiles).
 
 ### enUS-v2.13 — `YuYuHakusho1994_enUS_v2.13.ips`
 - Crédito "EN-US MAIONI-2026 STONEBOAT-2017-2025" centralizado na vertical entre o NAMCO e o fim da tela.
