@@ -7,6 +7,10 @@ Tag sugerida: `ptBR-vX.Y` / `enUS-vX.Y`; anexe o `.ips` correspondente (`ptBR/pa
 
 ## PT-BR
 
+### ptBR-v2.8 — `YuYuHakusho1994_ptBR_v2.8.ips`
+- Placa "EDIÇÃO ESPECIAL": usa a placa original do JP (mármore cinza + base dourada, sem o kanji); letras na altura do kanji, traço mais grosso, contorno preto em cima/à direita, degradê dourado claro→branco e dourado escuro→branco, brilho branco na base dourada, acentos e cedilha dentro da placa cinza.
+- PRESSIONE START (estilo serifado do original); crédito "PT-BR MAIONI".
+
 ### ptBR-v2.7 — `YuYuHakusho1994_ptBR_v2.7.ips`
 - Título: PRESSIONE START (estilo serifado do original) no lugar do PRESS START japonês; as linhas de copyright seguem a centralização do original, o © é redondo e do tamanho do JP, e "©1994 NAMCO LTD." é idêntico ao original. Crédito de baixo encurtado para "PT-BR MAIONI" (faltam tiles).
 
@@ -64,6 +68,9 @@ Tag sugerida: `ptBR-vX.Y` / `enUS-vX.Y`; anexe o `.ips` correspondente (`ptBR/pa
 ---
 
 ## English (EN-US)
+
+### enUS-v2.8 — `YuYuHakusho1994_enUS_v2.8.ips`
+- Placa "SPECIAL EDITION" com o mesmo desenho da versão ptBR (placa original do JP, altura do kanji, contorno, degradê e brilho da base).
 
 ### enUS-v2.7 — `YuYuHakusho1994_enUS_v2.7.ips`
 - Title: copyright lines centered like the Japanese original, round © at the original size, and "©1994 NAMCO LTD." identical to the original.

@@ -35,6 +35,17 @@ for k,r_ in enumerate(range(22,26)):
             if e&0x8000:t=t[::-1]
             JPI[k*8:k*8+8,c*8:c*8+8]=t
 
+JBI=np.zeros((40,256),int);BCELLS=[]                    # placa do JP (rows 12-16) antes de apagar; celulas ocupadas das rows 13-16
+for k,r_ in enumerate(range(12,17)):
+    for c in range(32):
+        e=jm[r_*32+c];i=e&0x3ff
+        if i:
+            if r_>=13:BCELLS.append((r_,c))
+            t=np.array(px(js,i)).reshape(8,8)
+            if e&0x4000:t=t[:,::-1]
+            if e&0x8000:t=t[::-1]
+            JBI[k*8:k*8+8,c*8:c*8+8]=t
+
 PSI=np.zeros((16,256),int);PSA=0                       # PRESS START do JP (rows 28-29): glifos P R E S T A, para montar PRESSIONE START (ptBR)
 for k,r_ in enumerate((28,29)):
     for c in range(32):
@@ -59,17 +70,21 @@ def subtitle():
     t=SUBT[lang];cols=[];x=0
     for ch in t:
         top,rows=FN[ch];w=max((len(r) for r in rows),default=3);cols.append((x,top,rows));x+=w+1
-    W=x-1;ox=(256-W)//2;oy=4
-    m=set()
-    for x0,top,rows in cols:
-        for r,row in enumerate(rows):
-            for c,v in enumerate(row):
-                if v=='1':m.add((ox+x0+c,oy+1+top+r))
-    g=[[0]*256 for _ in range(16)]
-    for (x,y) in m:g[y][x]=1
-    for y in range(16):
-        for x in range(256):
-            if (x,y) not in m and any((x+dx,y+dy) in m for dx in(-1,0,1) for dy in(-1,0,1)):g[y][x]=4
+    W=x-1;oy=4;best=None
+    for ox in range((256-W)//2-4,(256-W)//2+5):          # desloca 1-4 px p/ repetir mais tiles (poupa tiles do pool)
+        m=set()
+        for x0,top,rows in cols:
+            for r,row in enumerate(rows):
+                for c,v in enumerate(row):
+                    if v=='1':m.add((ox+x0+c,oy+1+top+r))
+        g=[[0]*256 for _ in range(16)]
+        for (x,y) in m:g[y][x]=1
+        for y in range(16):
+            for x in range(256):
+                if (x,y) not in m and any((x+dx,y+dy) in m for dx in(-1,0,1) for dy in(-1,0,1)):g[y][x]=4
+        n=len({tuple(g[r_*8+y][c*8+x] for y in range(8) for x in range(8)) for r_ in(0,1) for c in range(32)}-{(0,)*64})
+        if best is None or n<best[0]:best=(n,g)
+    g=best[1];print('subtitulo tiles',best[0])
     for r_ in (0,1):
         for c in range(32):
             p=tuple(g[r_*8+y][c*8+x] for y in range(8) for x in range(8))
@@ -92,7 +107,7 @@ def move(rows,dr,pal,cmap):
                 if not pool:raise SystemExit('faltam tiles %d %d'%(r_,len(got)))
                 n=pool.pop(0);got[p]=n;js[n*32:n*32+32]=enc(p)
             jm[(r_+dr)*32+c]=(e&0xC000)|(pal<<10)|got[p]
-def movec(rows,dr,pal,cmap,shifts):
+def movec(rows,dr,pal,cmap,shifts,dry=False):
     """copyright: desloca cada linha de texto em pixels (centros iguais aos do JP: 127.5 e 127.5); shifts=[(y_local_ini,dx),...]"""
     import numpy as np
     r0=rows[0];img=np.zeros((len(rows)*8,256),int)
@@ -118,6 +133,7 @@ def movec(rows,dr,pal,cmap,shifts):
     for y in range(img.shape[0]):
         dx=[d for y0,d in shifts if y>=y0][-1]
         out[y]=np.roll(img[y],dx)
+    if dry:return len({tuple(cmap.get(int(v),cmap.get(1,1)) for v in out[k*8:k*8+8,c*8:c*8+8].flatten()) for k in range(len(rows)) for c in range(32)}-{(0,)*64})
     for k,r_ in enumerate(rows):
         for c in range(32):
             p=tuple(cmap.get(int(v),cmap.get(1,1)) for v in out[k*8:k*8+8,c*8:c*8+8].flatten())
@@ -127,6 +143,75 @@ def movec(rows,dr,pal,cmap,shifts):
                 n=pool.pop(0);GOT[p]=n;js[n*32:n*32+32]=enc(p)
             jm[(r_+dr)*32+c]=(pal<<10)|GOT[p]
 PSIDS=[jm[r_*32+c] for r_ in(28,29) for c in range(32) if jm[r_*32+c]&0x3ff]
+
+def banner():
+    """placa 'SPECIAL EDITION': usa a placa do JP (marmore cinza + base dourada) sem o kanji (preenchida por amostragem de textura) e desenha o texto
+    traduzido (do titulo v2) esticado na vertical (~1.6x) para ter a altura do kanji"""
+    from scipy.ndimage import binary_dilation
+    def fill(seed):
+        P=JBI.copy();rng=np.random.default_rng(seed)
+        kan=np.zeros(P.shape,bool);kan[9:31,80:190]=P[9:31,80:190]>=10
+        M=binary_dilation(kan,iterations=1);M[:,:80]=False;M[:,190:]=False
+        known=~M;known[:9]=False;known[31:]=False
+        src=[(y,x) for y in range(12,28) for x in range(58,198) if not M[y-3:y+4,x-3:x+4].any()]
+        sy_,sx_=np.array([a for a,_ in src]),np.array([b for _,b in src])
+        todo=list(zip(*np.where(M)))
+        while todo:
+            # pixel com mais vizinhos conhecidos primeiro
+            sc=[known[y-3:y+4,x-3:x+4].sum() for y,x in todo];k=int(np.argmax(sc));y,x=todo.pop(k)
+            w=P[y-3:y+4,x-3:x+4];kn=known[y-3:y+4,x-3:x+4]
+            best=None
+            idx=rng.choice(len(src),min(len(src),1500),replace=False)
+            cost=np.empty(len(idx))
+            for j,t in enumerate(idx):
+                yy,xx=src[t];cost[j]=((P[yy-3:yy+4,xx-3:xx+4]!=w)&kn).sum()
+            yy,xx=src[idx[int(cost.argmin())]];P[y,x]=P[yy,xx];known[y,x]=True
+        return P
+    # texto v2 (rows 12-15 -> y 0..31), esticado
+    V=np.zeros((32,256),int)
+    for k,r_ in enumerate(range(12,16)):
+        for c in range(32):
+            e=nm[r_*32+c];i=e&0x3ff
+            if i:
+                t=np.array(px(ns,i)).reshape(8,8)
+                if e&0x4000:t=t[:,::-1]
+                if e&0x8000:t=t[::-1]
+                V[k*8:k*8+8,c*8:c*8+8]=t
+    tm=np.isin(V,(1,11,12,13,15));tm[:4]=False;tm[19:]=False;tm[:,:56]=False;tm[:,201:]=False   # corpo das letras (sem a sombra do v2)
+    ys=np.where(tm.any(1))[0];ya,yb=ys.min(),ys.max();cnt=tm.sum(1);cr=np.where(cnt>=0.45*cnt.max())[0];ca,cb=cr.min(),cr.max()
+    CT,CB=13,26                                          # layout unico (enUS igual ao ptBR): til em y10-12, maiusculas y13-26, cedilha y27-28, tudo dentro da placa cinza (y10-29)
+    Fc=(CB-CT+1)/(cb-ca+1)
+    GRAD=[12,12,12,13,13,13,14,14,14,10,10,10,10,11,12,12,13,14]   # degrade do kanji do JP: dourado claro->branco, depois dourado escuro->branco
+    def draw(P0,dx=0):
+        P=P0.copy();B=np.zeros(P.shape,bool);tmx=np.roll(tm,dx,1)
+        def put(yy,sy,gi):
+            for x in np.where(tmx[sy])[0]:P[yy,x]=GRAD[gi];B[yy,x]=1
+        for yy in range(CT,CB+1):put(yy,min(cb,ca+int((yy-CT)/Fc)),int((yy-CT)*17/(CB-CT)))
+        for k in range(1,min(3,ca-ya+1)):put(CT-k,ca-k,0)                      # acento acima (ate 3 linhas, sem esticar)
+        for k in range(1,min(3,yb-cb+1)):put(CB+k,cb+k,17)                      # cedilha abaixo (ate 2 linhas)
+        for y,x in zip(*np.where(B)):                    # engrossa 1 px para a esquerda (tracos mais grossos, como o kanji)
+            if x>0 and not B[y,x-1]:P[y,x-1]=P[y,x]
+        B=B|np.roll(B,-1,1)
+        for y,x in zip(*np.where(B)):                    # contorno preto em cima e a direita, como no JP
+            for dy,dx in((-1,0),(0,1),(-1,1)):
+                if y+dy>=10 and not B[y+dy,x+dx]:P[y+dy,x+dx]=15
+        st=B[26:29].any(0)                               # brilho branco na base dourada sob os tracos (como o kanji do JP)
+        for x in np.where(st)[0]:
+            if P[31,x] in(11,12):P[31,x]=14
+            if P[32,x] in(11,12):P[32,x]=13
+        for x in np.where(st)[0]:
+            for d,v in((-1,13),(1,13),(-2,12),(2,12)):
+                if 0<=x+d<256 and not st[x+d] and P[31,x+d]==11:P[31,x+d]=v
+        return P
+    nt=lambda Q:len({tuple(int(v) for v in Q[(r_-12)*8:(r_-12)*8+8,c*8:c*8+8].flatten()) for (r_,c) in BCELLS})
+    F0=fill(0);cand=[draw(F0,d) for d in range(-4,5)];P=min(cand,key=nt);print('placa: tiles por deslocamento',[nt(q) for q in cand])
+    for (r_,c) in BCELLS:
+        a=P[(r_-12)*8:(r_-12)*8+8,c*8:c*8+8];k=tuple(int(v) for v in a.flatten())
+        if not any(k):jm[r_*32+c]=BLANK;continue
+        if k not in GOT:
+            if not pool:raise SystemExit('faltam tiles placa')
+            n=pool.pop(0);GOT[k]=n;js[n*32:n*32+32]=enc(list(k))
+        jm[r_*32+c]=GOT[k]
 
 def pressione():
     """ptBR: redesenha a faixa 'PRESS START' como 'PRESSIONE START' no estilo JP; reaproveita os tiles do PRESS START do JP (exclusivos das rows 28-29)"""
@@ -187,6 +272,25 @@ def pressione():
                         a=img[r_*8:r_*8+8,c*8:c*8+8]
                         if a.any():T.add(tuple(a.flatten()))
                 if best is None or len(T)<best[0]:best=(len(T),gap,sp,dx,img,dy,IW)
+    rr=np.random.default_rng(5);IWb=best[6]
+    for IW in (9,8,7):                                  # kerning aleatorio (gap 1 ou 2 entre letras) p/ repetir mais tiles
+        G['I']=I_();G['O']=O_();G['N']=N_()
+        for _ in range(8000):
+            gv=rr.integers(1,3,14);spn=int(rr.choice((8,10,12)));cols=[];w=0;j=0
+            for ch in 'PRESSIONE START':
+                if ch==' ':w+=spn;continue
+                cols.append((w,G[ch]));w+=G[ch].shape[1]+int(gv[j]);j+=1
+            w-=int(gv[-1]);x0=(256-w)//2+int(rr.integers(-3,5));im2=np.zeros((16,256),int)
+            for x,g in cols:
+                for yy in range(H):
+                    for xx in range(g.shape[1]):
+                        if g[yy,xx]:im2[yy,x0+x+xx]=yv
+            T=set()
+            for r_ in (0,1):
+                for c in range(32):
+                    a=im2[r_*8:r_*8+8,c*8:c*8+8]
+                    if a.any():T.add(tuple(a.flatten()))
+            if len(T)<best[0]:best=(len(T),0,0,0,im2,0,IW)
     n,gap,sp,dx,img,dy,IW=best;print('PRESSIONE: IW',IW,'H',H,'tiles',n,'gap',gap,'sp',sp,'dy',dy,'disp',avail)
     if n>avail-0:raise SystemExit('faltam tiles PRESSIONE')
     pool.extend(free);asg={}
@@ -198,7 +302,7 @@ def pressione():
             if k not in asg:
                 t=pool.pop(0);asg[k]=t;js[t*32:t*32+32]=enc(list(k))
             jm[rr*32+c]=PSA|asg[k]
-subtitle();move(range(12,16),1,0,BAN);movec(range(21,25),1,1,COPY,[(0,1),(19,0)]);print('spare antes da versao',len(pool))
+subtitle();banner();movec(range(21,25),1,1,COPY,[(0,min((0,1,2),key=lambda d:movec(range(21,25),1,1,COPY,[(0,d),(19,0)],True))),(19,0)]);print('spare antes da versao',len(pool))
 if lang=='ptBR':pressione()
 if len(pool)>=6:                                             # credito em fonte 3x5; com poucos tiles livres (ptBR, apos PRESSIONE) so 'PT-BR MAIONI'
     import json;F=json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'font3x5.json')))
