@@ -7,6 +7,9 @@ Tag sugerida: `ptBR-vX.Y` / `enUS-vX.Y`; anexe o `.ips` correspondente (`ptBR/pa
 
 ## PT-BR
 
+### ptBR-v2.17 — `YuYuHakusho1994_ptBR_v2.17.ips`
+- Placa "1J vs 2J": contorno escuro nas pontas da barra superior dos dois J (como na placa do CPU).
+
 ### ptBR-v2.16 — `YuYuHakusho1994_ptBR_v2.16.ips`
 - Placa "2J": faltava 1 pixel de contorno à direita do segundo J (2 px de altura).
 
