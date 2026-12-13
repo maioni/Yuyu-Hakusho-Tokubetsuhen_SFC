@@ -280,6 +280,9 @@ def pressione():
     segs=[q for sg in segs for q in split(sg)];assert len(segs)==10,len(segs)
     G={}
     for ch,(a,b) in zip('PRESSSTART',segs):G.setdefault(ch,sub[:,a:b+1]!=0)
+    for g_ in G.values():                                   # pixel solto vindo da letra vizinha no recorte (ex.: A pegava 1 px do R)
+        for c_ in (0,-1):
+            if g_[:,c_].sum()==1 and not g_[:,c_+1 if c_==0 else c_-1].any():g_[:,c_]=False
     def I_():
         g=np.zeros((H,IW),bool);g[0:2,0:IW]=1;g[H-2:H,0:IW]=1;g[2:H-2,IW//2-1:IW//2+2]=1;return g
     def O_():

@@ -188,3 +188,7 @@ Tag sugerida: `ptBR-vX.Y` / `enUS-vX.Y`; anexe o `.ips` correspondente (`ptBR/pa
 
 ## 1994 ptBR v2.24 / enUS v2.16
 - Credito completo "MAIONI-2026 STONEBOAT-2017-2025" (ptBR sem o prefixo "PT-BR" por falta de tiles; enUS "EN-US MAIONI-2026 STONEBOAT-2017-2025"). Fonte 3x5 proporcional (I de 1 px, hifen de 2 px).
+
+## 1994 ptBR v2.25 / enUS v2.17
+- Tela de seleção de personagem com 2 jogadores: as caixas (sprites) atrás de nome e título agora aparecem como no modo 1 jogador (`tools/plates/caixa_2j.py`: NOP no desvio que trocava o conjunto de sprites por um vazio quando $1010==0, em 0x302E7B).
+- ptBR: removido 1 pixel solto entre o A e o R de "START" (recorte da letra A pegava um pixel do R).
