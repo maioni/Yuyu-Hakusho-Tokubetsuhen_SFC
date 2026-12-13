@@ -202,3 +202,7 @@ Tag sugerida: `ptBR-vX.Y` / `enUS-vX.Y`; anexe o `.ips` correspondente (`ptBR/pa
 - Banner EDIÇÃO ESPECIAL / SPECIAL EDITION na mesma posição nos dois idiomas (sem deslocamento vertical por idioma), sombra para cima/direita.
 - Subtítulo do ptBR passou a ficar dentro de uma só linha de tiles (23 tiles em vez de 43; ficou ~4 px mais alto), o que liberou tiles: crédito do ptBR agora "MAIONI-2026 STONEBOAT-2017-2025" em 2 linhas, na mesma posição do enUS (sem o prefixo "PT-BR", que não cabe).
 - Sem a caixa do 2J (pendente, limite de 128 sprites).
+
+## 1994 ptBR v2.28 (enUS sem mudança, continua v2.19)
+- Placa verde "CPU" (seleção de personagem 1J vs CPU) redesenhada no estilo do COM original: traço branco de 1 px com contorno escuro e cantos cinza, verde por dentro (C igual ao do COM; P e U na grade do O e do M). `tools/plates/jogador.py`, `Narrator/preset2.bin`.
+- Crédito do título do ptBR segue sem o prefixo "PT-BR" (não cabe em tiles).

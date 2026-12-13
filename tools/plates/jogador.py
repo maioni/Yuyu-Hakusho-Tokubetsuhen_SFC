@@ -21,18 +21,28 @@ for x0,bg in ((0,8),(32,7)):
         for dx in(-1,0,1):
             for dy in(-1,0,1):
                 if (x+dx,y+dy) not in body and get(x+dx,y+dy)==bg:put(x+dx,y+dy,1)
-# COM -> CPU (tag 32x16 = tiles 8-11 / linha 1)
-L={'C':[".xxxxxx.","xxxxxxxx","xx....xx"]+["xx......"]*6+["xx....xx","xxxxxxxx",".xxxxxx."],
-   'P':["xxxxxxx.","xxxxxxxx"]+["xx....xx"]*3+["xxxxxxxx","xxxxxxx."]+["xx......"]*5,
-   'U':["xx....xx"]*10+["xxxxxxxx",".xxxxxx."]}
+# COM -> CPU (tag 32x16 = tiles 8-11 / linha 1). Mesmo estilo do COM original: tracos de 1 px (5), cantos cinza (3/4),
+# contorno de 1 px (1) em volta e verde (6) no fundo. O C e igual ao do COM; P e U seguem a grade do O e do M.
+# mascaras (col,linha) na grade da tag: C cols 4..10, P cols 12..18, U cols 20..26, linhas 2..13
+S={}
+def st(c,r,v=5):S[(c,r)]=v
+for c in range(5,10):st(c,2);st(c,13)
+for r in range(3,13):st(4,r);st(10,r) if r<=3 or r>=12 else None
+st(5,3,3);st(9,3,3);st(5,12,4);st(9,12,4)
+for c in range(13,18):st(c,2);st(c,9)
+for r in range(3,10):st(18,r)
+for r in range(3,14):st(12,r)
+st(13,3,3);st(17,3,3);st(13,8,4);st(17,8,4)
+for r in range(2,13):st(20,r);st(26,r)
+for c in range(21,26):st(c,13)
+st(21,12,4);st(25,12,4)
 for y in range(1,15):
     for x in range(65,95):put(x,y,6)
-body={(66+i*10+c,2+r) for i,ch in enumerate('CPU') for r,row in enumerate(L[ch]) for c,v in enumerate(row) if v=='x'}
-for q in body:put(*q,5)
-for (x,y) in body:
+for (c,r),v in S.items():put(64+c,r,v)
+for (c,r) in S:
     for dx in(-1,0,1):
         for dy in(-1,0,1):
-            if (x+dx,y+dy) not in body:put(x+dx,y+dy,1)
+            if (c+dx,r+dy) not in S and 0<=r+dy<=15:put(64+c+dx,r+dy,1)
 open(sys.argv[1],'wb').write(d)
 if len(sys.argv)>2:
     from PIL import Image
