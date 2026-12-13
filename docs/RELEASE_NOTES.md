@@ -215,3 +215,6 @@ Tag sugerida: `ptBR-vX.Y` / `enUS-vX.Y`; anexe o `.ips` correspondente (`ptBR/pa
 
 ## 1994 ptBR v2.31 / enUS v2.20
 - Seleção 1J vs 2J (um contra um e equipes): o marcador "2" do jogador 2 sobre o retrato agora é azul, como no original japonês (estava vermelho). Em `write_mark` a paleta do marcador do 2P passou de 0 para 1 (`tools/plates/marca_2j.py`, 1 byte). Inclui as mudanças do ptBR v2.30 (J das placas); o enUS segue a v2.19 + este ajuste.
+
+## 1994 ptBR v2.32
+- Placas 1J/2J da seleção de personagens: o J agora tem o mesmo desenho do J da tela "Escolha o tipo de combate" (barra de 8 px, haste de 2 px, gancho para a esquerda), com o contorno do 1P/2P original. `tools/plates/jogador.py`.
