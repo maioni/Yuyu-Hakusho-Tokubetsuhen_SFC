@@ -72,8 +72,8 @@ SUBT={'enUS':'Yu Yu Hakusho - Ghost Files','ptBR':'Yu Yu Hakusho - Relatório do
 from pixfont import FN
 def subtitle():
     from scipy.ndimage import binary_dilation
-    t=SUBT[lang];oy=4;rr=np.random.default_rng(3)
-    def build(gaps,ox):
+    t=SUBT[lang];rr=np.random.default_rng(3)
+    def build(gaps,ox,oy=4):
         m=np.zeros((16,256),bool);x=0
         for k,ch in enumerate(t):
             top,rows=FN[ch];w=max((len(r) for r in rows),default=3)
@@ -85,11 +85,12 @@ def subtitle():
         n=len({g[r_*8:r_*8+8,c*8:c*8+8].tobytes() for r_ in(0,1) for c in range(32)}-{bytes(64*8)})
         return n,g,x-gaps[-1]
     best=None
-    for trial in range(1500):                              # espacamento 1 ou 2 px entre letras (o 1o teste e o padrao: tudo 1) p/ repetir mais tiles
+    for oy_ in ([int(os.environ['SOY'])] if 'SOY' in os.environ else [4]):
+     for trial in range(1500):                              # espacamento 1 ou 2 px entre letras (o 1o teste e o padrao: tudo 1) p/ repetir mais tiles
         gaps=np.ones(len(t),int) if trial==0 else 1+(rr.random(len(t))<0.3)
-        W=build(gaps,0)[2]
+        W=build(gaps,0,oy_)[2]
         for ox in range((256-W)//2-4,(256-W)//2+5):
-            n,g,_=build(gaps,ox)
+            n,g,_=build(gaps,ox,oy_)
             if best is None or n<best[0]:best=(n,g.tolist())
     g=best[1];print('subtitulo tiles',best[0])
     for r_ in (0,1):
@@ -412,6 +413,9 @@ if len(pool)>=6:                                             # credito em fonte 
             if best is None or u<best[0]:best=(u,c0,tl,NT)
         return best
     two=True;full=credit(T,TW_)
+    if full[0]>len(pool) and lang=='ptBR':                          # 2 linhas igual ao enUS: tenta sem o prefixo PT-BR antes de cair p/ 1 linha
+        T2='MAIONI-2026 STONEBOAT-2017-2025';f2=credit(T2,TWF(T2))
+        if f2[0]<=len(pool):T,TW_,full=T2,TWF(T2),f2
     if full[0]>len(pool):two=False;full=credit(T,TW_,False)       # sem tiles p/ 2 linhas: 1 linha (mais baixa)
     print('credito completo precisa',full[0],'pool',len(pool))
     if lang=='ptBR' and full[0]>len(pool):                          # sem tiles p/ o prefixo: tenta so os nomes e anos

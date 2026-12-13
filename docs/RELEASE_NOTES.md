@@ -197,3 +197,8 @@ Tag sugerida: `ptBR-vX.Y` / `enUS-vX.Y`; anexe o `.ips` correspondente (`ptBR/pa
 - Banner EDIÇÃO ESPECIAL / SPECIAL EDITION: sombra preta agora para cima e para a direita (como no JP), em vez de baixo/direita.
 - ptBR: a nova sombra usa mais tiles; crédito do rodapé passou para "MAIONI-2026 STONEBOAT" (sem "PT-BR" e sem os anos) por falta de tiles. enUS mantém o crédito completo.
 - Esta versão NÃO inclui a caixa do 2J (`caixa_2j.py` da v2.25): ela estourava o limite de 128 sprites e escondia o 17º e 18º personagem. Pendente.
+
+## 1994 ptBR v2.27 / enUS v2.19
+- Banner EDIÇÃO ESPECIAL / SPECIAL EDITION na mesma posição nos dois idiomas (sem deslocamento vertical por idioma), sombra para cima/direita.
+- Subtítulo do ptBR passou a ficar dentro de uma só linha de tiles (23 tiles em vez de 43; ficou ~4 px mais alto), o que liberou tiles: crédito do ptBR agora "MAIONI-2026 STONEBOAT-2017-2025" em 2 linhas, na mesma posição do enUS (sem o prefixo "PT-BR", que não cabe).
+- Sem a caixa do 2J (pendente, limite de 128 sprites).
