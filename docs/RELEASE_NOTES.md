@@ -7,6 +7,9 @@ Tag sugerida: `ptBR-vX.Y` / `enUS-vX.Y`; anexe o `.ips` correspondente (`ptBR/pa
 
 ## PT-BR
 
+### ptBR-v2.23 — `YuYuHakusho1994_ptBR_v2.23.ips`
+- Subtítulo completo de volta: "Yu Yu Hakusho - Relatório do Mundo Espiritual". Crédito do rodapé: "PT-BR MAIONI-2026 STONEBOAT" (sem os anos 2017-2025, faltam 2-3 tiles; `orig_logo.py` agora encurta o crédito em degraus).
+
 ### ptBR-v2.22 — `YuYuHakusho1994_ptBR_v2.22.ips`
 - Banner "EDIÇÃO ESPECIAL" com o texto da v2.7 (cores e sombra originais, sem esticar) sobre a placa do JP, com o brilho branco na base dourada acompanhando as letras (`orig_logo.py ... v27`). Base: v2.21.
 

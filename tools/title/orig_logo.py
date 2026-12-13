@@ -67,7 +67,7 @@ SUB={0:0,1:1,10:4}                                    # branco / contorno roxo (
 BAN={0:0,1:14,2:15,4:2,5:3,7:8,11:12,12:13,13:10,15:11} # paleta 0 do JP (mais proxima)
 COPY={0:0,1:1}
 VER={0:0,14:1,2:4,3:1}
-SUBT={'enUS':'Yu Yu Hakusho - Ghost Files','ptBR':'Relatório do Mundo Espiritual'}
+SUBT={'enUS':'Yu Yu Hakusho - Ghost Files','ptBR':'Yu Yu Hakusho - Relatório do Mundo Espiritual'}
 from pixfont import FN
 def subtitle():
     t=SUBT[lang];cols=[];x=0
@@ -232,11 +232,11 @@ def banner():
     if V27:
         tmask=tm0|np.isin(V,(15,))&False;ys0=np.where(tm0.any(1))[0];DY=round(19.5-(ys0.min()+ys0.max())/2)
         RM={1:14,2:15,11:12,12:13,13:10,15:11}   # indices do v2 -> cores do JP (medidas no v2.7: branco, sombra preta, creme, ouro...)
-        def draw(P0,dx=0):
-            P=P0.copy();B=np.zeros(P.shape,bool)
+        def draw(P0,dx=0,dd=0):
+            DYe=DY+dd;P=P0.copy();B=np.zeros(P.shape,bool)
             for y,x in zip(*np.where(tm0)):
-                if 0<=x+dx<256 and 0<=y+DY<32:P[y+DY,x+dx]=RM[V[y,x]];B[y+DY,x+dx]=1
-            cnt0=tm0.sum(1);cr0=np.where(cnt0>=0.45*cnt0.max())[0];bt=cr0.max()+DY      # linha de base das maiusculas
+                if 0<=x+dx<256 and 0<=y+DYe<32:P[y+DYe,x+dx]=RM[V[y,x]];B[y+DYe,x+dx]=1
+            cnt0=tm0.sum(1);cr0=np.where(cnt0>=0.45*cnt0.max())[0];bt=cr0.max()+DYe      # linha de base das maiusculas
             st=B[bt-2:bt+1].any(0)                           # brilho branco na base dourada sob os tracos (como o kanji do JP)
             for x in np.where(st)[0]:
                 if P[31,x] in(11,12):P[31,x]=14
@@ -246,7 +246,7 @@ def banner():
                     if 0<=x+d<256 and not st[x+d] and P[31,x+d]==11:P[31,x+d]=v
             return P
         tm=tm0
-    F0=fill(0);xs_=np.where(tm.any(0))[0];base=round(127.5-(xs_.min()+xs_.max())/2);cand=[draw(F0,d) for d in range(base-2,base+3)];P=min(cand,key=nt)
+    F0=fill(0);xs_=np.where(tm.any(0))[0];base=round(127.5-(xs_.min()+xs_.max())/2);cand=[draw(F0,d,e) for d in range(base-3,base+4) for e in ((-1,0,1) if V27 else (0,))] if V27 else [draw(F0,d) for d in range(base-2,base+3)];P=min(cand,key=nt)
     if lang=='ptBR' and not (FINO or SERIF or V27):                      # retoques do Daniel (v2.19): base mais clara e pixels de acento; chave 'x,y' da tela -> indice (None = cinza escuro da placa, idx de F0[11,102])
         import json,os
         for k,v in json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'fixt_ptbr.json'))).items():
@@ -381,7 +381,9 @@ if len(pool)>=6:                                             # credito em fonte 
         return best
     two=True;full=credit(T,TW_)
     if full[0]>len(pool):two=False;full=credit(T,TW_,False)       # sem tiles p/ 2 linhas: 1 linha (mais baixa)
-    if full[0]>len(pool):T=T.split(' ')[0]+' MAIONI';TW_=len(T)*4-1;full=credit(T,TW_,False)
+    for sfx in (' MAIONI-2026 STONEBOAT',' MAIONI-2026',' MAIONI'):         # encurta o credito ate caber nos tiles livres
+        if full[0]<=len(pool):break
+        T=T.split(' ')[0]+sfx;TW_=len(T)*4-1;full=credit(T,TW_,False)
     u,c0,tl,NT=full;ids={}
     for k_,k in enumerate(tl):
         r_,t=divmod(k_,NT)
