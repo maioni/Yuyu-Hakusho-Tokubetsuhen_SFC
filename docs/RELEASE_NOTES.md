@@ -185,3 +185,6 @@ Tag sugerida: `ptBR-vX.Y` / `enUS-vX.Y`; anexe o `.ips` correspondente (`ptBR/pa
 
 ### enUS-v0.1 — `Yuyu_enUS_v0.1.ips`
 - First draft: English battle text, names, intro and narrator (text only; menus and graphics still in Vietnamese).
+
+## 1994 ptBR v2.24 / enUS v2.16
+- Credito completo "MAIONI-2026 STONEBOAT-2017-2025" (ptBR sem o prefixo "PT-BR" por falta de tiles; enUS "EN-US MAIONI-2026 STONEBOAT-2017-2025"). Fonte 3x5 proporcional (I de 1 px, hifen de 2 px).

@@ -70,23 +70,26 @@ VER={0:0,14:1,2:4,3:1}
 SUBT={'enUS':'Yu Yu Hakusho - Ghost Files','ptBR':'Yu Yu Hakusho - Relatório do Mundo Espiritual'}
 from pixfont import FN
 def subtitle():
-    t=SUBT[lang];cols=[];x=0
-    for ch in t:
-        top,rows=FN[ch];w=max((len(r) for r in rows),default=3);cols.append((x,top,rows));x+=w+1
-    W=x-1;oy=4;best=None
-    for ox in range((256-W)//2-4,(256-W)//2+5):          # desloca 1-4 px p/ repetir mais tiles (poupa tiles do pool)
-        m=set()
-        for x0,top,rows in cols:
+    from scipy.ndimage import binary_dilation
+    t=SUBT[lang];oy=4;rr=np.random.default_rng(3)
+    def build(gaps,ox):
+        m=np.zeros((16,256),bool);x=0
+        for k,ch in enumerate(t):
+            top,rows=FN[ch];w=max((len(r) for r in rows),default=3)
             for r,row in enumerate(rows):
                 for c,v in enumerate(row):
-                    if v=='1':m.add((ox+x0+c,oy+1+top+r))
-        g=[[0]*256 for _ in range(16)]
-        for (x,y) in m:g[y][x]=1
-        for y in range(16):
-            for x in range(256):
-                if (x,y) not in m and any((x+dx,y+dy) in m for dx in(-1,0,1) for dy in(-1,0,1)):g[y][x]=4
-        n=len({tuple(g[r_*8+y][c*8+x] for y in range(8) for x in range(8)) for r_ in(0,1) for c in range(32)}-{(0,)*64})
-        if best is None or n<best[0]:best=(n,g)
+                    if v=='1':m[oy+1+top+r,ox+x+c]=1
+            x+=w+gaps[k]
+        g=m*1+(binary_dilation(m,np.ones((3,3)))&~m)*4
+        n=len({g[r_*8:r_*8+8,c*8:c*8+8].tobytes() for r_ in(0,1) for c in range(32)}-{bytes(64*8)})
+        return n,g,x-gaps[-1]
+    best=None
+    for trial in range(1500):                              # espacamento 1 ou 2 px entre letras (o 1o teste e o padrao: tudo 1) p/ repetir mais tiles
+        gaps=np.ones(len(t),int) if trial==0 else 1+(rr.random(len(t))<0.3)
+        W=build(gaps,0)[2]
+        for ox in range((256-W)//2-4,(256-W)//2+5):
+            n,g,_=build(gaps,ox)
+            if best is None or n<best[0]:best=(n,g.tolist())
     g=best[1];print('subtitulo tiles',best[0])
     for r_ in (0,1):
         for c in range(32):
@@ -355,7 +358,11 @@ subtitle();banner();movec(range(21,25),1,1,COPY,[(0,min((-1,0,1,2,3),key=lambda 
 if lang=='ptBR':pressione()
 if len(pool)>=6:                                             # credito em fonte 3x5, centralizado; tiles repetidos sao reaproveitados
     import json;F=json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'font3x5.json')))
-    T=('EN-US' if lang=='enUS' else 'PT-BR')+' MAIONI-2026 STONEBOAT-2017-2025';TW_=len(T)*4-1
+    F['I']=['1']*5;F['-']=['00','00','11','00','00']                     # I de 1 px e hifen de 2 px (fonte proporcional) p/ economizar tiles
+    ADV=lambda ch:2 if ch==' ' else len(F[ch][0])+1
+    XS=lambda T:[sum(ADV(c) for c in T[:i]) for i in range(len(T))]
+    TWF=lambda T:sum(ADV(c) for c in T)-1
+    T=('EN-US' if lang=='enUS' else 'PT-BR')+' MAIONI-2026 STONEBOAT-2017-2025';TW_=TWF(T)
     def credit(T,TW_,two=True):
         HH=16 if two else 8;G0=5 if two else 1
         best=None
@@ -370,7 +377,7 @@ if len(pool)>=6:                                             # credito em fonte 
                 if ch==' ':continue
                 for y,row in enumerate(F[ch]):
                     for x,v in enumerate(row):
-                        if v=='1':bm[G0+y][ox+i*4+x]=1
+                        if v=='1':bm[G0+y][ox+XS(T)[i]+x]=1
             full=[[1 if bm[y][x] else 0 for x in range(NT*8)] for y in range(HH)]
             for y in range(HH):
                 for x in range(NT*8):
@@ -381,9 +388,13 @@ if len(pool)>=6:                                             # credito em fonte 
         return best
     two=True;full=credit(T,TW_)
     if full[0]>len(pool):two=False;full=credit(T,TW_,False)       # sem tiles p/ 2 linhas: 1 linha (mais baixa)
+    print('credito completo precisa',full[0],'pool',len(pool))
+    if lang=='ptBR' and full[0]>len(pool):                          # sem tiles p/ o prefixo: tenta so os nomes e anos
+        T2='MAIONI-2026 STONEBOAT-2017-2025';f2=credit(T2,TWF(T2),False)
+        if f2[0]<=len(pool):T,TW_,full=T2,TWF(T2),f2
     for sfx in (' MAIONI-2026 STONEBOAT',' MAIONI-2026',' MAIONI'):         # encurta o credito ate caber nos tiles livres
         if full[0]<=len(pool):break
-        T=T.split(' ')[0]+sfx;TW_=len(T)*4-1;full=credit(T,TW_,False)
+        T=T.split(' ')[0]+sfx;TW_=TWF(T);full=credit(T,TW_,False)
     u,c0,tl,NT=full;ids={}
     for k_,k in enumerate(tl):
         r_,t=divmod(k_,NT)
