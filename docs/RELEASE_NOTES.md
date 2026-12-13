@@ -218,3 +218,6 @@ Tag sugerida: `ptBR-vX.Y` / `enUS-vX.Y`; anexe o `.ips` correspondente (`ptBR/pa
 
 ## 1994 ptBR v2.32
 - Placas 1J/2J da seleção de personagens: o J agora tem o mesmo desenho do J da tela "Escolha o tipo de combate" (barra de 8 px, haste de 2 px, gancho para a esquerda), com o contorno do 1P/2P original. `tools/plates/jogador.py`.
+
+## 1994 ptBR v2.33
+- J das etiquetas 1J/2J mais estreito (barra de 7 px, base de 7 px, sem o canto claro da direita), conforme o desenho do autor. CPU, enUS e o resto iguais à v2.32 (enUS segue v2.20). `tools/plates/jogador.py`.
