@@ -209,3 +209,6 @@ Tag sugerida: `ptBR-vX.Y` / `enUS-vX.Y`; anexe o `.ips` correspondente (`ptBR/pa
 
 ## 1994 ptBR v2.29 (enUS sem mudança, continua v2.19)
 - Placas 1J/2J: o J foi redesenhado no estilo do P original de 1P/2P (traço de 2 px, contorno escuro de 1 px, cantos claros). `tools/plates/jogador.py`, `Narrator/preset2.bin`.
+
+## 1994 ptBR v2.30
+- Placas 1J/2J: J fechado (gancho ligado à haste, sem falha na borda) e sem pixel cinza fora da área; contorno à esquerda do canto claro da barra.
