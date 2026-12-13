@@ -8,6 +8,7 @@ import sys,os,struct
 sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 import lzp
 jp,rin,rout,lang=sys.argv[1:5]
+KERN=int(os.environ.get('KERN','1'));KR=int(os.environ.get('KR','2'));KT=int(os.environ.get('KT','4000'));SHO=eval(os.environ.get('SHO','((-1,0),(0,1),(-1,1))'));DXR=int(os.environ.get('DXR','3'));DDR=int(os.environ.get('DDR','1'))
 V27=len(sys.argv)>5 and sys.argv[5]=='v27'          # texto do v2.7: pixels do banner v2 (cores e sombra originais) sem esticar nem estreitar
 SERIF=len(sys.argv)>5 and sys.argv[5].startswith('serif')     # fonte serifada (Liberation Serif Bold) no banner; 'serifN' = limiar de cobertura 0.N
 FINO=len(sys.argv)>5 and sys.argv[5]=='fino'      # variante com letras 1 px mais finas (sem o engrossamento a esquerda nem os retoques do Daniel)
@@ -235,10 +236,21 @@ def banner():
     if V27:
         tmask=tm0|np.isin(V,(15,))&False;ys0=np.where(tm0.any(1))[0];DY=round(19.5-(ys0.min()+ys0.max())/2)
         RM={1:14,2:15,11:12,12:13,13:10,15:11}   # indices do v2 -> cores do JP (medidas no v2.7: branco, sombra preta, creme, ouro...)
-        def draw(P0,dx=0,dd=0):
+        LC=(tm0&(V!=2)).any(0);RUNS=[];st_=None                      # colunas de cada letra (p/ ajuste fino de 1 px por letra)
+        for x_ in range(257):
+            if x_<256 and LC[x_] and st_ is None:st_=x_
+            if (x_==256 or not LC[x_]) and st_ is not None:RUNS.append((st_,x_-1));st_=None
+        RUNSH={}
+        def draw(P0,dx=0,dd=0,rs=None):
             DYe=DY+dd;P=P0.copy();B=np.zeros(P.shape,bool)
-            for y,x in zip(*np.where(tm0)):
-                if 0<=x+dx<256 and 0<=y+DYe<32:P[y+DYe,x+dx]=RM[V[y,x]];B[y+DYe,x+dx]=1
+            sx=np.zeros(256,int)
+            for (a_,b_),r_ in zip(RUNS,rs if rs is not None else [0]*len(RUNS)):sx[a_:b_+1]=r_
+            for y,x in zip(*np.where(tm0&(V!=2))):                 # letras (sem a sombra do v2, que ia para baixo/direita)
+                xx=x+dx+sx[x]
+                if 0<=xx<256 and 0<=y+DYe<32:P[y+DYe,xx]=RM[V[y,x]];B[y+DYe,xx]=1
+            for y,x in zip(*np.where(B.copy())):                 # sombra preta em cima e a direita, como no JP
+                for dy_,dx_ in SHO:
+                    if y+dy_>=10 and x+dx_<256 and not B[y+dy_,x+dx_]:P[y+dy_,x+dx_]=15
             cnt0=tm0.sum(1);cr0=np.where(cnt0>=0.45*cnt0.max())[0];bt=cr0.max()+DYe      # linha de base das maiusculas
             st=B[bt-2:bt+1].any(0)                           # brilho branco na base dourada sob os tracos (como o kanji do JP)
             for x in np.where(st)[0]:
@@ -249,7 +261,17 @@ def banner():
                     if 0<=x+d<256 and not st[x+d] and P[31,x+d]==11:P[31,x+d]=v
             return P
         tm=tm0
-    F0=fill(0);xs_=np.where(tm.any(0))[0];base=round(127.5-(xs_.min()+xs_.max())/2);cand=[draw(F0,d,e) for d in range(base-3,base+4) for e in ((-1,0,1) if V27 else (0,))] if V27 else [draw(F0,d) for d in range(base-2,base+3)];P=min(cand,key=nt)
+    F0=fill(0);xs_=np.where((tm&(V!=2) if V27 else tm).any(0))[0];base=round(127.5-(xs_.min()+xs_.max())/2);cand=[draw(F0,d,e) for d in range(base-DXR,base+DXR+1) for e in (tuple(range(-DDR,DDR+1)) if V27 else (0,))] if V27 else [draw(F0,d) for d in range(base-2,base+3)];P=min(cand,key=nt);print('banner tiles',nt(P))
+    if V27 and KERN:                                  # ajuste fino de 1 px por letra (busca aleatoria) p/ repetir mais tiles
+        rg=np.random.default_rng(11);bd=(d0:=min(((nt(draw(F0,d,e)),d,e) for d in range(base-DXR,base+DXR+1) for e in range(-DDR,DDR+1))))
+        best=(bd[0],bd[1],bd[2],[0]*len(RUNS))
+        for _ in range(KT):
+            rs=[int(v) for v in rg.integers(-KR,KR+1,len(RUNS))]
+            ok=all(RUNS[i+1][0]+rs[i+1]-(RUNS[i][1]+rs[i])>=2 for i in range(len(RUNS)-1))
+            if not ok:continue
+            d=int(rg.integers(base-DXR,base+DXR+1));e=int(rg.integers(-DDR,DDR+1));n=nt(draw(F0,d,e,rs))
+            if n<best[0]:best=(n,d,e,rs)
+        P=draw(F0,best[1],best[2],best[3]);print('banner tiles apos ajuste por letra',best[0])
     if lang=='ptBR' and not (FINO or SERIF or V27):                      # retoques do Daniel (v2.19): base mais clara e pixels de acento; chave 'x,y' da tela -> indice (None = cinza escuro da placa, idx de F0[11,102])
         import json,os
         for k,v in json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'fixt_ptbr.json'))).items():
@@ -395,6 +417,10 @@ if len(pool)>=6:                                             # credito em fonte 
     if lang=='ptBR' and full[0]>len(pool):                          # sem tiles p/ o prefixo: tenta so os nomes e anos
         T2='MAIONI-2026 STONEBOAT-2017-2025';f2=credit(T2,TWF(T2),False)
         if f2[0]<=len(pool):T,TW_,full=T2,TWF(T2),f2
+        else:
+            for T2 in ('MAIONI-2026 STONEBOAT-17-25','MAIONI-2026 STONEBOAT'):
+                f2=credit(T2,TWF(T2),False)
+                if f2[0]<=len(pool):T,TW_,full=T2,TWF(T2),f2;break
     for sfx in (' MAIONI-2026 STONEBOAT',' MAIONI-2026',' MAIONI'):         # encurta o credito ate caber nos tiles livres
         if full[0]<=len(pool):break
         T=T.split(' ')[0]+sfx;TW_=TWF(T);full=credit(T,TW_,False)

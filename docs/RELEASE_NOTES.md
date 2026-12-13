@@ -192,3 +192,8 @@ Tag sugerida: `ptBR-vX.Y` / `enUS-vX.Y`; anexe o `.ips` correspondente (`ptBR/pa
 ## 1994 ptBR v2.25 / enUS v2.17
 - Tela de seleção de personagem com 2 jogadores: as caixas (sprites) atrás de nome e título agora aparecem como no modo 1 jogador (`tools/plates/caixa_2j.py`: NOP no desvio que trocava o conjunto de sprites por um vazio quando $1010==0, em 0x302E7B).
 - ptBR: removido 1 pixel solto entre o A e o R de "START" (recorte da letra A pegava um pixel do R).
+
+## 1994 ptBR v2.26 / enUS v2.18
+- Banner EDIÇÃO ESPECIAL / SPECIAL EDITION: sombra preta agora para cima e para a direita (como no JP), em vez de baixo/direita.
+- ptBR: a nova sombra usa mais tiles; crédito do rodapé passou para "MAIONI-2026 STONEBOAT" (sem "PT-BR" e sem os anos) por falta de tiles. enUS mantém o crédito completo.
+- Esta versão NÃO inclui a caixa do 2J (`caixa_2j.py` da v2.25): ela estourava o limite de 128 sprites e escondia o 17º e 18º personagem. Pendente.
