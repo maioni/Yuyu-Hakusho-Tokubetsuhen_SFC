@@ -206,3 +206,6 @@ Tag sugerida: `ptBR-vX.Y` / `enUS-vX.Y`; anexe o `.ips` correspondente (`ptBR/pa
 ## 1994 ptBR v2.28 (enUS sem mudança, continua v2.19)
 - Placa verde "CPU" (seleção de personagem 1J vs CPU) redesenhada no estilo do COM original: traço branco de 1 px com contorno escuro e cantos cinza, verde por dentro (C igual ao do COM; P e U na grade do O e do M). `tools/plates/jogador.py`, `Narrator/preset2.bin`.
 - Crédito do título do ptBR segue sem o prefixo "PT-BR" (não cabe em tiles).
+
+## 1994 ptBR v2.29 (enUS sem mudança, continua v2.19)
+- Placas 1J/2J: o J foi redesenhado no estilo do P original de 1P/2P (traço de 2 px, contorno escuro de 1 px, cantos claros). `tools/plates/jogador.py`, `Narrator/preset2.bin`.
