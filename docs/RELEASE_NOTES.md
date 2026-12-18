@@ -7,78 +7,78 @@ Tag sugerida: `ptBR-vX.Y` / `enUS-vX.Y`; anexe o `.ips` correspondente (`ptBR/pa
 
 ## PT-BR
 
-### ptBR-v2.23 — `YuYuHakusho1994_ptBR_v2.23.ips`
+### ptBR-v9.23 — `YuYuHakusho1994_ptBR_v9.23.ips`
 - Subtítulo completo de volta: "Yu Yu Hakusho - Relatório do Mundo Espiritual". Crédito do rodapé: "PT-BR MAIONI-2026 STONEBOAT" (sem os anos 2017-2025, faltam 2-3 tiles; `orig_logo.py` agora encurta o crédito em degraus).
 
-### ptBR-v2.22 — `YuYuHakusho1994_ptBR_v2.22.ips`
+### ptBR-v9.22 — `YuYuHakusho1994_ptBR_v9.22.ips`
 - Banner "EDIÇÃO ESPECIAL" com o texto da v2.7 (cores e sombra originais, sem esticar) sobre a placa do JP, com o brilho branco na base dourada acompanhando as letras (`orig_logo.py ... v27`). Base: v2.21.
 
-### ptBR-v2.21 — `YuYuHakusho1994_ptBR_v2.21.ips`
+### ptBR-v9.21 — `YuYuHakusho1994_ptBR_v9.21.ips`
 - Rótulo amarelo do HUD: 1 px de espaço entre o kanji 霊, "Energia" e "MP" (E de 3 px e r-g encostados para caber nos 6 tiles). Base: v2.19.
 
-### ptBR-v2.19 / v2.20 — `YuYuHakusho1994_ptBR_v2.19.ips`, `..._v2.20.ips`
+### ptBR-v9.19 / v2.20 — `YuYuHakusho1994_ptBR_v9.19.ips`, `..._v2.20.ips`
 - v2.19: banner "EDIÇÃO ESPECIAL" com os retoques do Daniel (linha de base mais clara, pés das letras, til e cedilha; `tools/title/fixt_ptbr.json`).
 - v2.20 (alternativa): mesma base, mas letras 1 px mais finas (sem o engrossamento à esquerda; `orig_logo.py ... ptBR fino`) e sem os retoques.
 
-### ptBR-v2.18 — `YuYuHakusho1994_ptBR_v2.18.ips`
+### ptBR-v9.18 — `YuYuHakusho1994_ptBR_v9.18.ips`
 - Placas do tipo de combate: base dos J, do P de "CPU" e do "2" (placa 2J) com uma linha a mais, alinhada à base do C (retoque do Daniel).
 
-### ptBR-v2.17 — `YuYuHakusho1994_ptBR_v2.17.ips`
+### ptBR-v9.17 — `YuYuHakusho1994_ptBR_v9.17.ips`
 - Placa "1J vs 2J": contorno escuro nas pontas da barra superior dos dois J (como na placa do CPU).
 
-### ptBR-v2.16 — `YuYuHakusho1994_ptBR_v2.16.ips`
+### ptBR-v9.16 — `YuYuHakusho1994_ptBR_v9.16.ips`
 - Placa "2J": faltava 1 pixel de contorno à direita do segundo J (2 px de altura).
 
-### ptBR-v2.15 — `YuYuHakusho1994_ptBR_v2.15.ips`
+### ptBR-v9.15 — `YuYuHakusho1994_ptBR_v9.15.ips`
 - Placas do tipo de combate com os retoques do Daniel sobre a v2.14: cantos sombreados do J, contorno do J na barra superior, fundo da arte ao redor do J, haste do P de "CPU" fechada e sombreado interno do P/U.
 
-### ptBR-v2.14 — `YuYuHakusho1994_ptBR_v2.14.ips`
+### ptBR-v9.14 — `YuYuHakusho1994_ptBR_v9.14.ips`
 - Tela "Escolha o tipo de combate": placas "1P vs COM / 1P vs 2P" → **1J vs CPU / 1J vs 2J**. O P vira J no mesmo estilo da letra (traço de 2 px, contorno 1 px) e em "COM" o C fica, O→P e M→U (`tools/plates/tipo_combate.py`; os gráficos estão em 0x188000 e 0x185FF9 da ROM, recomprimidos no mesmo lugar). enUS não muda.
 
-### ptBR-v2.13 — `YuYuHakusho1994_ptBR_v2.13.ips`
+### ptBR-v9.13 — `YuYuHakusho1994_ptBR_v9.13.ips`
 - Crédito completo "PT-BR MAIONI-2026 STONEBOAT-2017-2025" (sem tiles para centralizar na vertical como no enUS: fica numa linha de tiles, mais baixa). Para liberar tiles o subtítulo de cima passou a "Relatório do Mundo Espiritual" (sem "Yu Yu Hakusho -").
 
-### ptBR-v2.12 — `YuYuHakusho1994_ptBR_v2.12.ips`
+### ptBR-v9.12 — `YuYuHakusho1994_ptBR_v9.12.ips`
 - Crédito "PT-BR MAIONI" centralizado e sem corte do contorno à esquerda (mesmo conteúdo visual do v2.11 no resto).
 
-### ptBR-v2.11 — `YuYuHakusho1994_ptBR_v2.11.ips`
+### ptBR-v9.11 — `YuYuHakusho1994_ptBR_v9.11.ips`
 - Placa "EDIÇÃO ESPECIAL": letras 1 px mais grossas. Crédito do rodapé uma linha mais abaixo, fora da área do "NAMCO". Continua só "PT-BR MAIONI" (faltam tiles para o crédito completo).
 
-### ptBR-v2.10 — `YuYuHakusho1994_ptBR_v2.10.ips`
+### ptBR-v9.10 — `YuYuHakusho1994_ptBR_v9.10.ips`
 - Placa "EDIÇÃO ESPECIAL": traço um pouco mais grosso (hastes de 1 px viram 2 px) e degradê com a mesma sequência de cores do kanji do JP (dourado claro, creme, branco, dourado escuro, volta ao branco).
 
-### ptBR-v2.9 — `YuYuHakusho1994_ptBR_v2.9.ips`
+### ptBR-v9.9 — `YuYuHakusho1994_ptBR_v9.9.ips`
 - Placa "EDIÇÃO ESPECIAL": traço mais fino e letras mais estreitas (texto de ~120 px), com folga nas laterais da placa e mais espaço entre as letras; mesmo contorno, degradê e brilho do v2.8.
 
-### ptBR-v2.8 — `YuYuHakusho1994_ptBR_v2.8.ips`
+### ptBR-v9.8 — `YuYuHakusho1994_ptBR_v9.8.ips`
 - Placa "EDIÇÃO ESPECIAL": usa a placa original do JP (mármore cinza + base dourada, sem o kanji); letras na altura do kanji, traço mais grosso, contorno preto em cima/à direita, degradê dourado claro→branco e dourado escuro→branco, brilho branco na base dourada, acentos e cedilha dentro da placa cinza.
 - PRESSIONE START (estilo serifado do original); crédito "PT-BR MAIONI".
 
-### ptBR-v2.7 — `YuYuHakusho1994_ptBR_v2.7.ips`
+### ptBR-v9.7 — `YuYuHakusho1994_ptBR_v9.7.ips`
 - Título: PRESSIONE START (estilo serifado do original) no lugar do PRESS START japonês; as linhas de copyright seguem a centralização do original, o © é redondo e do tamanho do JP, e "©1994 NAMCO LTD." é idêntico ao original. Crédito de baixo encurtado para "PT-BR MAIONI" (faltam tiles).
 
-### ptBR-v2.6 — `YuYuHakusho1994_ptBR_v2.6.ips` (patch único; mesmo conteúdo de `Yuyu_PTBR_v2.6.ips`, renomeado para seguir o padrão do 1993)
+### ptBR-v9.6 — `YuYuHakusho1994_ptBR_v9.6.ips` (patch único; mesmo conteúdo de `Yuyu_PTBR_v2.6.ips`, renomeado para seguir o padrão do 1993)
 - A partir daqui só existe o logo japonês original (sem variante de logo personalizado): conteúdo idêntico ao `Yuyu_PTBR_v2.5_LogoOriginal`. Subtítulo fino, linha de versão "PT-BR MAIONI-STONEBOAT", PRESS START serifado, J largo.
 
-### ptBR-v2.5 — `Yuyu_PTBR_v2.5.ips` / `Yuyu_PTBR_v2.5_LogoOriginal.ips`
+### ptBR-v9.5 — `Yuyu_PTBR_v2.5.ips` / `Yuyu_PTBR_v2.5_LogoOriginal.ips`
 - Logo personalizado: a linha de versão de baixo agora é branca com contorno roxo (antes verde), como na `_LogoOriginal`. A `_LogoOriginal` é visualmente igual à v2.4.
 
-### ptBR-v2.4 — `Yuyu_PTBR_v2.4.ips` / `Yuyu_PTBR_v2.4_LogoOriginal.ips`
+### ptBR-v9.4 — `Yuyu_PTBR_v2.4.ips` / `Yuyu_PTBR_v2.4_LogoOriginal.ips`
 - Logo personalizado: subtítulo de cima ("Relatório do Mundo Espiritual") na mesma fonte de pixel fina da `_LogoOriginal`, e linha de versão de baixo no formato curto "PT-BR MAIONI-STONEBOAT" (`tools/title/toptext.py`). A `_LogoOriginal` é visualmente igual à v2.3.
 
-### ptBR-v2.3 — `Yuyu_PTBR_v2.3.ips` / `Yuyu_PTBR_v2.3_LogoOriginal.ips`
+### ptBR-v9.3 — `Yuyu_PTBR_v2.3.ips` / `Yuyu_PTBR_v2.3_LogoOriginal.ips`
 - PRESSIONE START redesenhado no estilo serifado fino do original japonês (antes: sans grosso com sombra) — `tools/title/pressstart.py`. Na `_LogoOriginal` continua o PRESS START do JP.
 - `_LogoOriginal`: subtítulo em fonte de pixel fina (traço de 1 px, branco com contorno roxo), no estilo do furigana japonês.
 - Etiqueta "J" (1J/2J) com a barra de cima na largura das letras de CPU.
 
-### ptBR-v2.2 — `Yuyu_PTBR_v2.2.ips` / `Yuyu_PTBR_v2.2_LogoOriginal.ips`
+### ptBR-v9.2 — `Yuyu_PTBR_v2.2.ips` / `Yuyu_PTBR_v2.2_LogoOriginal.ips`
 - `_LogoOriginal`: subtítulo completo "Yu Yu Hakusho - Relatório do Mundo Espiritual" (mesma fonte do v2.0). Sem espaço de tiles, a linha de crédito da tela foi removida nesta variante. A variante de logo personalizado é idêntica à v2.1.
 
-### ptBR-v2.1 — `Yuyu_PTBR_v2.1.ips` (logo personalizado) e `Yuyu_PTBR_v2.1_LogoOriginal.ips` (logo japonês original)
+### ptBR-v9.1 — `Yuyu_PTBR_v2.1.ips` (logo personalizado) e `Yuyu_PTBR_v2.1_LogoOriginal.ips` (logo japonês original)
 - Etiquetas de jogador: 1P/2P → **1J/2J** e COM → **CPU** (`ptBR/Narrator/preset2.bin`, `tools/plates/jogador.py`).
 - `_LogoOriginal`: título com o logo 幽遊白書 original; subtítulo "Relatório do Mundo Espiritual" no lugar do furigana, faixa "Edição Especial", copyright e PRESS START do jogo japonês (`tools/title/orig_logo.py`). Crédito na tela encurtado (sem espaço de tiles).
 
-### ptBR-v2.0 — `Yuyu_PTBR_v2.0.ips`
+### ptBR-v9.0 — `Yuyu_PTBR_v2.0.ips`
 - Nomes dos golpes unificados com a tradução de 1993 (v1.0): Onda Espiritual (antes Bala de Luz Espiritual), Espada, surja!, Grande Roda (antes Roda Demoníaca), Barreira de Vento Explosivo, Punho do Furacão/Golpe da Rajada/Corte do Vendaval **Shura** (antes Asura), Réquiem do Inferno (antes Canção do Inferno), 16 Cortes, Dança da Morte.
 - Numeração: v2.0 é a nova linha unificada dos dois jogos (substitui a série 8.x).
 
@@ -111,53 +111,53 @@ Tag sugerida: `ptBR-vX.Y` / `enUS-vX.Y`; anexe o `.ips` correspondente (`ptBR/pa
 
 ## English (EN-US)
 
-### enUS-v2.15 — `YuYuHakusho1994_enUS_v2.15.ips`
+### enUS-v9.15 — `YuYuHakusho1994_enUS_v9.15.ips`
 - "SPECIAL EDITION" banner with the v2.7 text (original colours and shadow, not stretched) on the JP plate, white glow on the gold base following the letters. Base: v2.14.
 
-### enUS-v2.14 — `YuYuHakusho1994_enUS_v2.14.ips`
+### enUS-v9.14 — `YuYuHakusho1994_enUS_v9.14.ips`
 - Yellow HUD label: 1 px gap between the 霊 kanji, "Energy" and "MP" (3 px E to fit the 6 tiles).
 
-### enUS-v2.13 — `YuYuHakusho1994_enUS_v2.13.ips`
+### enUS-v9.13 — `YuYuHakusho1994_enUS_v9.13.ips`
 - Crédito "EN-US MAIONI-2026 STONEBOAT-2017-2025" centralizado na vertical entre o NAMCO e o fim da tela.
 
-### enUS-v2.12 — `YuYuHakusho1994_enUS_v2.12.ips`
+### enUS-v9.12 — `YuYuHakusho1994_enUS_v9.12.ips`
 - Crédito "EN-US MAIONI-2026 STONEBOAT-2017-2025" centralizado e sem corte do contorno à esquerda.
 
-### enUS-v2.11 — `YuYuHakusho1994_enUS_v2.11.ips`
+### enUS-v9.11 — `YuYuHakusho1994_enUS_v9.11.ips`
 - Placa "SPECIAL EDITION": letras 1 px mais grossas. Crédito do rodapé abaixo da linha NAMCO: "EN-US MAIONI-2026 STONEBOAT-2017-2025".
 
-### enUS-v2.10 — `YuYuHakusho1994_enUS_v2.10.ips`
-- Placa "SPECIAL EDITION": mesmo ajuste de traço e degradê do ptBR v2.10.
+### enUS-v9.10 — `YuYuHakusho1994_enUS_v9.10.ips`
+- Placa "SPECIAL EDITION": mesmo ajuste de traço e degradê do ptBR v9.10.
 
-### enUS-v2.9 — `YuYuHakusho1994_enUS_v2.9.ips`
-- Placa "SPECIAL EDITION": mesmo ajuste de traço/largura/espaçamento do ptBR v2.9.
+### enUS-v9.9 — `YuYuHakusho1994_enUS_v9.9.ips`
+- Placa "SPECIAL EDITION": mesmo ajuste de traço/largura/espaçamento do ptBR v9.9.
 
-### enUS-v2.8 — `YuYuHakusho1994_enUS_v2.8.ips`
+### enUS-v9.8 — `YuYuHakusho1994_enUS_v9.8.ips`
 - Placa "SPECIAL EDITION" com o mesmo desenho da versão ptBR (placa original do JP, altura do kanji, contorno, degradê e brilho da base).
 
-### enUS-v2.7 — `YuYuHakusho1994_enUS_v2.7.ips`
+### enUS-v9.7 — `YuYuHakusho1994_enUS_v9.7.ips`
 - Title: copyright lines centered like the Japanese original, round © at the original size, and "©1994 NAMCO LTD." identical to the original.
 
-### enUS-v2.6 — `YuYuHakusho1994_enUS_v2.6.ips` (single patch; same content as `Yuyu_enUS_v2.6.ips`, renamed to match the 1993 naming)
-- From now on only the original Japanese logo exists (no custom-logo variant): identical to `Yuyu_enUS_v2.5_LogoOriginal`.
+### enUS-v9.6 — `YuYuHakusho1994_enUS_v9.6.ips` (single patch; same content as `Yuyu_enUS_v9.6.ips`, renamed to match the 1993 naming)
+- From now on only the original Japanese logo exists (no custom-logo variant): identical to `Yuyu_enUS_v9.5_LogoOriginal`.
 
-### enUS-v2.5 — `Yuyu_enUS_v2.5.ips` / `Yuyu_enUS_v2.5_LogoOriginal.ips`
+### enUS-v9.5 — `Yuyu_enUS_v9.5.ips` / `Yuyu_enUS_v9.5_LogoOriginal.ips`
 - Custom logo: the bottom version line is now white with a purple outline (was green), like `_LogoOriginal`. `_LogoOriginal` looks the same as v2.4.
 
-### enUS-v2.4 — `Yuyu_enUS_v2.4.ips` / `Yuyu_enUS_v2.4_LogoOriginal.ips`
+### enUS-v9.4 — `Yuyu_enUS_v9.4.ips` / `Yuyu_enUS_v9.4_LogoOriginal.ips`
 - Custom logo: top subtitle ("Ghost Files") in the same thin pixel font as `_LogoOriginal`, and the bottom version line in the short "EN-US MAIONI-STONEBOAT" format (`tools/title/toptext.py`). `_LogoOriginal` looks the same as v2.3.
 
-### enUS-v2.3 — `Yuyu_enUS_v2.3.ips` / `Yuyu_enUS_v2.3_LogoOriginal.ips`
+### enUS-v9.3 — `Yuyu_enUS_v9.3.ips` / `Yuyu_enUS_v9.3_LogoOriginal.ips`
 - PRESS START redrawn in the thin slab-serif style of the Japanese original (`tools/title/pressstart.py`).
 - `_LogoOriginal`: subtitle in a thin pixel font (1 px strokes), in the style of the Japanese furigana.
 
-### enUS-v2.2 — `Yuyu_enUS_v2.2.ips` / `Yuyu_enUS_v2.2_LogoOriginal.ips`
+### enUS-v9.2 — `Yuyu_enUS_v9.2.ips` / `Yuyu_enUS_v9.2_LogoOriginal.ips`
 - `_LogoOriginal`: full subtitle "Yu Yu Hakusho - Ghost Files" (same font as v2.0); credit line shortened to "EN-US MAIONI-STONEBOAT". The custom-logo variant is identical to v2.1.
 
-### enUS-v2.1 — `Yuyu_enUS_v2.1.ips` (custom logo, same as v2.0) and `Yuyu_enUS_v2.1_LogoOriginal.ips` (original Japanese logo)
+### enUS-v9.1 — `Yuyu_enUS_v9.1.ips` (custom logo, same as v2.0) and `Yuyu_enUS_v9.1_LogoOriginal.ips` (original Japanese logo)
 - `_LogoOriginal`: title with the original 幽遊白書 logo; "Ghost Files" subtitle in the furigana slot, "Special Edition" banner, translated copyright/version line and the original PRESS START (`tools/title/orig_logo.py`).
 
-### enUS-v2.0 — `Yuyu_enUS_v2.0.ips`
+### enUS-v9.0 — `Yuyu_enUS_v9.0.ips`
 - Move names unified with the 1993 translation (v1.0): Spirit Wave (was Spirit Light Bullet), Sword, rise!, Ruler Mine (was Mine of the Ruler), Shura Whirlwind Fist / Shura Thrust Gale Strike / Shura Raging Wind Slash (was Asura).
 - Numbering: v2.0 is the new unified line for both games.
 
@@ -186,38 +186,38 @@ Tag sugerida: `ptBR-vX.Y` / `enUS-vX.Y`; anexe o `.ips` correspondente (`ptBR/pa
 ### enUS-v0.1 — `Yuyu_enUS_v0.1.ips`
 - First draft: English battle text, names, intro and narrator (text only; menus and graphics still in Vietnamese).
 
-## 1994 ptBR v2.24 / enUS v2.16
+## 1994 ptBR v9.24 / enUS v9.16
 - Credito completo "MAIONI-2026 STONEBOAT-2017-2025" (ptBR sem o prefixo "PT-BR" por falta de tiles; enUS "EN-US MAIONI-2026 STONEBOAT-2017-2025"). Fonte 3x5 proporcional (I de 1 px, hifen de 2 px).
 
-## 1994 ptBR v2.25 / enUS v2.17
+## 1994 ptBR v9.25 / enUS v9.17
 - Tela de seleção de personagem com 2 jogadores: as caixas (sprites) atrás de nome e título agora aparecem como no modo 1 jogador (`tools/plates/caixa_2j.py`: NOP no desvio que trocava o conjunto de sprites por um vazio quando $1010==0, em 0x302E7B).
 - ptBR: removido 1 pixel solto entre o A e o R de "START" (recorte da letra A pegava um pixel do R).
 
-## 1994 ptBR v2.26 / enUS v2.18
+## 1994 ptBR v9.26 / enUS v9.18
 - Banner EDIÇÃO ESPECIAL / SPECIAL EDITION: sombra preta agora para cima e para a direita (como no JP), em vez de baixo/direita.
 - ptBR: a nova sombra usa mais tiles; crédito do rodapé passou para "MAIONI-2026 STONEBOAT" (sem "PT-BR" e sem os anos) por falta de tiles. enUS mantém o crédito completo.
 - Esta versão NÃO inclui a caixa do 2J (`caixa_2j.py` da v2.25): ela estourava o limite de 128 sprites e escondia o 17º e 18º personagem. Pendente.
 
-## 1994 ptBR v2.27 / enUS v2.19
+## 1994 ptBR v9.27 / enUS v9.19
 - Banner EDIÇÃO ESPECIAL / SPECIAL EDITION na mesma posição nos dois idiomas (sem deslocamento vertical por idioma), sombra para cima/direita.
 - Subtítulo do ptBR passou a ficar dentro de uma só linha de tiles (23 tiles em vez de 43; ficou ~4 px mais alto), o que liberou tiles: crédito do ptBR agora "MAIONI-2026 STONEBOAT-2017-2025" em 2 linhas, na mesma posição do enUS (sem o prefixo "PT-BR", que não cabe).
 - Sem a caixa do 2J (pendente, limite de 128 sprites).
 
-## 1994 ptBR v2.28 (enUS sem mudança, continua v2.19)
+## 1994 ptBR v9.28 (enUS sem mudança, continua v2.19)
 - Placa verde "CPU" (seleção de personagem 1J vs CPU) redesenhada no estilo do COM original: traço branco de 1 px com contorno escuro e cantos cinza, verde por dentro (C igual ao do COM; P e U na grade do O e do M). `tools/plates/jogador.py`, `Narrator/preset2.bin`.
 - Crédito do título do ptBR segue sem o prefixo "PT-BR" (não cabe em tiles).
 
-## 1994 ptBR v2.29 (enUS sem mudança, continua v2.19)
+## 1994 ptBR v9.29 (enUS sem mudança, continua v2.19)
 - Placas 1J/2J: o J foi redesenhado no estilo do P original de 1P/2P (traço de 2 px, contorno escuro de 1 px, cantos claros). `tools/plates/jogador.py`, `Narrator/preset2.bin`.
 
-## 1994 ptBR v2.30
+## 1994 ptBR v9.30
 - Placas 1J/2J: J fechado (gancho ligado à haste, sem falha na borda) e sem pixel cinza fora da área; contorno à esquerda do canto claro da barra.
 
-## 1994 ptBR v2.31 / enUS v2.20
-- Seleção 1J vs 2J (um contra um e equipes): o marcador "2" do jogador 2 sobre o retrato agora é azul, como no original japonês (estava vermelho). Em `write_mark` a paleta do marcador do 2P passou de 0 para 1 (`tools/plates/marca_2j.py`, 1 byte). Inclui as mudanças do ptBR v2.30 (J das placas); o enUS segue a v2.19 + este ajuste.
+## 1994 ptBR v9.31 / enUS v9.20
+- Seleção 1J vs 2J (um contra um e equipes): o marcador "2" do jogador 2 sobre o retrato agora é azul, como no original japonês (estava vermelho). Em `write_mark` a paleta do marcador do 2P passou de 0 para 1 (`tools/plates/marca_2j.py`, 1 byte). Inclui as mudanças do ptBR v9.30 (J das placas); o enUS segue a v2.19 + este ajuste.
 
-## 1994 ptBR v2.32
+## 1994 ptBR v9.32
 - Placas 1J/2J da seleção de personagens: o J agora tem o mesmo desenho do J da tela "Escolha o tipo de combate" (barra de 8 px, haste de 2 px, gancho para a esquerda), com o contorno do 1P/2P original. `tools/plates/jogador.py`.
 
-## 1994 ptBR v2.33
+## 1994 ptBR v9.33
 - J das etiquetas 1J/2J mais estreito (barra de 7 px, base de 7 px, sem o canto claro da direita), conforme o desenho do autor. CPU, enUS e o resto iguais à v2.32 (enUS segue v2.20). `tools/plates/jogador.py`.
