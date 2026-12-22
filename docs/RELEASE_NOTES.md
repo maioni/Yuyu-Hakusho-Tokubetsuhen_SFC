@@ -221,3 +221,10 @@ Tag sugerida: `ptBR-vX.Y` / `enUS-vX.Y`; anexe o `.ips` correspondente (`ptBR/pa
 
 ## 1994 ptBR v9.33
 - J das etiquetas 1J/2J mais estreito (barra de 7 px, base de 7 px, sem o canto claro da direita), conforme o desenho do autor. CPU, enUS e o resto iguais à v2.32 (enUS segue v2.20). `tools/plates/jogador.py`.
+
+## 1994 ptBR v10.0 / enUS v10.0
+- Paletas alternativas na seleção: L / R alternam paleta 1 / 2 do lutador sob o cursor (retrato com moldura dourada); mesmo lutador com a mesma paleta: o 2P recebe a outra.
+- Transformações (Youko Kurama, Genkai jovem, Toguro 100%) liberadas sem o código BABYBABY.
+- A paleta 2 vale também nos modos Torneio, Campeonato e Equipe: retratos pequenos da chave, da ordem das equipes e da ordem definida recoloridos (paleta de objeto livre da tela) e a luta usa a paleta 2 (no torneio, `$02D0` por participante).
+- Limites: se os dois jogadores usam a paleta 2, só o P1 aparece recolorido nos retratos pequenos; na Equipe só o último lutador onde se apertou L/R fica com a paleta 2.
+- Preview do repositório atualizado com as novidades. Código em `tools/paletas/` e `tools/secretos/`.
