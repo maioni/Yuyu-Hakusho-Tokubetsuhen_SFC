@@ -12,4 +12,11 @@
 - Mesmo lutador com a mesma paleta: o jogador 2 recebe a outra, como no original.
 
 Técnico: código no banco livre `$EE:8000`; ganchos em `$89:E42C` (L/R), `$89:CF2B` (confirmação,
-grava `$0E12`/`$1012`) e `$89:CFA1` (mesmo lutador); variáveis em `$7F:FE00-$7F:FE11` (WRAM sem uso, inclusive com o código ativo; `$7F:F000` é buffer da descompressão).
+grava `$0E12`/`$1012`) e `$89:CFA1` (mesmo lutador); variáveis em `$7F:FE00-$7F:FE1B` (WRAM sem uso, inclusive com o código ativo; `$7F:F000` é buffer da descompressão).
+
+Modos Torneio, Campeonato e Equipe: a paleta 2 também vale nesses modos. Nos retratos pequenos
+(chave do torneio, ordem das equipes e ordem definida), montados por `$89:D81E`, o lutador com a
+paleta 2 recebe a cor recolorida (moldura dourada) numa paleta de objeto livre da tela (5 na chave,
+4 nas equipes); no torneio o gancho também grava `$02D0,X = FFFF` para a luta usar a paleta 2.
+Limites: uma paleta livre por tela (se os dois jogadores usam a paleta 2, só o P1 aparece recolorido)
+e, na Equipe, só o último lutador onde se apertou L/R fica com a paleta 2.

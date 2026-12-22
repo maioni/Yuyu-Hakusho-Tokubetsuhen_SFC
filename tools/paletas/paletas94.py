@@ -140,6 +140,38 @@ def build(r, secretos=False):
     a(L('p2'), 'fa 9d120e 68 e00000 6b')
     # ---- mesmo lutador ($89:CFA1): o P2 recebe a paleta que o P1 não usa
     a(L('igual'), 'ad120e 49ffff 8d1210 6b')
+    # ---- retratos pequenos: $89:D81E monta os objetos a partir da lista $0250 (atributo do objeto em Y+$12).
+    # O retrato do lutador escolhido com a paleta 2 recebe a cor recolorida numa paleta de objeto livre na tela:
+    #   chave do torneio (chamada de $89:BB98): entrada 0 = P1, 1 = P2, paleta 5
+    #   ordem das equipes ($89:B6CB) e ordem definida ($89:B7EB): 1a metade = P1, 2a = P2, paleta 4
+    # shortcut: uma paleta livre por tela -> se P1 e P2 usam paleta 2, só o P1 aparece; outras telas sem mudança.
+    h = lambda x: le(x, 3).hex()
+    t_n, t_r, t_b, t_o, t_m, t_c = (h(0x7FFE12 + 2 * i) for i in range(6))
+    c2 = h(VAR + 4)
+    a(L('brk'), 'da 5a 8550 8f' + t_n + ' a305 8f' + t_r + ' a95002 8552 e8 8654')
+    a(L('bl'), 'b252 e652 e652 29ff00 855a 4a 18 655a 655a 6554 aa',
+      'bd0000 991100 bd0200 991300 bd0300 991400 a9ffff 991a00 98 18 692000 a8 c650', ('b', 0xd0, 'bl'))
+    a('af' + t_r + ' c99abb', ('b', 0xd0, 'bt2'),
+      'a9a009 8f' + t_b + ' a90a00 8f' + t_o + ' a90000 8f' + t_m, ('b', 0x80, 'bgo'))
+    a(L('bt2'), 'c9cdb6', ('b', 0xf0, 'bt3'), 'c9edb7', ('b', 0xf0, 'bt3'), ('J', 'bdone'))
+    a(L('bt3'), 'a98009 8f' + t_b + ' a90800 8f' + t_o + ' a90100 8f' + t_m)
+    a(L('bgo'), '7a 5a a20000')
+    a(L('bp'), '8a 4a cf' + t_n, ('b', 0x90, 'bp1'), ('J', 'bdone'))
+    a(L('bp1'), 'af' + t_m, ('b', 0xd0, 'bm1'), 'e00400', ('b', 0x90, 'bp2'), ('J', 'bdone'))
+    a(L('bp2'), '8a', ('b', 0x80, 'bpl'))
+    a(L('bm1'), '8a cf' + t_n + ' a90000', ('b', 0x90, 'bpl'), 'a90200')
+    a(L('bpl'), 'da aa e00200', ('b', 0xd0, 'bq'), 'af' + v, ('b', 0xd0, 'bskip'))   # P1 já ocupa a paleta
+    a(L('bq'), 'bf' + v, ('b', 0xf0, 'bskip'), 'bf' + c2 + ' 8f' + t_c + ' fa da',
+      'bd5002 29ff00 cf' + t_c, ('b', 0xd0, 'bskip'), 'fa bd5002 29ff00', ('j', 'mark'),
+      'af' + t_m, ('b', 0xd0, 'bnx'), 'a9ffff 9dd002', ('b', 0x80, 'bnx'))   # torneio: $02D0,X = paleta 2 na luta
+    a(L('bskip'), 'fa')
+    a(L('bnx'), '98 18 692000 a8 e8 e8', ('J', 'bp'))
+    a(L('bdone'), '7a fa 5c62d889')                                   # JML $89:D862 (RTS original)
+    a(L('mark'), '5a da 4a 0a 0a 0a 0a 0a aa af' + t_b + ' a8')
+    a(L('mk'), ('l', 0xbf, 'rtbl'), 'da bb 9f00007e fa e8 e8 c8 c8 8a 291f00', ('b', 0xd0, 'mk'),
+      'af' + t_b + ' 38 e90008 cfbc007e', ('b', 0xb0, 'mk1'), '8fbc007e')
+    a(L('mk1'), '18 692000 cfbe007e', ('b', 0x90, 'mk2'), '8fbe007e')
+    a(L('mk2'), 'fa 7a e220 b91200 29f1 0f' + t_o + ' 991200 c220 60')
     nxt = bytearray([0xff, 0]) * 24                                  # índice = código da célula (par)
     for s, t in TRANSF.items():
         nxt[s], nxt[t] = t, s
@@ -161,6 +193,9 @@ def build(r, secretos=False):
     o = fo(0x89, 0xcf2b)
     assert r[o:o + 6] == bytes.fromhex('9d180ee00000')
     r[o:o + 6] = jsl('conf') + b'\xea\xea'
+    o = fo(0x89, 0xd81e)
+    assert r[o:o + 4] == bytes.fromhex('da5a8550')
+    r[o:o + 4] = bytes([0x5c]) + le(lab['brk']) + bytes([BANK])
     o = fo(0x89, 0xcfa1)
     assert r[o:o + 6] == bytes.fromhex('a9ffff8d1210')
     r[o:o + 6] = jsl('igual') + b'\xea\xea'
