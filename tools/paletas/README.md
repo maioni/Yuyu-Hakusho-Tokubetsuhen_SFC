@@ -12,4 +12,4 @@
 - Mesmo lutador com a mesma paleta: o jogador 2 recebe a outra, como no original.
 
 Técnico: código no banco livre `$EE:8000`; ganchos em `$89:E42C` (L/R), `$89:CF2B` (confirmação,
-grava `$0E12`/`$1012`) e `$89:CFA1` (mesmo lutador); variáveis em `$7F:F000-$7F:F007` (WRAM sem uso).
+grava `$0E12`/`$1012`) e `$89:CFA1` (mesmo lutador); variáveis em `$7F:FE00-$7F:FE11` (WRAM sem uso, inclusive com o código ativo; `$7F:F000` é buffer da descompressão).

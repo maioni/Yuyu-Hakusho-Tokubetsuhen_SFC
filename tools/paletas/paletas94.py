@@ -10,7 +10,7 @@ Uso: python3 tools/paletas/paletas94.py ROM_traduzida.sfc saida.sfc
 import sys
 
 BANK = 0xEE                     # banco livre na ROM expandida da tradução ($EE:8000 = arquivo 0x370000)
-VAR = 0x7FF000                  # WRAM sem uso (zerada no boot); +X: paleta escolhida (0/1); +4+X: célula onde foi escolhida (X = 0 P1, 2 P2)
+VAR = 0x7FFE00                  # WRAM sem uso (zerada no boot); +X: paleta escolhida (0/1); +4+X: célula onde foi escolhida (X = 0 P1, 2 P2)
 TRANSF = {0x06: 0x24, 0x0a: 0x26, 0x1a: 0x28}            # célula ($0248) -> célula da transformação
 FLAG = {0x24: 0x0240, 0x26: 0x0242, 0x28: 0x0244}        # liga o retrato da transformação no lugar do base
 
@@ -120,7 +120,7 @@ def build(r, secretos=False):
     a(L('fimx'), 'fa')
     a(L('fim'), 'a552 29cfff 8552 38 6b')                            # consome L/R; refaz com a nova célula
     # ---- pinta: A = célula ($0248), X = cursor; paleta 2 -> retrato usa a paleta de objeto 4 (X=0) / 6 (X=2)
-    t_v, t_p, t_o = le(0x7FF00C, 3).hex(), le(0x7FF00E, 3).hex(), le(0x7FF010, 3).hex()
+    t_v, t_p, t_o = le(0x7FFE0C, 3).hex(), le(0x7FFE0E, 3).hex(), le(0x7FFE10, 3).hex()
     a(L('pinta'), 'da 5a 48 bf' + v + ' 8f' + t_v + ' 8a 18 690400 8f' + t_p,
       '68 4a c90100', ('b', 0xb0, 'pc1'), ('J', 'pout'))
     a(L('pc1'), 'c91500', ('b', 0x90, 'pc2'), ('J', 'pout'))
