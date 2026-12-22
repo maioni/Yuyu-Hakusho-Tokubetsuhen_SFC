@@ -39,7 +39,7 @@ class Asm:
             if isinstance(it, tuple) and it[0] == ':':
                 labels[it[1]] = pos
             else:
-                pos += len(it) if isinstance(it, bytes) else (2 if it[0] == 'b' else 4)
+                pos += len(it) if isinstance(it, bytes) else {'b': 2, 'j': 3, 'J': 3}.get(it[0], 4)
         out, pos = bytearray(), self.org
         for it in self.items:
             if isinstance(it, bytes):
@@ -48,6 +48,8 @@ class Asm:
                 off = labels[it[2]] - (pos + 2)
                 assert -128 <= off < 128, it
                 out += bytes([it[1], off & 255])
+            elif it[0] in 'jJ':
+                out += (b'\x20' if it[0] == 'j' else b'\x4c') + le(labels[it[1]] & 0xffff)
             elif it[0] == 'l':
                 out += bytes([it[1]]) + le(labels[it[2]] & 0xffff) + bytes([BANK])
             else:
@@ -60,6 +62,40 @@ def L(name):
     return (':', name)
 
 
+MOLDURA = 0x3BBF                                     # dourado claro (BGR555): o branco dos olhos usa a mesma cor
+RETRATOS = 0x7FAB7                                   # paletas 0-3 dos retratos da seleção (16 cores cada)
+
+
+def w16(r, o):
+    return r[o] | r[o + 1] << 8
+
+
+def retratos_pal2(r):
+    """paleta de cada retrato (células 1-20) com as cores da paleta 2 do lutador: cada cor do retrato
+    que coincide (±2 por canal) com uma cor da paleta 1 do lutador vira a cor correspondente da paleta 2"""
+    ch = lambda c: (c & 31, (c >> 5) & 31, (c >> 10) & 31)
+    tbl, orig = bytearray(21 * 32), bytearray(21)
+    for c in range(1, 21):
+        e = r[fo(0x89, 0xd8cf) + 5 * c:fo(0x89, 0xd8cf) + 5 * c + 2]
+        p = (e[1] >> 1) & 7
+        orig[c] = p
+        base = [w16(r, RETRATOS + 32 * p + 2 * i) for i in range(16)]
+        pi = r[fo(0x89, 0xcf63) + c - 1] // 2
+        q = fo(r[0x84fe + 3 * pi], w16(r, 0x84fc + 3 * pi))
+        n = [w16(r, q + 2 * i) for i in range(16)]
+        al = [w16(r, q + 0x20 + 2 * i) for i in range(16)]
+        new = list(base)
+        for i in range(1, 16):
+            j = min(range(1, 16), key=lambda j: max(abs(x - y) for x, y in zip(ch(base[i]), ch(n[j]))))
+            if max(abs(x - y) for x, y in zip(ch(base[i]), ch(n[j]))) <= 2 and n[j] != al[j]:
+                d = [x - y for x, y in zip(ch(base[i]), ch(n[j]))]
+                k = [min(31, max(0, x + y)) for x, y in zip(ch(al[j]), d)]
+                new[i] = k[0] | k[1] << 5 | k[2] << 10
+        new[1] = MOLDURA                               # cor 1 = moldura branca do retrato -> dourada: sinal da paleta 2
+        tbl[32 * c:32 * c + 32] = b''.join(le(x) for x in new)
+    return bytes(tbl), bytes(orig)
+
+
 def build(r, secretos=False):
     a = Asm(0x8000)
     v, c = le(VAR, 3).hex(), le(VAR + 4, 3).hex()
@@ -70,10 +106,11 @@ def build(r, secretos=False):
         a(L('lr'))
     a('a552 893000', ('b', 0xd0, 'tem'), '18 6b')
     a(L('tem'), 'bd4802 df' + c, ('b', 0xf0, 'mesma'),
-      '9f' + c + ' a90000 9f' + v)                                   # célula nova: começa na paleta 1
+      'a90000 9f' + v + ' bf' + c, ('j', 'pinta'),                  # célula nova: devolve a cor da anterior
+      'bd4802 9f' + c)
     a(L('mesma'), 'bf' + v, ('b', 0xd0, 'era2'),
-      'a90100 9f' + v, ('b', 0x80, 'fim'))                           # paleta 1 -> 2
-    a(L('era2'), 'a90000 9f' + v)                                    # paleta 2 -> 1 (+ transformação)
+      'a90100 9f' + v + ' bd4802', ('j', 'pinta'), ('b', 0x80, 'fim'))   # paleta 1 -> 2 (retrato recolorido)
+    a(L('era2'), 'a90000 9f' + v + ' bd4802', ('j', 'pinta'))          # paleta 2 -> 1 (+ transformação)
     if not secretos:
         a('aff8ff7e', ('b', 0xf0, 'fim'))                            # só com o código secreto
     a('da bd4802 aa', ('l', 0xbf, 'nxt'), '29ff00 c9ff00', ('b', 0xf0, 'fimx'),
@@ -82,6 +119,20 @@ def build(r, secretos=False):
     a(L('semflag'), '68 fa 9d4802 9f' + c, ('b', 0x80, 'fim'))
     a(L('fimx'), 'fa')
     a(L('fim'), 'a552 29cfff 8552 38 6b')                            # consome L/R; refaz com a nova célula
+    # ---- pinta: A = célula ($0248), X = cursor; paleta 2 -> retrato usa a paleta de objeto 4 (X=0) / 6 (X=2)
+    t_v, t_p, t_o = le(0x7FF00C, 3).hex(), le(0x7FF00E, 3).hex(), le(0x7FF010, 3).hex()
+    a(L('pinta'), 'da 5a 48 bf' + v + ' 8f' + t_v + ' 8a 18 690400 8f' + t_p,
+      '68 4a c90100', ('b', 0xb0, 'pc1'), ('J', 'pout'))
+    a(L('pc1'), 'c91500', ('b', 0x90, 'pc2'), ('J', 'pout'))
+    a(L('pc2'), '48 0a 0a 0a 0a 0a 18 691605 8f' + t_o + ' af' + t_v, ('b', 0xf0, 'prest'),
+      '68 0a 0a 0a 0a 0a aa af' + t_p + ' 0a 0a 0a 0a 0a 18 690009 a8')
+    a(L('pcp'), ('l', 0xbf, 'rtbl'), 'da bb 9f00007e fa e8 e8 c8 c8 8a 291f00', ('b', 0xd0, 'pcp'),
+      'af' + t_p + ' 0a 0a 0a 0a 0a 18 690001 c5bc', ('b', 0xb0, 'pd1'), '85bc')
+    a(L('pd1'), '18 692000 c5be', ('b', 0x90, 'pd2'), '85be')
+    a(L('pd2'), 'af' + t_p + ' 0a', ('b', 0x80, 'pset'))
+    a(L('prest'), '68 aa', ('l', 0xbf, 'rorig'), '29ff00 0a')
+    a(L('pset'), '8f' + t_v + ' af' + t_o + ' aa e220 bd0000 29f1 0f' + t_v + ' 9d0000 c220')
+    a(L('pout'), '7a fa 60')
     # ---- confirmação: $89:CF2B (STA $0E18,X ; CPX #0), X = 0 (P1) ou $200 (P2), A = slot
     a(L('conf'), '9d180e 48 da 8a eb 29ff00 aa',                     # X = 0 / 2
       'bd5002 df' + c, ('b', 0xd0, 'p1'), 'bf' + v, ('b', 0xf0, 'p1'), 'a9ffff', ('b', 0x80, 'p2'))
@@ -95,7 +146,8 @@ def build(r, secretos=False):
     flg = bytearray(48)
     for t, f in FLAG.items():
         flg[t:t + 2] = le(f)
-    a(L('nxt'), bytes(nxt), L('flg'), bytes(flg))
+    rtbl, rorig = retratos_pal2(r)
+    a(L('nxt'), bytes(nxt), L('flg'), bytes(flg), L('rtbl'), rtbl, L('rorig'), rorig)
     code, lab = a.build()
 
     base = fo(BANK, 0x8000)
