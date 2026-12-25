@@ -1,8 +1,9 @@
 """Converte uma faixa remix (WAV 44,1 kHz estéreo) em .pcm MSU-1 com loop musical.
 
-uso: python3 mkremix.py entrada.wav saida.pcm referencia.pcm [once]
+uso: python3 mkremix.py entrada.wav saida.pcm referencia.pcm [once | periodo=segundos]
 O remix não repete amostra a amostra: procura dois pontos onde a música soa igual (espectro, 6 s em volta),
 alinha pela forma de onda e faz um crossfade curto na emenda. O volume é igualado ao da faixa de referência.
+periodo=: faixa original do CD com pouco mais de uma volta; usa a duração do loop medida na gravação do jogo.
 """
 import sys, struct, wave
 import numpy as np
@@ -18,14 +19,15 @@ def features(m):
     F = np.log1p(F / F.mean() * 10); F -= F.mean(1, keepdims=True)
     return F / (np.linalg.norm(F, axis=1, keepdims=True) + 1e-9)
 
-def find_loop(m):
-    F = features(m); n = len(F); fps = SR / H; K = int(3 * fps)            # 3 s para cada lado
+def find_loop(m, per=0):
+    F = features(m); n = len(F); fps = SR / H; K = int((1.25 if per else 3) * fps)   # janela para cada lado
     lev = np.convolve(np.sqrt(np.add.reduceat(m ** 2, np.arange(0, n * H, H))[:n] / H), np.ones(int(fps)) / int(fps), 'same')
     good = np.flatnonzero(lev > 0.7 * np.median(lev)); last = good[-1] - int(fps)     # fim útil, antes do fade
     best = (-1, 0, 0)
-    for lag in range(int(max(30 * fps, 0.3 * last)), last - K):
+    lags = range(int(per * fps) - 2, int(per * fps) + 4) if per else range(int(max(30 * fps, 0.3 * last)), last - K)
+    for lag in lags:
         d = (F[:n - lag] * F[lag:]).sum(1); c = np.concatenate([[0], np.cumsum(d)])
-        s = np.arange(max(K, int(0.75 * last) - lag), last - lag)           # usa pelo menos 3/4 da música
+        s = np.arange(max(K, 0 if per else int(0.75 * last) - lag), last - lag - (K if per else 0))           # usa pelo menos 3/4 da música
         if not len(s): continue
         hi = np.minimum(s + K, len(d)); v = (c[hi] - c[s - K]) / (hi - s + K) + 0.05 * lag / last     # prefere loops longos
         i = int(v.argmax())
@@ -41,7 +43,7 @@ def main():
     a = a[int(np.argmax(np.abs(a).max(1) > 200)):]
     lp = 0; info = 'uma vez'
     if 'once' not in sys.argv:
-        S, P, q = find_loop(a.mean(1)); E = S + P; assert S > XF and E <= len(a)
+        S, P, q = find_loop(a.mean(1), next((float(x[8:]) for x in sys.argv if x.startswith('periodo=')), 0)); E = S + P; assert S > XF and E <= len(a)
         t = np.linspace(0, 1, XF, dtype=np.float32)[:, None]; b = a[:E].copy()
         b[E - XF:] = a[E - XF:E] * np.sqrt(1 - t) + a[S - XF:S] * np.sqrt(t)    # termina no som que vem antes do loop
         assert np.abs(b[-1] - a[S - 1]).max() < 1; a, lp = b, S
