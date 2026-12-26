@@ -7,6 +7,11 @@ Tag sugerida: `ptBR-vX.Y` / `enUS-vX.Y`; anexe o `.ips` correspondente (`ptBR/pa
 
 ## PT-BR
 
+### ptBR-v12.1 / enUS-v12.1
+- Barras da luta com nome: VIDA (topo), GARRA (vermelha, 闘気: quanto mais se segura, mais forte o golpe), PRUMO (azul), ENERGIA. Saiu a faixa de texto de baixo e o painel original voltou inteiro. / Battle bars named: LIFE, GUTS, STANCE, ENERGY. The bottom text strip is gone and the original panel art is whole again.
+- Corrigido: lixo amarelo na tela de comandos dos botões (v11.1 a v12.0). / Fixed: yellow garbage on the button settings screen (v11.1 to v12.0).
+- Ferramentas / tools: `tools/hud/letras94.py` (antes de / before `msu94.py`), `tools/patch_motor.py`.
+
 ### ptBR-v12.0 / enUS-v12.0
 - MSU-1: música e vozes do CD ao mesmo tempo. 87 falas de 9 personagens tocam no SPC em 16 kHz, lidas do arquivo `.msu`. / Music and CD voices together: 87 lines of 9 fighters play on the SPC at 16 kHz, read from the `.msu` file.
 - Moldura ciano na seleção para quem tem essas vozes; a dourada da cor alternativa (L/R) continua visível. / Cyan frame on character select for fighters with these voices; the gold alternate-color frame still shows.

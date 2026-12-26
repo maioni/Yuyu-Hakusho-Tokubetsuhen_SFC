@@ -57,6 +57,11 @@ Dates are commit dates; the PT-BR work before 2026-11-05 happened outside git (t
 | PT-BR | draft, 2.15-2.45, 3.0-3.17, 4.0-4.5, 5.0-5.7, 6.0-6.6, 6.7 → **7.0** | `ptBR/patch/Yuyu_PTBR_v7.0.ips` |
 | EN-US | 0.1, 0.2, 0.3→0.8, **0.9** | `enUS/patch/Yuyu_enUS_v0.9.ips` |
 
+### 8. v12.0 → v12.1 (2026-12-26)
+- v12.0: MSU-1 music and CD voices together (87 lines, 16 kHz, `.msu` stream), cyan frame on character select.
+- v12.1: names next to the bars (user's choice: one word per bar, no kanji and no HP / BP / MP), original panel back, button settings screen fixed.
+- Waiting for the user: name boxes on 1P vs 2P select (option A: name only, B: name and title; the old fix goes over 128 sprites), recreated treble for the 62 voices that are not on the CD, smaller voice blocks (`MAXB=4`) to halve the 2-3 frame hiccups.
+
 ## Open items
 1. **Tutorial 4th line glitch** (all dialogue boxes): the 4th text line shows a horizontal line through the letters. The original also has 4-line pages (25 pages with 3 `<line>`); the box clears 0x1000 bytes (4 lines x 64 tiles). Suspect: the dialog tilemap (`serifu_map.bin`) rows or the tile offset of line 4. Next step: compare rendered VRAM of line 4 against the map.
 2. **PRESS START / PRESSIONE START** should look the same in both versions (size, font, position). Find where the text is stored first (blinking DMA to VRAM `$6220`, see SPEC).
