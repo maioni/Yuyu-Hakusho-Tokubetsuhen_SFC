@@ -7,6 +7,13 @@ Tag sugerida: `ptBR-vX.Y` / `enUS-vX.Y`; anexe o `.ips` correspondente (`ptBR/pa
 
 ## PT-BR
 
+### ptBR-v11.1 / enUS-v11.1 — hotfix, em teste / in testing
+- Troca de cena dos golpes sem o quadro montado pela metade (ex.: triângulo azul no ↓+B do Karasu). Erro do jogo japonês. / No more half-built frame on scene changes (e.g. Karasu ↓+B); bug in the Japanese original.
+- Kamiya e Itsuki: sprites não aparecem mais embaralhados ao entrar em cena; ficam invisíveis até os gráficos chegarem (1 ou 2 quadros). / Sprites stay hidden until their graphics arrive instead of showing scrambled.
+- Planta do Kurama (↓+B) não some mais pela metade. / Kurama's plant no longer loses half of itself for a frame.
+- Romaji colado ou sobreposto: 5 falas em PT, 22 em EN. / Glued or overlapping romaji: 5 lines in PT, 22 in EN.
+- Ferramentas / tools: `tools/patch_motor.py`, `tools/ruby/espacos.py`.
+
 ### ptBR-v9.23 — `YuYuHakusho1994_ptBR_v9.23.ips`
 - Subtítulo completo de volta: "Yu Yu Hakusho - Relatório do Mundo Espiritual". Crédito do rodapé: "PT-BR MAIONI-2026 STONEBOAT" (sem os anos 2017-2025, faltam 2-3 tiles; `orig_logo.py` agora encurta o crédito em degraus).
 
