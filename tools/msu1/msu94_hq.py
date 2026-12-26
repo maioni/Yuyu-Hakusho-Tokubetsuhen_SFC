@@ -1,4 +1,4 @@
-"""Vozes do CD no próprio SPC (16 kHz), junto com a música do MSU-1.
+"""Vozes do CD no próprio SPC (HZ, em mkvozhq.py), junto com a música do MSU-1.
 
 uso: python3 tools/msu1/msu94_hq.py rom_MSU-1.sfc saida.sfc      (entrada = saída da msu94.py)
 As vozes vêm do arquivo .msu (mkvozhq.py), lido pela porta de dados $2001 enquanto a música toca.
@@ -12,14 +12,16 @@ O jogo já manda a voz ao SPC em blocos de 96 bytes por quadro e começa a tocar
   $80:FC42  bytes enviados antes de tocar                ->  folga  (THR em vez de 450)
   $80:FAE6  programa do SPC no boot                      ->  cópia com recepção rápida (rotina em $BFB8 do SPC)
 """
-import sys
+import os, sys
 from msu94_voz import Asm, L, fo, le3
 import msu94_voz as M
+from mkvozhq import HZ
 M.BANK, M.ORG = 0xEC, 0x9000
 HQ, POS = 0x7FFE48, 0x7FFE4A                    # HQ: 0 = ROM, 1 = .msu
+BPF = round(HZ * 9 / 16 / 60.0988)              # bytes por quadro que a voz gasta
 T0, TMP = 0x7FFE4E, POS                        # quadro em que a voz começou a tocar
 STUB, THR = 0xFCB0, 1200
-LEAD, MAXB = 3000, 5                           # bytes de reserva à frente do som; blocos de 96 bytes por volta do jogo
+LEAD, MAXB = int(os.environ.get('LEAD', 4500)), int(os.environ.get('MAXB', 10))                           # bytes de reserva à frente do som; blocos de 96 bytes por volta do jogo
 
 def spc(r):
     """Programa do SPC ($B2:C864) copiado para o banco $EC com uma recepção rápida para blocos de 96 bytes."""
@@ -66,9 +68,9 @@ def build(r):
     e('adb301'); br(0x30, 'rp'); e('af372100 af3d2100 eb af3d2100 eb c9c0 6b')
     at('rp'); e('38 6b')
     at('r1'); e(f'adb301 c9{(1 - MAXB) & 255:02x}'); br(0xF0, 'rp'); e('adea01 c904'); br(0x90, 'rc')
-    e('c220 af08007e 38 ef' + L(T0) + '0a 8f' + L(TMP) + '0a 18 6f' + L(TMP) + '8f' + L(TMP) +    # 6x
-      '0a0a0a 8f' + L(TMP + 2) + '0a 18 6f' + L(TMP + 2) + '18 6f' + L(TMP) +                       # 150x = bytes já tocados
-      f'18 69{LEAD & 255:02x}{LEAD >> 8:02x} cdec01 e220'); br(0x90, 'rp'); at('rc'); e('18 6b')
+    e('c220 af08007e 38 ef' + L(T0) + '8f' + L(TMP))                                                # quadros desde o início
+    for bit in bin(BPF)[3:]: e('0a' + ('18 6f' + L(TMP) if bit == '1' else ''))                      # x BPF = bytes já tocados
+    e(f'18 69{LEAD & 255:02x}{LEAD >> 8:02x} cdec01 e220'); br(0x90, 'rp'); at('rc'); e('18 6b')
     a.link(); o = fo(M.BANK, M.ORG)
     assert not any(r[o:o + len(a.code)]), 'espaço ocupado'
     r[o:o + len(a.code)] = a.code

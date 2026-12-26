@@ -1,4 +1,4 @@
-# Vozes do CD em 16 kHz com a música do MSU-1 (teste)
+# Vozes do CD com a música do MSU-1 (teste)
 
 As vozes tocam no SPC (como em Star Ocean e Tales of Phantasia) e a música continua no MSU-1. As vozes ficam no arquivo `.msu`, lido pela porta de dados enquanto a música toca. O patch não contém áudio.
 
@@ -10,5 +10,13 @@ python3 tools/msu1/msu94_hq.py rom_MSU-1.sfc jogo.sfc
 - 87 falas de 9 personagens (as da versão Vozes). Os outros tocam a voz original.
 - `.msu` vazio, ausente ou emulador sem MSU-1: tocam as vozes originais.
 - SPC: fila circular de 902 blocos BRR em `$A000-$BFB5`; recepção rápida em `$BFB8`; fim da voz = ENDX ligado e ENVX zero (`$10CE`).
-- 16 kHz gasta 150 bytes por quadro; o envio mantém até 3000 bytes de reserva (menor valor medido: 1056).
+- A qualidade se escolhe com a variável `HZ` (a mesma nos dois comandos). Medido em 14 lutas no Snes9x (quadros lentos em 50400; sem vozes novas: 5012) e a menor reserva da fila, em bytes:
+
+| HZ | bytes/quadro | quadros lentos | reserva mínima |
+|---|---|---|---|
+| 16000 (padrão) | 150 | 5548 | 1920 |
+| 21333 | 200 | 6264 | 1440 |
+| 24000 | 225 | 6615 | 153 (no limite) |
+| 32000 | 300 | 7382 | a fila esvazia: a voz falha |
+
 - O teste de som (VOZ) ainda toca a voz original.

@@ -9,7 +9,7 @@ em $A000 (RING bytes): o último bloco BRR da volta leva a marca de repetir.
 """
 import glob, os, re, struct, subprocess, sys
 import numpy as np
-HZ, RING = 16000, 902 * 9                      # o fim do espaço ($BFB8) é da rotina rápida da msu94_hq.py
+HZ, RING = int(os.environ.get('HZ', 16000)), 902 * 9                      # o fim do espaço ($BFB8) é da rotina rápida da msu94_hq.py
 fo = lambda b, a: ((b & 0x7F) << 15) | (a & 0x7FFF)
 
 def dec(b):
