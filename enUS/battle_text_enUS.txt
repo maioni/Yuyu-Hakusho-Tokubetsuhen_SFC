@@ -47,13 +47,13 @@ Narrator 『Whoa! <name>staggered!!』<end>
 
 #WRITE(Ptr, $1D550)
 //『<$24><$20>衝<$12><$20>撃<$3B><$20>波がかすめた!!』<end>
-『<name>was grazed by the <$91><$20>shock<$40><$20>wave!』<$03><$20> <end>
+『<name>was gra<$91><$20>zed <$40><$20>by the<$03><$20> shockwave!』 <end>
 
 //POINTER #7 @ $1D552 - STRING #7 @ $1D842
 
 #WRITE(Ptr, $1D552)
 //『<$24><$20>衝<$12><$20>撃<$3B><$20>波にのみこまれたぁ－－－!!』<end>
-『<name>was engulfed by <$91><$20>the w<$40><$20>ave!』<$03><$20> <end>
+『<name>was engul<$91><$20>fed b<$40><$20>y the <$03><$20>wave!』 <end>
 
 //POINTER #8 @ $1D554 - STRING #8 @ $1D86E
 
@@ -71,7 +71,7 @@ Narrator 『<name>went for a punch!!』<end>
 
 #WRITE(Ptr, $1D558)
 //『<$2F><$20>体<$98>魔<$10>が<$09><$20>回<$99><$20>復した!!』<end>
-『<name><$86><$20>reco<$8D><$20>vere<$7B><$20>d v<$A1><$20>ital<$A2><$20>ity!!』<end>
+『<name>r<$86><$20>ecov<$8D><$20>ered<$7B><$20> vita<$A1><$20>lity!!<$A2><$20>』<end>
 
 //POINTER #11 @ $1D55A - STRING #11 @ $1D8CC
 
@@ -83,37 +83,37 @@ Narrator 『<name>went for a punch!!』<end>
 
 #WRITE(Ptr, $1D55C)
 //『<$37><$20>闘<$20><$20>志を<$C6><$20>燃やした!!』<end>
-『<name>fired up <$11><$20>fig<$78><$20>htin<$79><$20>g spirit!!』<end>
+『<name>fired <$11><$20>up <$78><$20>fighti<$79><$20>ng spirit!!』<end>
 
 //POINTER #13 @ $1D55E - STRING #13 @ $1D918
 
 #WRITE(Ptr, $1D55E)
 //『<$53><$20>霊<$98>魔<$10>を<$C3><$20>高めた!!』<end>
-『<name>raised <$00><$20>spiri<$8D><$20>t pow<$7B><$20>er!<$A3><$20>』<end>
+『<name>raise<$00><$20>d spi<$8D><$20>rit <$7B><$20>powe<$A3><$20>r!』<end>
 
 //POINTER #14 @ $1D560 - STRING #14 @ $1D934
 
 #WRITE(Ptr, $1D560)
 //『<$4C><$20>命<$9A><$20>中<$9B><$20>率が ア~ップ!』<end>
-Narrator 『<$4C><$20>Accur<$9A><$20>acy w<$9B><$20>ent up!』<end>
+Narrator <$4C><$20>『Accura<$9A><$20>cy w<$9B><$20>ent up!』<end>
 
 //POINTER #15 @ $1D562 - STRING #15 @ $1D954
 
 #WRITE(Ptr, $1D562)
 //『<$C5><$20>全<$26><$20>身に <$37><$20>闘<$0C><$20>気がみなぎる!!!』<end>
-『<$98><$20>Figh<$99><$20>ting e<$11><$20>ne<$94><$20>rgy fills the body!!!』<end>
+<$98><$20>『Fig<$99><$20>hting <$11><$20>ene<$94><$20>rgy fills the body!!!』<end>
 
 //POINTER #16 @ $1D564 - STRING #16 @ $1D97E
 
 #WRITE(Ptr, $1D564)
 //『<$15><$20>攻<$12><$20>撃をかわしやすくなった!』<end>
-Narrator 『<$0C><$20>Dodging g<$40><$20>ot easier!』<end>
+Narrator <$0C><$20>『Do<$40><$20>dging got easier!』<end>
 
 //POINTER #17 @ $1D566 - STRING #17 @ $1D9A2
 
 #WRITE(Ptr, $1D566)
 //『<$94><$20>防<$95><$20>御<$98>力<$10>が ア~ップ!』<end>
-『<name><$8B><$20>rai<$8C><$20>sed <$8D><$20>defen<$7B><$20>se!!』<end>
+『<name>r<$8B><$20>ais<$8C><$20>ed de<$8D><$20>fens<$7B><$20>e!!』<end>
 
 //POINTER #18 @ $1D568 - STRING #18 @ $1D9C2
 
@@ -125,7 +125,7 @@ Narrator 『<$0C><$20>Dodging g<$40><$20>ot easier!』<end>
 
 #WRITE(Ptr, $1D56A)
 //『パンチ<$98>力<$10>が ア~ップ!!』<end>
-『<name>raised <$7A><$20>punch<$7B><$20> power!』<end>
+『<name>raised p<$7A><$20>unch<$7B><$20> power!』<end>
 
 //POINTER #20 @ $1D56C - STRING #20 @ $1DA02
 
@@ -137,13 +137,13 @@ Narrator 『<$0C><$20>Dodging g<$40><$20>ot easier!』<end>
 
 #WRITE(Ptr, $1D56E)
 //『<$4C><$20>命<$9A><$20>中<$9B><$20>率が ダウ～ン!!』<end>
-Narrator 『<name><$4C><$20>lost a<$9A><$20>ccur<$9B><$20>acy!』<end>
+Narrator 『<name>lo<$4C><$20>st accu<$9A><$20>racy<$9B><$20>!』<end>
 
 //POINTER #22 @ $1D570 - STRING #22 @ $1DA44
 
 #WRITE(Ptr, $1D570)
 //『<$C5><$20>全<$26><$20>身から<$B7>力<$10>がぬけていく!!』<end>
-『<name>feels <$98><$20>stren<$99><$20>gth dr<$9A><$20>ain <$9B><$20>away!』<end>
+『<name>feel<$98><$20>s str<$99><$20>ength d<$9A><$20>rain<$9B><$20> away!』<end>
 
 //POINTER #23 @ $1D572 - STRING #23 @ $1DA6A
 
@@ -161,25 +161,25 @@ Narrator 『<name><$4C><$20>lost a<$9A><$20>ccur<$9B><$20>acy!』<end>
 
 #WRITE(Ptr, $1D576)
 //『<$53><$20>霊<$12><$20>撃が<$41><$20>封じられた!!』<end>
-『<name>had <$00><$20>spiri<$40><$20>t attack sealed!』<end>
+『<name>had s<$00><$20>piri<$40><$20>t attack sealed!』<end>
 
 //POINTER #26 @ $1D578 - STRING #26 @ $1DACC
 
 #WRITE(Ptr, $1D578)
 //『<$53><$20>霊<$12><$20>撃を<$41><$20>封じられている～～～～～～っ!!』<end>
-『<name>cannot use <$00><$20>spiri<$40><$20>t attacks~!』<end>
+『<name>cannot use s<$00><$20>piri<$40><$20>t attacks~!』<end>
 
 //POINTER #27 @ $1D57A - STRING #27 @ $1DAF6
 
 #WRITE(Ptr, $1D57A)
 //『<$4D><$20>妖<$98>魔<$10>を<$C3><$20>高めた!!』<end>
-『<name>raised <$93><$20>dem<$8D><$20>on po<$7B><$20>wer<$A3><$20>!』<end>
+『<name>raised<$93><$20> de<$8D><$20>mon <$7B><$20>powe<$A3><$20>r!』<end>
 
 //POINTER #28 @ $1D57C - STRING #28 @ $1DB12
 
 #WRITE(Ptr, $1D57C)
 //『<$2F><$20>体<$98>魔<$10>が<$CC><$20>大きく<$09><$20>回<$99><$20>復したぁ－－!!』<end>
-『<name><$86><$20>reco<$8D><$20>vere<$7B><$20>d a<$A1><$20> lot <$A2><$20>of vitality!!』<end>
+『<name>r<$86><$20>ecov<$8D><$20>ered<$7B><$20> a lot<$A1><$20> of v<$A2><$20>itality!!』<end>
 
 //POINTER #29 @ $1D57E - STRING #29 @ $1DB40
 
@@ -191,7 +191,7 @@ Narrator 『<name><$4C><$20>lost a<$9A><$20>ccur<$9B><$20>acy!』<end>
 
 #WRITE(Ptr, $1D580)
 //『しかし、<$03><$20>威<$98>魔<$10>は<$06><$20>弱まったぁ~!!』<end>
-『But the <$BD><$20>str<$8D><$20>ike p<$7B><$20>ower weakened~!!』<end>
+『But the st<$BD><$20>r<$8D><$20>ike <$7B><$20>power weakened~!!』<end>
 
 //POINTER #31 @ $1D582 - STRING #31 @ $1DB80
 
@@ -209,25 +209,25 @@ Narrator 『<$A4><$20>Both<$A5><$20> attacks cancelled out!!』<end>
 
 #WRITE(Ptr, $1D586)
 //『<$AB><$20>打ち<$17><$20>消したぁぁ~!!』<end>
-『<name2><$A4><$20>had th<$A5><$20>e attack nullified!!』<end>
+『<name2>had<$A4><$20> the a<$A5><$20>ttack nullified!!』<end>
 
 //POINTER #34 @ $1D588 - STRING #34 @ $1DBD6
 
 #WRITE(Ptr, $1D588)
 //『<$53><$20>霊<$0C><$20>気が みなぎった~ッ!!!』<end>
-『<name>radiates <$00><$20>spiri<$94><$20>t energy!』<end>
+『<name>radiates s<$00><$20>piri<$94><$20>t energy!』<end>
 
 //POINTER #35 @ $1D58A - STRING #35 @ $1DBFC
 
 #WRITE(Ptr, $1D58A)
 //『<$2F><$20>体<$2C><$20>勢を<$A1><$20>完<$C5><$20>全にたてなおした－－ッ!!!』<end>
-『<name><$C0><$20>fully<$98><$20> regai<$C1><$20>ned <$B8><$20>stance!!!』<end>
+『<name>fully r<$C0><$20>egai<$98><$20>ned st<$C1><$20>ance<$B8><$20>!!!』<end>
 
 //POINTER #36 @ $1D58C - STRING #36 @ $1DC2E
 
 #WRITE(Ptr, $1D58C)
 //『あいての<$53><$20>霊<$0C><$20>気を<$0D><$20>吸<$23><$20>収した~っ!!』<end>
-『<name>absorbed the <$00><$20>oppon<$94><$20>ent<$95><$20> ener<$96><$20>gy!』<end>
+『<name>absorbed <$00><$20>the o<$94><$20>ppon<$95><$20>ent <$96><$20>energy!』<end>
 
 //POINTER #37 @ $1D58E - STRING #37 @ $1DC5A
 
@@ -239,7 +239,7 @@ Narrator 『<$A4><$20>Both<$A5><$20> attacks cancelled out!!』<end>
 
 #WRITE(Ptr, $1D590)
 //『<$53><$20>霊<$0C><$20>気が <$A8><$20>満ちていく!!』<end>
-『<name>is full of <$00><$20>spiri<$94><$20>t e<$7D><$20>nergy!』<end>
+『<name>is ful<$00><$20>l of s<$94><$20>piri<$7D><$20>t energy!』<end>
 
 //POINTER #39 @ $1D592 - STRING #39 @ $1DC94
 
@@ -251,19 +251,19 @@ Narrator 『<$A4><$20>Both<$A5><$20> attacks cancelled out!!』<end>
 
 #WRITE(Ptr, $1D594)
 //『<$4D><$20>妖<$0C><$20>気が <$A8><$20>満ちていく!!』<end>
-『<name>is full of <$93><$20>dem<$94><$20>on <$7D><$20>energy!』<end>
+『<name>is full of<$93><$20> de<$94><$20>mon <$7D><$20>energy!』<end>
 
 //POINTER #41 @ $1D596 - STRING #41 @ $1DCDE
 
 #WRITE(Ptr, $1D596)
 //『<$2F><$20>体<$2C><$20>勢をたてなおした!!』<end>
-『<name><$2F><$20>regaine<$2C><$20>d stance!』<end>
+『<name>reg<$2F><$20>ained s<$2C><$20>tance!』<end>
 
 //POINTER #42 @ $1D598 - STRING #42 @ $1DCFE
 
 #WRITE(Ptr, $1D598)
 //『<$15><$20>攻<$12><$20>撃をはねかえした!!』<end>
-Narrator 『<name><$0C><$20>ref<$40><$20>lected it!!』<end>
+Narrator 『<name>reflecte<$0C><$20>d i<$40><$20>t!!』<end>
 
 //POINTER #43 @ $1D59A - STRING #43 @ $1DD1E
 
@@ -287,7 +287,7 @@ Yūsuke 「Uraaa!」<end>
 
 #WRITE(Ptr, $1D5A0)
 //幽助 ｢<$01><$20>霊<$00><$20>丸－－－!!!」<end>
-Yūsuke 「<$00><$20>Rei <$01><$20>Gan---!!」<end>
+Yūsuke <$00><$20>「Rei <$01><$20>Gan---!!」<end>
 
 //POINTER #47 @ $1D5A2 - STRING #47 @ $1DD8C
 
@@ -299,7 +299,7 @@ Yūsuke 「Shotgun~~!!!」<end>
 
 #WRITE(Ptr, $1D5A4)
 //幽助 ｢だてに あの<$B8><$20>世は<$A8><$20>見てねえぜ!!」<end>
-Yūsuke 「<$7C><$20>The af<$7D><$20>terlife taught me a lot!!」<end>
+Yūsuke 「<$7C><$20>The<$7D><$20> afterlife taught me a lot!!」<end>
 
 //POINTER #49 @ $1D5A6 - STRING #49 @ $1DDDE
 
@@ -311,7 +311,7 @@ Yūsuke 「Ora ora ora ora---!!」<end>
 
 #WRITE(Ptr, $1D5A8)
 //桑原 ｢<$22><$20>首<$03><$20>位<$31><$20>打<$21><$20>者<$11><$20>剣 !!」<end>
-Kuwabara 「<$88><$20>Batti<$89><$20>ng C<$8A><$20>hamp <$08><$20>Sword!!」<end>
+Kuwabara <$88><$20>「Batti<$89><$20>ng<$8A><$20> Champ<$08><$20> Sword!!」<end>
 
 //POINTER #51 @ $1D5AA - STRING #51 @ $1DE30
 
@@ -323,7 +323,7 @@ Kuwabara 「Nuooo--!!」<end>
 
 #WRITE(Ptr, $1D5AC)
 //桑原 ｢<$53><$20>霊<$11><$20>剣!!」<end>
-Kuwabara 「<$00><$20>Spirit<$08><$20> Sword!!」<end>
+Kuwabara <$00><$20>「Spi<$08><$20>rit Sword!!」<end>
 
 //POINTER #53 @ $1D5AE - STRING #53 @ $1DE6A
 
@@ -353,7 +353,7 @@ Kuwabara 「Bend~~~~!!」<end>
 
 #WRITE(Ptr, $1D5B6)
 //桑原 ｢<$A0><$20>二<$37><$20>刀<$51><$20>流!!!」<end>
-Kuwabara 「<$10><$20>Two-<$11><$20>Sword<$07><$20> Style!!!」<end>
+Kuwabara 「T<$10><$20>wo-<$11><$20>Swo<$07><$20>rd Style!!!」<end>
 
 //POINTER #58 @ $1D5B8 - STRING #58 @ $1DEF8
 
@@ -377,19 +377,19 @@ Kuwabara 「<$08><$20>Sword, rise!!」<end>
 
 #WRITE(Ptr, $1D5BE)
 //『<$AC><$20><$09><$11><$0F><$20>空<$A1><$20>間を<$0C><$20>斬り<$B2><$20>裂いた!!』<end>
-『<$AA><$20>Di<$AB><$20>mens<$C2><$20>iona<$C3><$20>l spa<$C5><$20>ce was cut open!!』<end>
+<$AA><$20>『Di<$AB><$20>mens<$C2><$20>iona<$C3><$20>l spa<$C5><$20>ce was cut open!!』<end>
 
 //POINTER #62 @ $1D5C0 - STRING #62 @ $1DF76
 
 #WRITE(Ptr, $1D5C0)
 //桑原 ｢<$1A><$20>次<$13><$20>元<$37><$20>刀!!」<end>
-Kuwabara 「<$12><$20>Dimen<$13><$20>sion <$1D><$20>Sword!」<end>
+Kuwabara 「D<$12><$20>ime<$13><$20>nsio<$1D><$20>n Sword!」<end>
 
 //POINTER #63 @ $1D5C2 - STRING #63 @ $1DF92
 
 #WRITE(Ptr, $1D5C2)
 //『<$25><$20>食<$4D><$20>妖<$25><$20>植<$44><$20>物を<$24><$20>召<$A1><$20>喚した!』<end>
-『<$7E><$20>Kuram<$7F><$20>a summ<$80><$20>oned<$81><$20> a man<$82><$20>-ea<$83><$20>ting<$84><$20> plant』<end>
+『<$7E><$20>Kura<$7F><$20>ma summ<$80><$20>oned<$81><$20> a ma<$82><$20>n-eat<$83><$20>ing <$84><$20>plant』<end>
 
 //POINTER #64 @ $1D5C4 - STRING #64 @ $1DFB8
 
@@ -401,13 +401,13 @@ Kurama 「<$19><$20>Rose Wh<$1A><$20>ip!!」<end>
 
 #WRITE(Ptr, $1D5C6)
 //蔵馬 ｢<$41><$20>風<$08><$20>華<$04><$20>円<$43><$20>舞<$2A><$20>陣 !!」<end>
-Kurama 「<$14><$20>Flowe<$15><$20>r Da<$16><$20>nce <$17><$20>in the<$18><$20> Wind!!」<end>
+Kurama 「Fl<$14><$20>owe<$15><$20>r Da<$16><$20>nc<$17><$20>e in<$18><$20> the Wind!!」<end>
 
 //POINTER #66 @ $1D5C8 - STRING #66 @ $1E002
 
 #WRITE(Ptr, $1D5C8)
 //『<$4A><$20>魔<$09><$20>界のオジギソウを<$24><$20>召<$A1><$20>喚した!!』<end>
-『<name><$2A><$20>sum<$A1><$20>mone<$83><$20>d a M<$84><$20>akai mimosa!!』<end>
+『<name>sum<$2A><$20>mon<$A1><$20>ed a M<$83><$20>akai<$84><$20> mimosa!!』<end>
 
 //POINTER #67 @ $1D5CA - STRING #67 @ $1E02E
 
@@ -419,7 +419,7 @@ Kurama 「<$3E><$20>Beautif<$4E><$20>ul roses ha<$A2><$20>ve thorns...」<end>
 
 #WRITE(Ptr, $1D5CC)
 //『<$A3><$20>体から シマネキ<$2E><$20>草が!』<end>
-『<$C7><$20>Shima<$C8><$20>nek<$C9><$20>i grass clung to <name>』<end>
+『<$C7><$20>Shima<$C8><$20>neki<$C9><$20> grass clung to <name>』<end>
 
 //POINTER #69 @ $1D5CE - STRING #69 @ $1E082
 
@@ -443,13 +443,13 @@ Kurama 「Haaa!!」<end>
 
 #WRITE(Ptr, $1D5D4)
 //<$D7><$10><$D7><$10><$D7><$10><$D7><$10><$4B><$20>夢<$13><$20>幻<$08><$20>花の<$08><$20>花<$42><$20>粉<end>
-             <$15><$20>Dream Flo<$BC><$20>wer Pollen<end>
+             <$15><$20>Dre<$BC><$20>am Flower Pollen<end>
 
 //POINTER #73 @ $1D5D6 - STRING #73 @ $1E0E6
 
 #WRITE(Ptr, $1D5D6)
 //『<$A3><$20>体の<$CD><$20>中で シマネキ<$2E><$20>草がめばえる!』<end>
-『<$C7><$20>Shima<$C8><$20>nek<$CA><$20>i gra<$C9><$20>ss sprouts in the body』<end>
+<$C7><$20>『Shim<$C8><$20>anek<$CA><$20>i grass<$C9><$20> sprouts in the body』<end>
 
 //POINTER #74 @ $1D5D8 - STRING #74 @ $1E112
 
@@ -479,7 +479,7 @@ Hiei 「Take this!」<end>
 
 #WRITE(Ptr, $1D5E0)
 //飛影 ｢<$27><$20>邪<$05><$20>王<$04><$20>炎<$1D><$20>殺<$11><$20>剣!!」<end>
-Hiei 「<$02><$20>Evil F<$04><$20>lame Sla<$05><$20>ying <$08><$20>Sword!!」<end>
+Hiei <$02><$20>「Evil <$04><$20>Flame <$05><$20>Slayin<$08><$20>g Sword!!」<end>
 
 //POINTER #79 @ $1D5E2 - STRING #79 @ $1E1A0
 
@@ -551,7 +551,7 @@ Hiei 「Hmph...」<end>
 
 #WRITE(Ptr, $1D5F8)
 //<$D7><$10><$D7><$10><$D7><$10><$D7><$10> 16<$09><$20>回<$A7><$20>斬り!!!<end>
-              <$CD><$20>16-S<$CE><$20>lash Combo!!!<end>
+           <$CD><$20>   16-S<$CE><$20>lash Combo!!!<end>
 
 //POINTER #91 @ $1D5FA - STRING #91 @ $1E30C
 
@@ -563,7 +563,7 @@ Hiei 「<$02><$20>Flame<$04><$20> Slayi<$05><$20>ng...」<end>
 
 #WRITE(Ptr, $1D5FC)
 //飛影 ｢<$A8><$20>見えるか．．．．この<$4D><$20>妖<$0C><$20>気が!」<end>
-Hiei 「<$7D><$20>See thi<$93><$20>s demon <$94><$20>energy?」<end>
+Hiei 「Se<$7D><$20>e th<$93><$20>is <$94><$20>demon energy?」<end>
 
 //POINTER #93 @ $1D5FE - STRING #93 @ $1E354
 
@@ -587,13 +587,13 @@ Genkai 「Haaa---!」<end>
 
 #WRITE(Ptr, $1D604)
 //幻海 ｢<$53><$20>霊<$15><$20>光<$0E><$20>鏡<$3D><$20>反<$24><$20>衝!!」<end>
-Genkai 「<$00><$20>Spirit<$0C><$20> Mir<$2C><$20>ror R<$2D><$20>eflec<$0B><$20>tion!!」<end>
+Genkai 「<$00><$20>Spirit<$0C><$20> Mir<$2C><$20>ror <$2D><$20>Refl<$0B><$20>ection!!」<end>
 
 //POINTER #97 @ $1D606 - STRING #97 @ $1E3C2
 
 #WRITE(Ptr, $1D606)
 //<$D7><$10><$D7><$10><$D7><$10><$D7><$10><$D7><$10> <$53><$20>霊<$D7><$10><$0B><$20>丸<end>
-                      <$00><$20>Rei <$01><$20>Gan<end>
+                   <$00><$20>   Rei <$01><$20>Gan<end>
 
 //POINTER #98 @ $1D608 - STRING #98 @ $1E3DA
 
@@ -605,7 +605,7 @@ Genkai 「<$0C><$20>Light!」<end>
 
 #WRITE(Ptr, $1D60A)
 //幻海 ｢<$53><$20>霊<$0B><$20>丸!!」<end>
-Genkai 「<$00><$20>Rei <$01><$20>Gan!!」<end>
+Genkai <$00><$20>「Rei <$01><$20>Gan!!」<end>
 
 //POINTER #100 @ $1D60C - STRING #100 @ $1E402
 
@@ -665,7 +665,7 @@ Rinku 「Take that!」<end>
 
 #WRITE(Ptr, $1D61E)
 //鈴駒 ｢<$A9><$20>犬の<$1E><$20>散<$AA><$20>歩だよ～～～～～～ん!」<end>
-Rinku 「<$9E><$20>Walki<$46><$20>ng the<$9F><$20> doggy~!」<end>
+Rinku 「<$9E><$20>Walkin<$46><$20>g the<$9F><$20> doggy~!」<end>
 
 //POINTER #110 @ $1D620 - STRING #110 @ $1E524
 
@@ -737,7 +737,7 @@ Tōya 「<$78><$20>Die!!」<end>
 
 #WRITE(Ptr, $1D636)
 //凍矢 ｢<$28><$20>呪<$40><$20>氷<$37><$20>凍<$26><$20>身!!」<end>
-Tōya 「<$21><$20>Curse<$1C><$20>d Ice: F<$1D><$20>rozen<$1E><$20> Body!!」<end>
+Tōya 「Cu<$21><$20>rse<$1C><$20>d Ice<$1D><$20>: Fr<$1E><$20>ozen Body!!」<end>
 
 //POINTER #122 @ $1D638 - STRING #122 @ $1E678
 
@@ -749,31 +749,31 @@ Tōya 「Take this!!」<end>
 
 #WRITE(Ptr, $1D63A)
 //凍矢 ｢<$28><$20>呪<$40><$20>氷<$37><$20>凍<$10><$20>結<$2A><$20>陣!!」<end>
-Tōya 「<$21><$20>Curse<$1C><$20>d Ice:<$1D><$20> Freeze<$1F><$20> Forma<$18><$20>tion!!」<end>
+Tōya 「Cu<$21><$20>rse<$1C><$20>d Ice<$1D><$20>: Fr<$1F><$20>eeze F<$18><$20>ormation!!」<end>
 
 //POINTER #124 @ $1D63C - STRING #124 @ $1E6B4
 
 #WRITE(Ptr, $1D63C)
 //凍矢 ｢<$28><$20>呪<$40><$20>氷<$2E><$20>走<$4D><$20>妖<$3B><$20>波!!」<end>
-Tōya 「<$21><$20>Curs<$1C><$20>ed Ic<$3B><$20>e: Sw<$3E><$20>ift<$03><$20> Wave!!」<end>
+Tōya 「C<$21><$20>ur<$1C><$20>sed Ic<$3B><$20>e: Sw<$3E><$20>if<$03><$20>t Wave!!」<end>
 
 //POINTER #125 @ $1D63E - STRING #125 @ $1E6D8
 
 #WRITE(Ptr, $1D63E)
 //凍矢 ｢<$28><$20>呪<$40><$20>氷<$15><$20>光<$24><$20>晶<$48><$20>壁!!」<end>
-Tōya 「<$21><$20>Curs<$1C><$20>ed Ic<$0C><$20>e: Cr<$0B><$20>ysta<$22><$20>l Wall!!」<end>
+Tōya 「C<$21><$20>ur<$1C><$20>sed Ic<$0C><$20>e: <$0B><$20>Crys<$22><$20>tal Wall!!」<end>
 
 //POINTER #126 @ $1D640 - STRING #126 @ $1E6FC
 
 #WRITE(Ptr, $1D640)
 //凍矢 ｢<$4A><$20>魔<$33><$20>笛<$1E><$20>霞<$32><$20>弾<$21><$20>射!!」<end>
-Tōya 「<$2A><$20>Demon<$45><$20> Flute<$46><$20>: Mi<$0D><$20>st Ba<$47><$20>rrage!!」<end>
+Tōya 「D<$2A><$20>em<$45><$20>on Flute<$46><$20>: Mi<$0D><$20>st B<$47><$20>arrage!!」<end>
 
 //POINTER #127 @ $1D642 - STRING #127 @ $1E720
 
 #WRITE(Ptr, $1D642)
 //凍矢 ｢<$28><$20>呪<$40><$20>氷<$11><$20>剣!!」<end>
-Tōya 「<$21><$20>Curse<$1C><$20>d Ice <$08><$20>Sword!!」<end>
+Tōya 「Cu<$21><$20>rse<$1C><$20>d Ice<$08><$20> Sword!!」<end>
 
 //POINTER #128 @ $1D644 - STRING #128 @ $1E73C
 
@@ -791,13 +791,13 @@ Tōya 「Hmph!」<end>
 
 #WRITE(Ptr, $1D648)
 //『<$2B><$20>氷の<$4D><$20>妖<$0C><$20>気が あたりにひりがる!!』<end>
-『Icy <$9C><$20>demo<$93><$20>n en<$94><$20>ergy spreads all around!』<end>
+『Icy<$9C><$20> demo<$93><$20>n e<$94><$20>nergy spreads all around!』<end>
 
 //POINTER #131 @ $1D64A - STRING #131 @ $1E7A6
 
 #WRITE(Ptr, $1D64A)
 //『<$0A><$20>風をあやつり <$AB><$20>浮き<$AC><$20>上がった!』<end>
-『<$CF><$20>Jin co<$D0><$20>ntrol<$D1><$20>s the <$D2><$20>wind<$D3><$20> and f<$D4><$20>loats up!』<end>
+<$CF><$20>『Jin co<$D0><$20>ntrol<$D1><$20>s the wi<$D2><$20>nd a<$D3><$20>nd flo<$D4><$20>ats up!』<end>
 
 //POINTER #132 @ $1D64C - STRING #132 @ $1E7CE
 
@@ -809,7 +809,7 @@ Jin 「Hmph!!」<end>
 
 #WRITE(Ptr, $1D64E)
 //陣 ｢<$3F><$20>爆<$41><$20>風<$24><$20>障<$48><$20>壁!!」<end>
-Jin 「<$14><$20>Explosi<$0B><$20>ve Wind <$22><$20>Barrier!」<end>
+Jin 「Exp<$14><$20>los<$0B><$20>ive <$22><$20>Wind Barrier!」<end>
 
 //POINTER #134 @ $1D650 - STRING #134 @ $1E800
 
@@ -824,7 +824,7 @@ Jin 「Here I come~!」<end>
 
 #WRITE(Ptr, $1D652)
 //陣 ｢<$22><$20>修<$4E><$20>羅<$2D><$20>旋<$47><$20>風<$11><$20>拳!!」<end>
-Jin 「<$23><$20>Shur<$24><$20>a Wh<$25><$20>irlw<$26><$20>ind <$08><$20>Fist!」<end>
+Jin <$23><$20>「Shu<$24><$20>ra Wh<$25><$20>irl<$26><$20>win<$08><$20>d Fist!」<end>
 
 //POINTER #136 @ $1D654 - STRING #136 @ $1E83C
 
@@ -835,19 +835,19 @@ Jin 「<$23><$20>Shur<$24><$20>a Wh<$25><$20>irlw<$26><$20>ind <$08><$20>Fist!�
 
 #WRITE(Ptr, $1D656)
 //陣 ｢ダブル<$2D><$20>旋<$47><$20>風<$11><$20>拳!!!」<end>
-Jin 「<$49><$20>Double <$4A><$20>Wh<$25><$20>irlwi<$26><$20>nd F<$08><$20>ist!」<end>
+Jin <$49><$20>「Doubl<$4A><$20>e Wh<$25><$20>irlwi<$26><$20>nd<$08><$20> Fist!」<end>
 
 //POINTER #138 @ $1D658 - STRING #138 @ $1E880
 
 #WRITE(Ptr, $1D658)
 //<$D7><$10><$D7><$10><$D7><$10><$D7><$10> <$22><$20>修<$4E><$20>羅<$36><$20>突<$47><$20>風<$12><$20>撃<end>
-Jin 「<$23><$20>Shura<$24><$20> Thr<$73><$20>ust G<$74><$20>ale St<$75><$20>rike」<end>
+Jin 「S<$23><$20>hura<$24><$20> Thr<$73><$20>ust G<$74><$20>ale St<$75><$20>rike」<end>
 
 //POINTER #139 @ $1D65A - STRING #139 @ $1E8A0
 
 #WRITE(Ptr, $1D65A)
 //陣 ｢<$22><$20>修<$4E><$20>羅<$54><$20>烈<$47><$20>風<$1F><$20>斬!!」<end>
-Jin 「<$23><$20>Shur<$24><$20>a Rag<$48><$20>ing W<$26><$20>ind S<$3F><$20>lash!」<end>
+Jin 「S<$23><$20>hura<$24><$20> Rag<$48><$20>ing W<$26><$20>ind<$3F><$20> Slash!」<end>
 
 //POINTER #140 @ $1D65C - STRING #140 @ $1E8C2
 
@@ -895,25 +895,25 @@ Shishiwakamaru 「<$27><$20>Gru<$28><$20>dg<$0B><$20>e Bin<$29><$20>ding W<$22><
 
 #WRITE(Ptr, $1D66A)
 //<$D7><$10><$D7><$10><$D7><$10><$D7><$10> <$20><$20>死<$34><$20>出の<$3B><$20>羽<$1B><$20>衣<end>
-                  <$AD><$20>Feather<$AE><$20> Robe o<$AF><$20>f Death<end>
+                 <$AD><$20> Feathe<$AE><$20>r Robe<$AF><$20> of Death<end>
 
 //POINTER #148 @ $1D66C - STRING #148 @ $1E9B0
 
 #WRITE(Ptr, $1D66C)
 //死々若丸 ｢<$4A><$20>魔<$16><$20>哭<$4C><$20>冥<$19><$20>獄<$2E><$20>奏!!」<end>
-Shishiwakamaru 「<$2A><$20>Hel<$4B><$20>l Requi<$2B><$20>em!<$4C><$20>」       <$3B><$20><end>
+Shishiwakamaru<$2A><$20> 「H<$4B><$20>ell Req<$2B><$20>uiem!<$4C><$20>」      <$3B><$20> <end>
 
 //POINTER #149 @ $1D66E - STRING #149 @ $1E9D8
 
 #WRITE(Ptr, $1D66E)
 //死々若丸 ｢<$4A><$20>魔<$16><$20>哭<$4C><$20>鳴<$1F><$20>斬<$11><$20>剣!」<end>
-Shishiwakamaru 「<$2A><$20>Wai<$4B><$20>ling S<$2B><$20>wor<$3F><$20>d!」  <$08><$20><end>
+Shishiwakamaru<$2A><$20> 「W<$4B><$20>ailing<$2B><$20> Swor<$3F><$20>d!」 <$08><$20> <end>
 
 //POINTER #150 @ $1D670 - STRING #150 @ $1E9FE
 
 #WRITE(Ptr, $1D670)
 //死々若丸 ｢<$3F><$20>爆<$35><$20>吐<$39><$20>髑<$25><$20>触<$2E><$20>葬!!!」<end>
-Shishiwakamaru 「<$4D><$20>Sku<$4E><$20>ll Buri<$4F><$20>al!」  <$50><$20><end>
+Shishiwakamaru<$4D><$20> 「S<$4E><$20>kull Bur<$4F><$20>ial!」 <$50><$20> <end>
 
 //POINTER #151 @ $1D672 - STRING #151 @ $1EA28
 
@@ -961,7 +961,7 @@ Shishiwakamaru 「Hmph!」<end>
 
 #WRITE(Ptr, $1D680)
 //<$D7><$10><$D7><$10><$D7><$10><$D7><$10> <$57><$20>支<$58><$20>配<$59><$20>者<$5A><$20>機<$5B><$20>雷<end>
-                    <$D5><$20>Ruler<$D6><$20> Min<$D7><$20>e      <$D8><$20>    <$D9><$20><end>
+                 <$D5><$20>   Rul<$D6><$20>er Mi<$D7><$20>ne     <$D8><$20>    <$D9><$20> <end>
 
 //POINTER #159 @ $1D682 - STRING #159 @ $1EB34
 
@@ -991,13 +991,13 @@ Karasu 「<$A6><$20>Und<$A7><$20>ergro<$A8><$20>und<$A9><$20> Bomb!」<end>
 
 #WRITE(Ptr, $1D68A)
 //<$D7><$10><$D7><$10><$D7><$10><$D7><$10><$D7><$10><$7A><$20>追<$7B><$20>跡<$7C><$20>爆<$7D><$20>弾<end>
-Karasu 「<$ED><$20>Chas<$EE><$20>er <$EF><$20>Bomb!」<end>
+Karasu 「<$ED><$20>Chas<$EE><$20>er Bo<$EF><$20>mb!」<end>
 
 //POINTER #164 @ $1D68C - STRING #164 @ $1EBB8
 
 #WRITE(Ptr, $1D68C)
 //<$88><$20>地<$89><$20>下<$8A><$20>爆<$8B><$20>弾 ｢つかまえた．．．．」<end>
-<$A6><$20>Unde<$A7><$20>rgrou<$A8><$20>nd <$A9><$20>Bomb 「Got you...」<end>
+U<$A6><$20>nde<$A7><$20>rgrou<$A8><$20>nd <$A9><$20>Bomb 「Got you...」<end>
 
 //POINTER #165 @ $1D68E - STRING #165 @ $1EBDE
 
@@ -1009,13 +1009,13 @@ Karasu 「Koooo!!」<end>
 
 #WRITE(Ptr, $1D690)
 //<$88><$20>地<$89><$20>下<$8A><$20>爆<$8B><$20>弾 ｢キキキキ．．．．」<end>
-<$A6><$20>Unde<$A7><$20>rgrou<$A8><$20>nd <$A9><$20>Bomb 「Kikikiki...」<end>
+U<$A6><$20>nde<$A7><$20>rgrou<$A8><$20>nd <$A9><$20>Bomb 「Kikikiki...」<end>
 
 //POINTER #167 @ $1D692 - STRING #167 @ $1EC1A
 
 #WRITE(Ptr, $1D692)
 //<$7A><$20>追<$7B><$20>跡<$7C><$20>爆<$7D><$20>弾 ｢ギギギギッ!!」<end>
-<$ED><$20>Chase<$EE><$20>r B<$EF><$20>omb 「Gigigigi!!」<end>
+<$ED><$20>Chas<$EE><$20>er B<$EF><$20>omb 「Gigigigi!!」<end>
 
 //POINTER #168 @ $1D694 - STRING #168 @ $1EC40
 
@@ -1051,7 +1051,7 @@ Karasu 「Have you treated your hair?」<end>
 
 #WRITE(Ptr, $1D69E)
 //『<$57><$20>支<$58><$20>配<$59><$20>者<$5A><$20>機<$5B><$20>雷が とりついた!!』<end>
-『<$D5><$20>Ruler<$D6><$20> Min<$D7><$20>e clun<$D8><$20>g t<$D9><$20>o <name>』<end>
+『<$D5><$20>Ruler<$D6><$20> Min<$D7><$20>e clung<$D8><$20> to<$D9><$20> <name>』<end>
 
 //POINTER #174 @ $1D6A0 - STRING #174 @ $1ECF0
 
@@ -1123,7 +1123,7 @@ Bui 「Haa---!!」<end>
 
 #WRITE(Ptr, $1D6B6)
 //武威 ｢おまえも<$B6><$20>本<$0C><$20>気を出せ!!!」<end>
-Bui 「Show me <$A0><$20>your re<$94><$20>al power too!!!」<end>
+Bui 「Show me <$A0><$20>your <$94><$20>real power too!!!」<end>
 
 //POINTER #186 @ $1D6B8 - STRING #186 @ $1EE62
 
@@ -1237,19 +1237,19 @@ Toguro 「Kukuku... My<$8E><$20> heart<$8F><$20> is here...」<end>
 
 #WRITE(Ptr, $1D6DC)
 //『<$4D><$20>妖<$0C><$20>気を<$0D><$20>吸<$23><$20>収した!!』<end>
-『<$93><$20>Toguro <$94><$20>absorbe<$95><$20>d demon<$96><$20> energy!』<end>
+『Togu<$93><$20>ro <$94><$20>abso<$95><$20>rbed<$96><$20> demon energy!』<end>
 
 //POINTER #205 @ $1D6DE - STRING #205 @ $1F0B0
 
 #WRITE(Ptr, $1D6DE)
 //『<$4D><$20>妖<$0C><$20>気を<$49><$20>放<$21><$20>射した!!』<end>
-『<$93><$20>Toguro <$94><$20>release<$97><$20>d demon<$8A><$20> energy!』<end>
+『Togu<$93><$20>ro <$94><$20>relea<$97><$20>se<$8A><$20>d demon energy!』<end>
 
 //POINTER #206 @ $1D6E0 - STRING #206 @ $1F0D0
 
 #WRITE(Ptr, $1D6E0)
 //<$D7><$10><$D7><$10><$D7><$10><$D7><$10><$D7><$10><$3F><$20>爆<$3A><$20>肉<$15><$20>鋼<$2F><$20>体<end>
-            <$20><$20>Explos<$85><$20>ive S<$0C><$20>teel <$86><$20>Body<end>
+           <$20><$20> Explos<$85><$20>ive St<$0C><$20>eel<$86><$20> Body<end>
 
 //POINTER #207 @ $1D6E2 - STRING #207 @ $1F0EC
 
@@ -1261,7 +1261,7 @@ Toguro 「Kukuku... My<$8E><$20> heart<$8F><$20> is here...」<end>
 
 #WRITE(Ptr, $1D6E4)
 //<$D7><$10><$D7><$10><$D7><$10><$D7><$10><$D7><$10> <$0F><$20>空<$D7><$10><$11><$20>拳<end>
-                    <$51><$20>Void F<$08><$20>ist<end>
+                   <$51><$20> Vo<$08><$20>id Fist<end>
 
 //POINTER #209 @ $1D6E6 - STRING #209 @ $1F11C
 
@@ -1345,13 +1345,13 @@ Toguro 「80%!」<end>
 
 #WRITE(Ptr, $1D700)
 //<$D7><$10><$D7><$10><$D7><$10><$D7><$10><$BD><$20>脳<$BF><$20>内<$C0><$20>快<$C1><$20>楽<$C4><$20>物<$BF><$20>質<end>
-       <$BD><$20>Bra<$BF><$20>in Pl<$C0><$20>easu<$C1><$20>re S<$C4><$20>ubst<$BF><$20>ance<end>
+     <$BD><$20>  <$BF><$20>Brain <$C0><$20>Pleasu<$C1><$20>re S<$C4><$20>ubsta<$BF><$20>nce<end>
 
 //POINTER #223 @ $1D702 - STRING #223 @ $1F2A2
 
 #WRITE(Ptr, $1D702)
 //<$D7><$10><$D7><$10><$D7><$10><$D7><$10><$D7><$10> <$0C><$20>奇<$45><$20>跡の<$30><$20>手<end>
-                  <$94><$20>Mira<$B5><$20>cle H<$B6><$20>and<end>
+                 <$94><$20> Mi<$B5><$20>racle <$B6><$20>Hand<end>
 
 //POINTER #224 @ $1D704 - STRING #224 @ $1F2BE
 
@@ -1423,7 +1423,7 @@ Kamiya 「<$37><$20>Just glucose?... Tsk!!」<end>
 
 #WRITE(Ptr, $1D71A)
 //神谷 ｢<$37><$20>闘<$20><$20>志が<$C6><$20>燃えてきたぜあ~っ!!」<end>
-Kamiya 「<$37><$20>My figh<$20><$20>ting spir<$C6><$20>it burns!!」<end>
+Kamiya 「My <$37><$20>figh<$20><$20>ting sp<$C6><$20>irit burns!!」<end>
 
 //POINTER #236 @ $1D71C - STRING #236 @ $1F470
 
@@ -1441,7 +1441,7 @@ Kamiya 「Uoo...!!」<end>
 
 #WRITE(Ptr, $1D720)
 //刃霧 ｢<$20><$20>死<$C9><$20>紋<$28><$20>十<$97><$20>字<$3D><$20>班!!!」<end>
-Hagiri 「<$39><$20>Deat<$41><$20>h Ma<$42><$20>rk <$12><$20>Cro<$44><$20>ss!!!」<end>
+Hagiri 「<$39><$20>Deat<$41><$20>h Ma<$42><$20>rk Cr<$12><$20>os<$44><$20>s!!!」<end>
 
 //POINTER #239 @ $1D722 - STRING #239 @ $1F4DC
 
@@ -1513,25 +1513,25 @@ Itsuki 「<$2E><$20>Shadow<$2F><$20> Hands,」<end>
 
 #WRITE(Ptr, $1D738)
 //樹 ｢<$9F><$20>影ノ<$30><$20>手よ、<$A6><$20>頼むぞ!」<end>
-Itsuki 「<$2E><$20>Shadow Hands,<$2F><$20> I count on you!」<end>
+Itsuki <$2E><$20>「Shadow<$2F><$20> Hands, I count on you!」<end>
 
 //POINTER #251 @ $1D73A - STRING #251 @ $1F620
 
 #WRITE(Ptr, $1D73A)
 //樹 ｢<$9F><$20>影ノ<$30><$20>手よ、<$41><$20>封じり!」<end>
-Itsuki 「<$2E><$20>Shadow Hand<$2F><$20>s, seal them!」<end>
+Itsuki <$2E><$20>「Shadow<$2F><$20> Hands, seal them!」<end>
 
 //POINTER #252 @ $1D73C - STRING #252 @ $1F642
 
 #WRITE(Ptr, $1D73C)
 //樹 ｢ゆけ．．．．<$9F><$20>影ノ<$30><$20>手よ．．．．」<end>
-Itsuki 「<$2E><$20>Go... Shad<$2F><$20>ow Hand...」<end>
+Itsuki <$2E><$20>「Go... Sh<$2F><$20>adow Hand...」<end>
 
 //POINTER #253 @ $1D73E - STRING #253 @ $1F664
 
 #WRITE(Ptr, $1D73E)
 //樹 ｢ゆけ．．．．<$9F><$20>影ノ<$30><$20>手たちよ．．．．」<end>
-Itsuki 「<$2E><$20>Go... Shado<$2F><$20>w Hands...」<end>
+Itsuki <$2E><$20>「Go... Sh<$2F><$20>adow Hands...」<end>
 
 //POINTER #254 @ $1D740 - STRING #254 @ $1F68A
 
@@ -1585,31 +1585,31 @@ Kazuya 「Take this!!」<end>
 
 #WRITE(Ptr, $1D750)
 //仙水 ｢<$52><$20>裂<$C2><$20>破<$41><$20>風<$2A><$20>陣<$11><$20>拳!」<end>
-Sensui 「<$32><$20>Slicin<$33><$20>g <$14><$20>Whirlw<$18><$20>ind<$08><$20> Fist!」<end>
+Sensui 「<$32><$20>Slicin<$33><$20>g W<$14><$20>hirl<$18><$20>wind<$08><$20> Fist!」<end>
 
 //POINTER #263 @ $1D752 - STRING #263 @ $1F7C2
 
 #WRITE(Ptr, $1D752)
 //仙水 ｢<$52><$20>裂<$23><$20>蹴<$05><$20>黄<$1F><$20>斬<$AE><$20>脚!」<end>
-Sensui 「<$E0><$20>Yello<$E1><$20>w Sl<$E2><$20>icing <$E3><$20>Kick<$E4><$20>!」<end>
+Sensui<$E0><$20> 「Yel<$E1><$20>low Sl<$E2><$20>icing <$E3><$20>Kick<$E4><$20>!」<end>
 
 //POINTER #264 @ $1D754 - STRING #264 @ $1F7E4
 
 #WRITE(Ptr, $1D754)
 //仙水 ｢<$52><$20>裂<$23><$20>蹴<$15><$20>紅<$0D><$20>球<$3B><$20>波!」<end>
-Sensui 「<$30><$20>Slicin<$31><$20>g Kic<$37><$20>k: C<$38><$20>rimso<$03><$20>n Wave!」<end>
+Sensui 「<$30><$20>Slicin<$31><$20>g Ki<$37><$20>ck: C<$38><$20>rims<$03><$20>on Wave!」<end>
 
 //POINTER #265 @ $1D756 - STRING #265 @ $1F806
 
 #WRITE(Ptr, $1D756)
 //仙水 ｢<$52><$20>裂<$23><$20>蹴<$20><$20>紫<$04><$20>炎<$32><$20>弾!」<end>
-Sensui 「<$30><$20>Slicin<$31><$20>g K<$39><$20>ick: P<$3A><$20>urple<$0D><$20> Flame!」<end>
+Sensui 「<$30><$20>Slicin<$31><$20>g Ki<$39><$20>ck: P<$3A><$20>ur<$0D><$20>ple Flame!」<end>
 
 //POINTER #266 @ $1D758 - STRING #266 @ $1F828
 
 #WRITE(Ptr, $1D758)
 //<$D7><$10><$D7><$10><$D7><$10><$D7><$10><$D7><$10><$0C><$20>気 <$15><$20>硬 <$B4><$20>銃<end>
-                <$94><$20>Harde<$0C><$20>ned Ki<$21><$20> Gun<end>
+                H<$94><$20>arde<$0C><$20>ned <$21><$20>Ki Gun<end>
 
 //POINTER #267 @ $1D75A - STRING #267 @ $1F844
 
@@ -1621,7 +1621,7 @@ Sensui 「Take this!」<end>
 
 #WRITE(Ptr, $1D75C)
 //<$D7><$10><$D7><$10><$D7><$10><$D7><$10><$D7><$10><$2C><$20>聖 <$15><$20>光 <$0C><$20>気<end>
-              <$B8><$20>Holy L<$0C><$20>ight<$94><$20> Aura<end>
+             <$B8><$20> Holy L<$0C><$20>igh<$94><$20>t Aura<end>
 
 //POINTER #269 @ $1D75E - STRING #269 @ $1F878
 
@@ -1645,7 +1645,7 @@ Yōko 「Haaa---!」<end>
 
 #WRITE(Ptr, $1D764)
 //妖狐 ｢<$28><$20>樹<$B9><$20>霊<$4D><$20>妖<$1F><$20>斬<$11><$20>剣!」<end>
-Yōko 「<$3C><$20>Tree<$3D><$20> Spi<$3E><$20>rit<$3F><$20> Sw<$08><$20>ord!」<end>
+Yōko<$3C><$20> 「Tr<$3D><$20>ee Spi<$3E><$20>ri<$3F><$20>t Sw<$08><$20>ord!」<end>
 
 //POINTER #273 @ $1D766 - STRING #273 @ $1F8F8
 
@@ -1657,13 +1657,13 @@ Yōko 「I will <$BA><$20>kill you!」<end>
 
 #WRITE(Ptr, $1D768)
 //妖狐 ｢おしおきの<$1A><$20>時<$A1><$20>間だ」<end>
-Yōko 「<$B9><$20>Time<$84><$20> for your punishment.」<end>
+Yōko <$B9><$20>「T<$84><$20>ime for your punishment.」<end>
 
 //POINTER #275 @ $1D76A - STRING #275 @ $1F936
 
 #WRITE(Ptr, $1D76A)
 //<$D7><$10><$D7><$10><$D7><$10><$D7><$10> <$28><$20>樹<$4D><$20>妖<$20><$20>棘<$1F><$20>斬<$12><$20>撃<end>
-         <$3C><$20>Tre<$3E><$20>e T<$39><$20>horn<$3F><$20> Str<$40><$20>ike<end>
+     <$3C><$20>    Tr<$3E><$20>ee T<$39><$20>horn<$3F><$20> Str<$40><$20>ike<end>
 
 //POINTER #276 @ $1D76C - STRING #276 @ $1F956
 
@@ -1675,7 +1675,7 @@ Yōko 「<$B9><$20>Time<$84><$20> for your punishment.」<end>
 
 #WRITE(Ptr, $1D76E)
 //<$D7><$10><$D7><$10><$D7><$10><$D7><$10><$CA><$20>薬<$4D><$20>妖<$2E><$20>草の<$08><$20>花<$42><$20>粉<end>
-    <$BB><$20>Demon<$93><$20> He<$3B><$20>rb <$15><$20>Po<$BC><$20>llen<end>
+   <$BB><$20> Demon<$93><$20> He<$3B><$20>rb P<$15><$20>ol<$BC><$20>len<end>
 
 //POINTER #278 @ $1D770 - STRING #278 @ $1F99E
 
@@ -1693,4 +1693,4 @@ Yōko 「<$19><$20>Rose Wh<$1A><$20>ip!」<end>
 
 #WRITE(Ptr, $1D774)
 //『<$0D><$20>吸<$10><$20><$08><$11><$25><$20>植<$44><$20>物を<$24><$20>召<$A1><$20>喚した!!』<end>
-『<$95><$20>Yōko s<$80><$20>ummon<$81><$20>ed a b<$82><$20>loodsu<$83><$20>cking<$84><$20> plant!!』<end>
+『Yō<$95><$20>ko su<$80><$20>mmon<$81><$20>ed a <$82><$20>bloodsu<$83><$20>ckin<$84><$20>g plant!!』<end>

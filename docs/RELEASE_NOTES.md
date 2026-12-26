@@ -7,6 +7,11 @@ Tag sugerida: `ptBR-vX.Y` / `enUS-vX.Y`; anexe o `.ips` correspondente (`ptBR/pa
 
 ## PT-BR
 
+### ptBR-v11.2 / enUS-v11.2
+- Romaji sem quebra no meio da palavra ("Tra ceEye" -> "Trace Eye", "Mu ddyBomb" -> "Muddy Bomb"): 75 falas em PT, 92 em EN. / Romaji no longer splits mid-word: 75 lines in PT, 92 in EN.
+- Nas falas que começam com o nome do lutador, o espaço ainda pode variar 8 px conforme o nome. / In lines that start with the fighter's name, spacing can still shift by 8 px depending on the name.
+- Ferramenta / tool: `tools/ruby/espacos.py`.
+
 ### ptBR-v11.1 / enUS-v11.1
 - Troca de cena dos golpes sem o quadro montado pela metade (ex.: triângulo azul no ↓+B do Karasu). Erro do jogo japonês. / No more half-built frame on scene changes (e.g. Karasu ↓+B); bug in the Japanese original.
 - Kamiya e Itsuki: sprites não aparecem mais embaralhados ao entrar em cena; ficam invisíveis até os gráficos chegarem (1 ou 2 quadros). / Sprites stay hidden until their graphics arrive instead of showing scrambled.

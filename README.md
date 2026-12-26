@@ -8,19 +8,20 @@
 
 Fan translation (English and Brazilian Portuguese) of *Yū Yū Hakusho: Tokubetsu-hen* (Super Famicom, 1994), built on stoneboat65816's Vietnamese project. Sister project of [Yuyu-Hakusho-1993_SFC](https://github.com/maioni/Yuyu-Hakusho-1993_SFC).
 
-**Current version: ptBR v11.1 / enUS v11.1.** This repository does **not** contain the ROM. You need your own Japanese ROM (2 MB, headerless).
+**Current version: ptBR v11.2 / enUS v11.2.** This repository does **not** contain the ROM. You need your own Japanese ROM (2 MB, headerless).
 
 ### Patches
-- English: `enUS/patch/YuYuHakusho1994_enUS_v11.1.ips`
-- Brazilian Portuguese: `ptBR/patch/YuYuHakusho1994_ptBR_v11.1.ips`
-- MSU-1 music (original or remix set): `..._v11.1_MSU-1.ips`
-- MSU-1 voices (CD voices, SNES music): `..._v11.1_MSU-1_Vozes.ips`
+- English: `enUS/patch/YuYuHakusho1994_enUS_v11.2.ips`
+- Brazilian Portuguese: `ptBR/patch/YuYuHakusho1994_ptBR_v11.2.ips`
+- MSU-1 music (original or remix set): `..._v11.2_MSU-1.ips`
+- MSU-1 voices (CD voices, SNES music): `..._v11.2_MSU-1_Vozes.ips`
 
 The MSU-1 audio is **not** included; see `docs/msu1/` for the tables and how to make the `.pcm` files.
 
 Apply the IPS to the Japanese ROM (Lunar IPS, Floating IPS, etc.). Older patches stay in the same folders. Per-version details: `docs/RELEASE_NOTES.md`. Project folders: `enUS/` and `ptBR/` (the Vietnamese project remains at the repository root).
 
 ### Highlights of the latest versions
+- **v11.2 — romaji spacing:** move names no longer break in the middle of a word ("Tra ceEye" is now "Trace Eye", "Mu ddyBomb" is "Muddy Bomb"). 92 English and 75 Portuguese lines adjusted.
 - **v11.1 — graphic fixes:** no more scrambled or half-drawn frame on Karasu ↓+B, Kamiya and Itsuki's entrances, Bui's aura and Kurama's plant (bugs in the original Japanese game), plus glued or overlapping romaji fixed in 22 English and 5 Portuguese lines.
 - **v11.0 — MSU-1:** optional patches that play either the CD music (original or remix) or the CD voices of 9 fighters. A missing file falls back to the SNES sound.
 - **v10.0 — alternate palettes:** on character select, L / R on the cursor switches the fighter between palette 1 and 2 (gold frame on the portrait). Works in every mode: one-on-one, Team, Tournament and Championship (bracket, team order and result screens, VS and fight).
@@ -33,19 +34,20 @@ Apply the IPS to the Japanese ROM (Lunar IPS, Floating IPS, etc.). Older patches
 
 Tradução de fãs (inglês e português do Brasil) de *Yū Yū Hakusho: Tokubetsu-hen* (Super Famicom, 1994), baseada no projeto vietnamita de stoneboat65816. Projeto irmão do [Yuyu-Hakusho-1993_SFC](https://github.com/maioni/Yuyu-Hakusho-1993_SFC).
 
-**Versão atual: ptBR v11.1 / enUS v11.1.** O repositório **não** contém a ROM. Use a sua ROM japonesa (2 MB, sem header).
+**Versão atual: ptBR v11.2 / enUS v11.2.** O repositório **não** contém a ROM. Use a sua ROM japonesa (2 MB, sem header).
 
 ### Patches
-- Inglês: `enUS/patch/YuYuHakusho1994_enUS_v11.1.ips`
-- Português do Brasil: `ptBR/patch/YuYuHakusho1994_ptBR_v11.1.ips`
-- MSU-1 músicas (conjunto original ou remix): `..._v11.1_MSU-1.ips`
-- MSU-1 vozes (vozes do CD, música do SNES): `..._v11.1_MSU-1_Vozes.ips`
+- Inglês: `enUS/patch/YuYuHakusho1994_enUS_v11.2.ips`
+- Português do Brasil: `ptBR/patch/YuYuHakusho1994_ptBR_v11.2.ips`
+- MSU-1 músicas (conjunto original ou remix): `..._v11.2_MSU-1.ips`
+- MSU-1 vozes (vozes do CD, música do SNES): `..._v11.2_MSU-1_Vozes.ips`
 
 O áudio do MSU-1 **não** está incluído; veja em `docs/msu1/` as tabelas e como gerar os `.pcm`.
 
 Aplique o IPS na ROM japonesa. Patches antigos ficam nas mesmas pastas. Detalhes por versão em `docs/RELEASE_NOTES.md`.
 
 ### Destaques das últimas versões
+- **v11.2 — espaços do romaji:** os nomes dos golpes não quebram mais no meio da palavra ("Tra ceEye" agora é "Trace Eye", "Mu ddyBomb" é "Muddy Bomb"). 75 falas em português e 92 em inglês ajustadas.
 - **v11.1 — correções gráficas:** sem quadro embaralhado ou pela metade no ↓+B do Karasu, na entrada do Kamiya e do Itsuki, na aura do Bui e na planta do Kurama (erros do jogo japonês original), e romaji colado ou sobreposto corrigido em 5 falas em português e 22 em inglês.
 - **v11.0 — MSU-1:** patches opcionais que tocam a música do CD (original ou remix) ou as vozes do CD de 9 lutadores. Arquivo em falta volta ao som do SNES.
 - **v10.0 — paletas alternativas:** na seleção, L / R sobre o cursor alternam o lutador entre a paleta 1 e a 2 (moldura dourada no retrato). Vale em todos os modos: Combate Solo, Equipe, Torneio e Campeonato (chave, ordem das equipes, ordem definida, VS e luta).
