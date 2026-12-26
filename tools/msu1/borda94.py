@@ -12,19 +12,19 @@ CEL = [(0, 0), (1, 0), (2, 0), (3, 0), (1, 2), (4, 2), (5, 2)]   # Yusuke Kuwaba
 GENKAI = (4, 0)                                 # só quando a forma jovem está escolhida ($0242)
 XS, YS = (1, 6, 11, 17, 22, 27), (13, 18, 23)   # posição dos retratos, em tiles de 8x8
 EST, VAR = 0x7FFE50, 0x7FFE52                   # EST: 0 fora, 1 mapa enviado, 2 ligada, 3 falta devolver a VRAM; VAR: 1 mapa normal, 2 com Genkai
-ORG, DADOS, TAM, VRAM = 0xB000, 0xC000, 0x760, 0x37A0 // 2       # tiles $1BD-$1BF e as 28 linhas visíveis do mapa ($3800)
+ORG, DADOS, TAM, VRAM = 0xB000, 0xC000, 0x780, 0x3780 // 2       # tiles $1BC-$1BF e as 28 linhas visíveis do mapa ($3800)
 VOZ = 74                                        # se esta voz existe no .msu, as vozes estão lá
 
 def dados(cel):
     pl = lambda li: b''.join(bytes([x, 0]) for x in li) + bytes(16)
-    m = [0x01BC] * (32 * 28)                                                 # $1BC = tile vazio
+    m = [0x01BC] * (32 * 28)                                                 # $1BC = tile vazio, enviado aqui: depois de uma luta sobra lixo nele
     for c, l in cel:
         for y in range(4):
             for x in range(4):
                 if 0 < x < 3 and 0 < y < 3: continue
                 t = 0x1BD if x in (0, 3) and y in (0, 3) else 0x1BE if y in (0, 3) else 0x1BF
                 m[(YS[l] + y) * 32 + XS[c] + x] = t | 0x3C00 | 0x4000 * (x == 3) | 0x8000 * (y == 3)   # paleta 7, frente
-    return pl([0xFF] + [0x80] * 7) + pl([0xFF] + [0] * 7) + pl([0x80] * 8) + struct.pack(f'<{len(m)}H', *m)
+    return bytes(32) + pl([0xFF] + [0x80] * 7) + pl([0xFF] + [0] * 7) + pl([0x80] * 8) + struct.pack(f'<{len(m)}H', *m)
 
 def build(r):
     org, M.ORG = M.ORG, ORG
