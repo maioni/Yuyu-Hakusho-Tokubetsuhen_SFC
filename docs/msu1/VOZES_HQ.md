@@ -20,3 +20,9 @@ python3 tools/msu1/msu94_hq.py rom_MSU-1.sfc jogo.sfc
 | 32000 | 300 | 7382 | a fila esvazia: a voz falha |
 
 - O teste de som (VOZ) ainda toca a voz original.
+
+## Moldura na seleção
+Os lutadores com voz do CD têm moldura ciano (`tools/msu1/borda94.py`, aplicado pela `msu94_hq.py`): Yusuke, Kuwabara, Kurama/Yoko, Hiei, Toguro novo/100%, Itsuki, Sensui e, só na forma jovem, Genkai.
+- Mapa na BG1 (desligada nessa tela no jogo original), ligado quando todos os retratos chegam e desligado quando saem; a VRAM volta a zeros.
+- A moldura dourada da cor alternativa (L/R) fica à frente da ciano.
+- Sem MSU-1 ou sem as vozes no `.msu`, não aparece.

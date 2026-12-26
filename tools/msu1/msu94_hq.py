@@ -16,6 +16,7 @@ import os, sys
 from msu94_voz import Asm, L, fo, le3
 import msu94_voz as M
 from mkvozhq import HZ
+import borda94
 M.BANK, M.ORG = 0xEC, 0x9000
 HQ, POS = 0x7FFE48, 0x7FFE4A                    # HQ: 0 = ROM, 1 = .msu
 BPF = round(HZ * 9 / 16 / 60.0988)              # bytes por quadro que a voz gasta
@@ -90,5 +91,6 @@ def build(r):
 if __name__ == '__main__':
     r = bytearray(open(sys.argv[1], 'rb').read())
     print('vozes no .msu:', build(r), 'bytes em', hex(M.BANK))
+    print('moldura na seleção:', borda94.build(r), 'bytes')
     c = sum(r[:0x7FDC]) + 510 + sum(r[0x7FE0:]) & 0xFFFF; r[0x7FDC:0x7FE0] = (c ^ 0xFFFF).to_bytes(2, 'little') + c.to_bytes(2, 'little')
     open(sys.argv[2], 'wb').write(r)
