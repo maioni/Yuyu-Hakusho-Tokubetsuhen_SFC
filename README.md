@@ -8,15 +8,20 @@
 
 Fan translation (English and Brazilian Portuguese) of *Yū Yū Hakusho: Tokubetsu-hen* (Super Famicom, 1994), built on stoneboat65816's Vietnamese project. Sister project of [Yuyu-Hakusho-1993_SFC](https://github.com/maioni/Yuyu-Hakusho-1993_SFC).
 
-**Current version: ptBR v10.0 / enUS v10.0.** This repository does **not** contain the ROM. You need your own Japanese ROM (2 MB, headerless).
+**Current version: ptBR v11.0 / enUS v11.0.** This repository does **not** contain the ROM. You need your own Japanese ROM (2 MB, headerless).
 
 ### Patches
-- English: `enUS/patch/YuYuHakusho1994_enUS_v10.0.ips`
-- Brazilian Portuguese: `ptBR/patch/YuYuHakusho1994_ptBR_v10.0.ips`
+- English: `enUS/patch/YuYuHakusho1994_enUS_v11.0.ips`
+- Brazilian Portuguese: `ptBR/patch/YuYuHakusho1994_ptBR_v11.0.ips`
+- MSU-1 music (original or remix set): `..._v11.0_MSU-1.ips`
+- MSU-1 voices (CD voices, SNES music): `..._v11.0_MSU-1_Vozes.ips`
+
+Without MSU-1, v11.0 is identical to v10.0. The MSU-1 audio is **not** included; see `docs/msu1/` for the tables and how to make the `.pcm` files.
 
 Apply the IPS to the Japanese ROM (Lunar IPS, Floating IPS, etc.). Older patches stay in the same folders. Per-version details: `docs/RELEASE_NOTES.md`. Project folders: `enUS/` and `ptBR/` (the Vietnamese project remains at the repository root).
 
 ### Highlights of the latest versions
+- **v11.0 — MSU-1:** optional patches that play either the CD music (original or remix) or the CD voices of 9 fighters. A missing file falls back to the SNES sound.
 - **v10.0 — alternate palettes:** on character select, L / R on the cursor switches the fighter between palette 1 and 2 (gold frame on the portrait). Works in every mode: one-on-one, Team, Tournament and Championship (bracket, team order and result screens, VS and fight).
 - **v10.0 — transformations without the secret code:** L / R also reaches Youko Kurama, young Genkai and Toguro 100% (no BABYBABY needed).
 - **ptBR v9.28–v9.33:** CPU plate redrawn in the style of the original COM tag; 1J / 2J tags with a J in the style of the original P (same J as the "Choose the type of match" plate).
@@ -27,15 +32,20 @@ Apply the IPS to the Japanese ROM (Lunar IPS, Floating IPS, etc.). Older patches
 
 Tradução de fãs (inglês e português do Brasil) de *Yū Yū Hakusho: Tokubetsu-hen* (Super Famicom, 1994), baseada no projeto vietnamita de stoneboat65816. Projeto irmão do [Yuyu-Hakusho-1993_SFC](https://github.com/maioni/Yuyu-Hakusho-1993_SFC).
 
-**Versão atual: ptBR v10.0 / enUS v10.0.** O repositório **não** contém a ROM. Use a sua ROM japonesa (2 MB, sem header).
+**Versão atual: ptBR v11.0 / enUS v11.0.** O repositório **não** contém a ROM. Use a sua ROM japonesa (2 MB, sem header).
 
 ### Patches
-- Inglês: `enUS/patch/YuYuHakusho1994_enUS_v10.0.ips`
-- Português do Brasil: `ptBR/patch/YuYuHakusho1994_ptBR_v10.0.ips`
+- Inglês: `enUS/patch/YuYuHakusho1994_enUS_v11.0.ips`
+- Português do Brasil: `ptBR/patch/YuYuHakusho1994_ptBR_v11.0.ips`
+- MSU-1 músicas (conjunto original ou remix): `..._v11.0_MSU-1.ips`
+- MSU-1 vozes (vozes do CD, música do SNES): `..._v11.0_MSU-1_Vozes.ips`
+
+Sem MSU-1, a v11.0 é igual à v10.0. O áudio do MSU-1 **não** está incluído; veja em `docs/msu1/` as tabelas e como gerar os `.pcm`.
 
 Aplique o IPS na ROM japonesa. Patches antigos ficam nas mesmas pastas. Detalhes por versão em `docs/RELEASE_NOTES.md`.
 
 ### Destaques das últimas versões
+- **v11.0 — MSU-1:** patches opcionais que tocam a música do CD (original ou remix) ou as vozes do CD de 9 lutadores. Arquivo em falta volta ao som do SNES.
 - **v10.0 — paletas alternativas:** na seleção, L / R sobre o cursor alternam o lutador entre a paleta 1 e a 2 (moldura dourada no retrato). Vale em todos os modos: Combate Solo, Equipe, Torneio e Campeonato (chave, ordem das equipes, ordem definida, VS e luta).
 - **v10.0 — transformações sem o código secreto:** L / R também levam a Youko Kurama, Genkai jovem e Toguro 100% (sem precisar do BABYBABY).
 - **ptBR v9.28–v9.33:** placa CPU redesenhada no estilo da etiqueta COM original; etiquetas 1J / 2J com um J no estilo do P original (o mesmo J da placa "Escolha o tipo de combate").

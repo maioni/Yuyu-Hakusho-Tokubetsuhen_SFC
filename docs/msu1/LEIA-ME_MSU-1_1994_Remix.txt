@@ -1,0 +1,105 @@
+YU YU HAKUSHO TOKUBETSU-HEN (1994) (SFC) - MSU-1 REMIX
+Equivalência entre as faixas do CD (MP3) e os arquivos .pcm do jogo
+=====================================================================
+
+1. COMO O MSU-1 RECONHECE OS ARQUIVOS
+-------------------------------------
+Todos os arquivos ficam na MESMA pasta e com o MESMO nome base da ROM:
+
+    NomeDaRom.sfc        <- ROM com o patch MSU-1 aplicado
+    NomeDaRom.msu        <- arquivo vazio (0 bytes), só precisa existir
+    NomeDaRom-1.pcm      <- faixa 1
+    NomeDaRom-2.pcm      <- faixa 2
+    ...
+
+Regras:
+- O número vem depois de um hífen, sem zeros à esquerda: "-1", "-2", "-10"
+  (nunca "-01").
+- Se a ROM for renomeada, o .msu e todos os .pcm têm de ser renomeados igual.
+- Uma faixa .pcm que não existir toca a música original do SNES (SPC).
+
+Nos pacotes entregues o nome base já é:
+    1994: YuYuHakusho1994_MSU1  (ex.: YuYuHakusho1994_MSU1-3.pcm)
+
+Emuladores com MSU-1: Snes9x, bsnes/higan, Mesen (Mesen2/MesenCE) e
+Super ZSNES 0.201 ou mais novo. O ZSNES antigo (1.51) NÃO suporta.
+
+
+2. MP3 NÃO FUNCIONA SÓ RENOMEANDO
+---------------------------------
+O MSU-1 só lê .pcm: PCM 16 bits, estéreo, 44100 Hz, com um cabeçalho de 8
+bytes ("MSU1" + o ponto de loop em amostras). Cada MP3 precisa ser
+CONVERTIDO para .pcm, e só depois recebe o nome da tabela abaixo.
+
+Atenção: este é o pacote REMIX. Os .pcm 1 a 10 vêm das faixas 1-10 do CD
+(Grand Mix), convertidas dos MP3. Os remixes não se repetem de forma exata:
+o loop foi posto em dois pontos parecidos da música, com uma transição curta.
+Os .pcm 11 e 12 (torneio) não têm remix no CD e usam as versões originais.
+
+
+3. TABELA - YU YU HAKUSHO TOKUBETSU-HEN (1994)
+----------------------------------------------
+Álbum: "Yu Yu Hakusho Tokubetsu-hen Game Music Ensemble"
+As faixas 1-10 do CD são os remixes (Grand Mix) das músicas do jogo.
+
+  .pcm                          Faixa do CD (MP3)               Tipo
+  ----------------------------  ------------------------------  -------------
+  YuYuHakusho1994_MSU1-1.pcm    1.  Opening                     toca 1 vez
+  YuYuHakusho1994_MSU1-2.pcm    2.  Selection                   loop
+  YuYuHakusho1994_MSU1-3.pcm    3.  Forest (Battle)             loop
+  YuYuHakusho1994_MSU1-4.pcm    4.  Dark Dome (Second Arena)    loop
+  YuYuHakusho1994_MSU1-5.pcm    5.  Guillotine Hill             loop
+  YuYuHakusho1994_MSU1-6.pcm    6.  Interstice of Dimensions    loop
+  YuYuHakusho1994_MSU1-7.pcm    7.  Subspace                    loop
+  YuYuHakusho1994_MSU1-8.pcm    8.  Technique Introduction      loop
+  YuYuHakusho1994_MSU1-9.pcm    9.  Match End                   toca 1 vez
+  YuYuHakusho1994_MSU1-10.pcm   10. Omen                        loop
+  YuYuHakusho1994_MSU1-11.pcm   21. Tournament Championship     loop
+  YuYuHakusho1994_MSU1-12.pcm   22. Elimination Championship    loop
+
+No teste de som do jogo, a faixa 00 é o -1.pcm, a 01 é o -2.pcm e assim por
+diante até a 09 (-10.pcm). O -11 e o -12 só tocam nas telas de torneio.
+
+Não usadas neste pacote: 11-20 (originais) e 23-31 (vozes).
+
+Para usar as músicas originais, use o pacote YuYuHakusho1994_MSU-1.zip.
+Também dá para misturar: basta trocar os .pcm com o mesmo número.
+
+
+4. TODAS AS FAIXAS DO CD E EM QUE VERSÃO SÃO USADAS
+---------------------------------------------------
+  Faixa do CD                           Original    Remix       Vozes
+  ------------------------------------  ----------  ----------  ----------
+  01. Opening [Remix]                   não usada   -1.pcm      não usada
+  02. Selection [Remix]                 não usada   -2.pcm      não usada
+  03. Forest (Battle) [Remix]           não usada   -3.pcm      não usada
+  04. Dark Dome (Second Arena) [Remix]  não usada   -4.pcm      não usada
+  05. Guillotine Hill [Remix]           não usada   -5.pcm      não usada
+  06. Interstice of Dimensions [Remix]  não usada   -6.pcm      não usada
+  07. Subspace [Remix]                  não usada   -7.pcm      não usada
+  08. Technique Introduction [Remix]    não usada   -8.pcm      não usada
+  09. Match End [Remix]                 não usada   -9.pcm      não usada
+  10. Omen [Remix]                      não usada   -10.pcm     não usada
+  11. Opening                           -1.pcm      não usada   não usada
+  12. Selection                         -2.pcm      não usada   não usada
+  13. Forest (Battle)                   -3.pcm      não usada   não usada
+  14. Dark Dome (Second Arena)          -4.pcm      não usada   não usada
+  15. Guillotine Hill                   -5.pcm      não usada   não usada
+  16. Interstice of Dimensions          -6.pcm      não usada   não usada
+  17. Subspace                          -7.pcm      não usada   não usada
+  18. Technique Introduction            -8.pcm      não usada   não usada
+  19. Match End                         -9.pcm      não usada   não usada
+  20. Omen                              -10.pcm     não usada   não usada
+  21. Tournament Championship           -11.pcm     -11.pcm     não usada
+  22. Elimination Championship          -12.pcm     -12.pcm     não usada
+  23. Yusuke Voice                      não usada   não usada   10 vozes
+  24. Kuwabara Voice                    não usada   não usada   13 vozes
+  25. Kurama Voice                      não usada   não usada   8 vozes
+  26. Hiei Voice                        não usada   não usada   11 vozes
+  27. Yoko Kurama Voice                 não usada   não usada   7 vozes
+  28. Young Genkai Voice                não usada   não usada   10 vozes
+  29. Younger Toguro Voice              não usada   não usada   7 vozes
+  30. Itsuki Voice                      não usada   não usada   9 vozes
+  31. Sensui Voice                      não usada   não usada   12 vozes
+
+Na versão Vozes, toda a música é tocada pelo chip do SNES.

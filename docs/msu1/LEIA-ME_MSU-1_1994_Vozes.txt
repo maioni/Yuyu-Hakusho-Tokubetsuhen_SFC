@@ -1,0 +1,163 @@
+YU YU HAKUSHO TOKUBETSU-HEN (1994) (SFC) - MSU-1 VOZES
+As falas dos personagens vêm do CD; a música continua a do SNES
+=====================================================================
+
+1. O QUE MUDA NESTA VERSÃO
+--------------------------
+O MSU-1 toca um áudio de cada vez, por isso não dá para ter a música do CD
+e as vozes do CD ao mesmo tempo. Aqui o MSU-1 toca só as vozes.
+
+O CD traz as vozes de 9 personagens: Yusuke, Kuwabara, Kurama, Yoko Kurama,
+Hiei, Genkai jovem, Toguro mais novo, Itsuki e Sensui. São 87 falas e
+gritos. Os outros personagens não estão no CD e continuam com a voz
+original do SNES.
+
+
+2. ARQUIVOS
+-----------
+Todos na mesma pasta e com o mesmo nome base:
+
+    YuYuHakusho1994_MSU1_Vozes.sfc      <- ROM com o patch MSU-1 Vozes
+    YuYuHakusho1994_MSU1_Vozes.msu      <- arquivo vazio, só precisa existir
+    YuYuHakusho1994_MSU1_Vozes-N.pcm    <- voz número N
+
+NÃO misture com os pacotes de música: o patch é outro e os números dos .pcm
+querem dizer coisas diferentes. Para jogar em inglês, aplique o IPS enUS na
+ROM japonesa e dê à ROM o mesmo nome base.
+
+Emuladores com MSU-1: Snes9x, bsnes/higan, Mesen (Mesen2/MesenCE) e
+Super ZSNES 0.201 ou mais novo.
+
+
+3. TABELA DAS VOZES
+-------------------
+"Teste" é o número em VOZ no teste de som ("-" = grito que só toca na luta).
+
+  .pcm                                Personagem        Faixa do CD     Teste
+  ----------------------------------  ----------------  --------------  -----
+  YuYuHakusho1994_MSU1_Vozes-1.pcm    Kurama            25 (fala 7)     -
+  YuYuHakusho1994_MSU1_Vozes-2.pcm    Kurama            25 (fala 8)     -
+  YuYuHakusho1994_MSU1_Vozes-3.pcm    Kurama            25 (fala 6)     -
+  YuYuHakusho1994_MSU1_Vozes-4.pcm    Kurama            25 (fala 1)     14
+  YuYuHakusho1994_MSU1_Vozes-5.pcm    Kurama            25 (fala 2)     15
+  YuYuHakusho1994_MSU1_Vozes-6.pcm    Kurama            25 (fala 3)     16
+  YuYuHakusho1994_MSU1_Vozes-7.pcm    Kurama            25 (fala 4)     17
+  YuYuHakusho1994_MSU1_Vozes-8.pcm    Kurama            25 (fala 5)     18
+  YuYuHakusho1994_MSU1_Vozes-29.pcm   Genkai jovem      28 (fala 9)     -
+  YuYuHakusho1994_MSU1_Vozes-30.pcm   Genkai jovem      28 (fala 10)    -
+  YuYuHakusho1994_MSU1_Vozes-31.pcm   Genkai jovem      28 (fala 8)     -
+  YuYuHakusho1994_MSU1_Vozes-32.pcm   Genkai jovem      28 (fala 2)     36
+  YuYuHakusho1994_MSU1_Vozes-33.pcm   Genkai jovem      28 (fala 3)     37
+  YuYuHakusho1994_MSU1_Vozes-34.pcm   Genkai jovem      28 (fala 4)     38
+  YuYuHakusho1994_MSU1_Vozes-35.pcm   Genkai jovem      28 (fala 6)     40
+  YuYuHakusho1994_MSU1_Vozes-36.pcm   Genkai jovem      28 (fala 7)     41
+  YuYuHakusho1994_MSU1_Vozes-37.pcm   Genkai jovem      28 (fala 1)     35
+  YuYuHakusho1994_MSU1_Vozes-38.pcm   Genkai jovem      28 (fala 5)     39
+  YuYuHakusho1994_MSU1_Vozes-49.pcm   Toguro mais novo  29 (fala 6)     -
+  YuYuHakusho1994_MSU1_Vozes-50.pcm   Toguro mais novo  29 (fala 7)     -
+  YuYuHakusho1994_MSU1_Vozes-51.pcm   Toguro mais novo  29 (fala 5)     -
+  YuYuHakusho1994_MSU1_Vozes-52.pcm   Toguro mais novo  29 (fala 2)     69
+  YuYuHakusho1994_MSU1_Vozes-53.pcm   Toguro mais novo  29 (fala 3)     70
+  YuYuHakusho1994_MSU1_Vozes-54.pcm   Toguro mais novo  29 (fala 1)     68
+  YuYuHakusho1994_MSU1_Vozes-55.pcm   Toguro mais novo  29 (fala 4)     71
+  YuYuHakusho1994_MSU1_Vozes-69.pcm   Hiei              26 (fala 10)    -
+  YuYuHakusho1994_MSU1_Vozes-70.pcm   Hiei              26 (fala 11)    -
+  YuYuHakusho1994_MSU1_Vozes-71.pcm   Hiei              26 (fala 9)     -
+  YuYuHakusho1994_MSU1_Vozes-72.pcm   Hiei              26 (fala 5)     26
+  YuYuHakusho1994_MSU1_Vozes-73.pcm   Hiei              26 (fala 6)     27
+  YuYuHakusho1994_MSU1_Vozes-74.pcm   Hiei              26 (fala 1)     22
+  YuYuHakusho1994_MSU1_Vozes-75.pcm   Hiei              26 (fala 4)     25
+  YuYuHakusho1994_MSU1_Vozes-76.pcm   Hiei              26 (fala 7)     28
+  YuYuHakusho1994_MSU1_Vozes-77.pcm   Hiei              26 (fala 3)     24
+  YuYuHakusho1994_MSU1_Vozes-78.pcm   Hiei              26 (fala 8)     29
+  YuYuHakusho1994_MSU1_Vozes-79.pcm   Hiei              26 (fala 2)     23
+  YuYuHakusho1994_MSU1_Vozes-90.pcm   Sensui            31 (fala 12)    -
+  YuYuHakusho1994_MSU1_Vozes-91.pcm   Sensui            31 (fala 11)    -
+  YuYuHakusho1994_MSU1_Vozes-92.pcm   Sensui            31 (fala 1)     85
+  YuYuHakusho1994_MSU1_Vozes-93.pcm   Sensui            31 (fala 4)     88
+  YuYuHakusho1994_MSU1_Vozes-94.pcm   Sensui            31 (fala 8)     92
+  YuYuHakusho1994_MSU1_Vozes-95.pcm   Sensui            31 (fala 2)     86
+  YuYuHakusho1994_MSU1_Vozes-96.pcm   Sensui            31 (fala 3)     87
+  YuYuHakusho1994_MSU1_Vozes-97.pcm   Sensui            31 (fala 5)     89
+  YuYuHakusho1994_MSU1_Vozes-98.pcm   Sensui            31 (fala 9)     93
+  YuYuHakusho1994_MSU1_Vozes-99.pcm   Sensui            31 (fala 6)     90
+  YuYuHakusho1994_MSU1_Vozes-100.pcm  Sensui            31 (fala 7)     91
+  YuYuHakusho1994_MSU1_Vozes-101.pcm  Sensui            31 (fala 10)    94
+  YuYuHakusho1994_MSU1_Vozes-102.pcm  Yoko Kurama       27 (fala 7)     -
+  YuYuHakusho1994_MSU1_Vozes-103.pcm  Yoko Kurama       27 (fala 6)     -
+  YuYuHakusho1994_MSU1_Vozes-104.pcm  Yoko Kurama       27 (fala 5)     -
+  YuYuHakusho1994_MSU1_Vozes-105.pcm  Yoko Kurama       27 (fala 4)     -
+  YuYuHakusho1994_MSU1_Vozes-106.pcm  Yoko Kurama       27 (fala 3)     21
+  YuYuHakusho1994_MSU1_Vozes-107.pcm  Yoko Kurama       27 (fala 2)     20
+  YuYuHakusho1994_MSU1_Vozes-108.pcm  Yoko Kurama       27 (fala 1)     19
+  YuYuHakusho1994_MSU1_Vozes-109.pcm  Yusuke            23 (fala 9)     -
+  YuYuHakusho1994_MSU1_Vozes-110.pcm  Yusuke            23 (fala 10)    -
+  YuYuHakusho1994_MSU1_Vozes-111.pcm  Yusuke            23 (fala 7)     -
+  YuYuHakusho1994_MSU1_Vozes-112.pcm  Yusuke            23 (fala 8)     -
+  YuYuHakusho1994_MSU1_Vozes-113.pcm  Yusuke            23 (fala 1)     00
+  YuYuHakusho1994_MSU1_Vozes-114.pcm  Yusuke            23 (fala 2)     01
+  YuYuHakusho1994_MSU1_Vozes-115.pcm  Yusuke            23 (fala 3)     02
+  YuYuHakusho1994_MSU1_Vozes-116.pcm  Yusuke            23 (fala 5)     04
+  YuYuHakusho1994_MSU1_Vozes-117.pcm  Yusuke            23 (fala 4)     03
+  YuYuHakusho1994_MSU1_Vozes-118.pcm  Yusuke            23 (fala 6)     05
+  YuYuHakusho1994_MSU1_Vozes-123.pcm  Itsuki            30 (fala 8)     -
+  YuYuHakusho1994_MSU1_Vozes-124.pcm  Itsuki            30 (fala 9)     -
+  YuYuHakusho1994_MSU1_Vozes-125.pcm  Itsuki            30 (fala 1)     78
+  YuYuHakusho1994_MSU1_Vozes-126.pcm  Itsuki            30 (fala 2)     79
+  YuYuHakusho1994_MSU1_Vozes-127.pcm  Itsuki            30 (fala 6)     83
+  YuYuHakusho1994_MSU1_Vozes-128.pcm  Itsuki            30 (fala 4)     81
+  YuYuHakusho1994_MSU1_Vozes-129.pcm  Itsuki            30 (fala 3)     80
+  YuYuHakusho1994_MSU1_Vozes-130.pcm  Itsuki            30 (fala 5)     82
+  YuYuHakusho1994_MSU1_Vozes-131.pcm  Itsuki            30 (fala 7)     84
+  YuYuHakusho1994_MSU1_Vozes-132.pcm  Kuwabara          24 (fala 12)    -
+  YuYuHakusho1994_MSU1_Vozes-133.pcm  Kuwabara          24 (fala 13)    -
+  YuYuHakusho1994_MSU1_Vozes-134.pcm  Kuwabara          24 (fala 10)    -
+  YuYuHakusho1994_MSU1_Vozes-135.pcm  Kuwabara          24 (fala 11)    -
+  YuYuHakusho1994_MSU1_Vozes-136.pcm  Kuwabara          24 (fala 4)     09
+  YuYuHakusho1994_MSU1_Vozes-137.pcm  Kuwabara          24 (fala 5)     10
+  YuYuHakusho1994_MSU1_Vozes-138.pcm  Kuwabara          24 (fala 6)     11
+  YuYuHakusho1994_MSU1_Vozes-139.pcm  Kuwabara          24 (fala 8)     13
+  YuYuHakusho1994_MSU1_Vozes-140.pcm  Kuwabara          24 (fala 7)     12
+  YuYuHakusho1994_MSU1_Vozes-141.pcm  Kuwabara          24 (fala 9)     -
+  YuYuHakusho1994_MSU1_Vozes-142.pcm  Kuwabara          24 (fala 2)     07
+  YuYuHakusho1994_MSU1_Vozes-143.pcm  Kuwabara          24 (fala 3)     08
+  YuYuHakusho1994_MSU1_Vozes-144.pcm  Kuwabara          24 (fala 1)     06
+
+
+4. TODAS AS FAIXAS DO CD E EM QUE VERSÃO SÃO USADAS
+---------------------------------------------------
+  Faixa do CD                           Original    Remix       Vozes
+  ------------------------------------  ----------  ----------  ----------
+  01. Opening [Remix]                   não usada   -1.pcm      não usada
+  02. Selection [Remix]                 não usada   -2.pcm      não usada
+  03. Forest (Battle) [Remix]           não usada   -3.pcm      não usada
+  04. Dark Dome (Second Arena) [Remix]  não usada   -4.pcm      não usada
+  05. Guillotine Hill [Remix]           não usada   -5.pcm      não usada
+  06. Interstice of Dimensions [Remix]  não usada   -6.pcm      não usada
+  07. Subspace [Remix]                  não usada   -7.pcm      não usada
+  08. Technique Introduction [Remix]    não usada   -8.pcm      não usada
+  09. Match End [Remix]                 não usada   -9.pcm      não usada
+  10. Omen [Remix]                      não usada   -10.pcm     não usada
+  11. Opening                           -1.pcm      não usada   não usada
+  12. Selection                         -2.pcm      não usada   não usada
+  13. Forest (Battle)                   -3.pcm      não usada   não usada
+  14. Dark Dome (Second Arena)          -4.pcm      não usada   não usada
+  15. Guillotine Hill                   -5.pcm      não usada   não usada
+  16. Interstice of Dimensions          -6.pcm      não usada   não usada
+  17. Subspace                          -7.pcm      não usada   não usada
+  18. Technique Introduction            -8.pcm      não usada   não usada
+  19. Match End                         -9.pcm      não usada   não usada
+  20. Omen                              -10.pcm     não usada   não usada
+  21. Tournament Championship           -11.pcm     -11.pcm     não usada
+  22. Elimination Championship          -12.pcm     -12.pcm     não usada
+  23. Yusuke Voice                      não usada   não usada   10 vozes
+  24. Kuwabara Voice                    não usada   não usada   13 vozes
+  25. Kurama Voice                      não usada   não usada   8 vozes
+  26. Hiei Voice                        não usada   não usada   11 vozes
+  27. Yoko Kurama Voice                 não usada   não usada   7 vozes
+  28. Young Genkai Voice                não usada   não usada   10 vozes
+  29. Younger Toguro Voice              não usada   não usada   7 vozes
+  30. Itsuki Voice                      não usada   não usada   9 vozes
+  31. Sensui Voice                      não usada   não usada   12 vozes
+
+Na versão Vozes, toda a música é tocada pelo chip do SNES.

@@ -228,3 +228,9 @@ Tag sugerida: `ptBR-vX.Y` / `enUS-vX.Y`; anexe o `.ips` correspondente (`ptBR/pa
 - A paleta 2 vale também nos modos Torneio, Campeonato e Equipe: retratos pequenos da chave, da ordem das equipes e da ordem definida recoloridos (paleta de objeto livre da tela) e a luta usa a paleta 2 (no torneio, `$02D0` por participante).
 - Limites: se os dois jogadores usam a paleta 2, só o P1 aparece recolorido nos retratos pequenos; na Equipe só o último lutador onde se apertou L/R fica com a paleta 2.
 - Preview do repositório atualizado com as novidades. Código em `tools/paletas/` e `tools/secretos/`.
+
+## 1994 ptBR v11.0 / enUS v11.0
+- MSU-1 músicas (`..._v11.0_MSU-1.ips`): trilha do CD; o mesmo patch serve para o conjunto original e para o remix.
+- MSU-1 Vozes (`..._v11.0_MSU-1_Vozes.ips`): 87 falas do CD de 9 lutadores, com a música do SNES. O MSU-1 toca um áudio de cada vez, por isso é um patch separado.
+- Guias em `docs/msu1/` (pt/en); código em `tools/msu1/`. O repositório não inclui áudio.
+- A versão sem MSU-1 é igual à v10.0.
