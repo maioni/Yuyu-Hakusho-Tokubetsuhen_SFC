@@ -7,6 +7,14 @@ Tag sugerida: `ptBR-vX.Y` / `enUS-vX.Y`; anexe o `.ips` correspondente (`ptBR/pa
 
 ## PT-BR
 
+### ptBR-v12.0 / enUS-v12.0
+- MSU-1: música e vozes do CD ao mesmo tempo. 87 falas de 9 personagens tocam no SPC em 16 kHz, lidas do arquivo `.msu`. / Music and CD voices together: 87 lines of 9 fighters play on the SPC at 16 kHz, read from the `.msu` file.
+- Moldura ciano na seleção para quem tem essas vozes; a dourada da cor alternativa (L/R) continua visível. / Cyan frame on character select for fighters with these voices; the gold alternate-color frame still shows.
+- Sem o `.msu` com as vozes ou sem MSU-1: vozes originais e sem moldura. / Without the voices file or MSU-1: original voices, no frame.
+- O patch `_Vozes` separado termina na v11.2. / The separate `_Vozes` patch ends at v11.2.
+- O patch sem MSU-1 é igual ao da v11.2. / The patch without MSU-1 is identical to v11.2.
+- Ferramentas / tools: `tools/msu1/msu94_hq.py`, `mkvozhq.py`, `brrenc.c`, `borda94.py`; detalhes em `docs/msu1/VOZES_HQ.md`.
+
 ### ptBR-v11.2 / enUS-v11.2
 - Romaji sem quebra no meio da palavra ("Tra ceEye" -> "Trace Eye", "Mu ddyBomb" -> "Muddy Bomb"): 75 falas em PT, 92 em EN. / Romaji no longer splits mid-word: 75 lines in PT, 92 in EN.
 - Nas falas que começam com o nome do lutador, o espaço ainda pode variar 8 px conforme o nome. / In lines that start with the fighter's name, spacing can still shift by 8 px depending on the name.

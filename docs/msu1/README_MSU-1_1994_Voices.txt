@@ -2,6 +2,9 @@ YU YU HAKUSHO TOKUBETSU-HEN (1994) (SFC) - MSU-1 VOICES
 Character voices come from the CD; the music is still the SNES original
 =======================================================================
 
+Pack for v11.0 to v11.2. Since v12.0 the MSU-1 patch plays music and voices at
+the same time; see README_MSU-1_1994.txt.
+
 1. WHAT IS DIFFERENT
 --------------------
 MSU-1 plays one audio stream at a time, so CD music and CD voices cannot be

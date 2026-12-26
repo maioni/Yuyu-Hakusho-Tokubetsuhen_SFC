@@ -1,4 +1,4 @@
-# Vozes do CD com a música do MSU-1 (teste)
+# Vozes do CD com a música do MSU-1
 
 As vozes tocam no SPC (como em Star Ocean e Tales of Phantasia) e a música continua no MSU-1. As vozes ficam no arquivo `.msu`, lido pela porta de dados enquanto a música toca. O patch não contém áudio.
 
