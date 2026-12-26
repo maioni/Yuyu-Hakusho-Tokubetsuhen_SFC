@@ -14,6 +14,9 @@ Os 5 pontos que ligam efeitos passam a anotar o modo; o NMI aplica junto com o $
 
 3. Onda com a rolagem da cena anterior (1994: a aura do Bui surgia em blocos por um quadro). A tabela da onda soma a rolagem
 do fundo; se a cena troca antes de o jogo refazer a tabela, a onda fica desligada só nesse quadro.
+
+4. Só 1994: no fim do NMI a tradução envia os desenhos da tela de comandos ($E0:9025) em fatias de $400 bytes, sem folga.
+Com o tempo gasto pelas correções acima, o fim de cada fatia perdia-se (lixo amarelo, v11.1 a v12.0). Fatias de $200.
 uso: python3 tools/patch_motor.py rom.sfc   (altera no lugar; aceita os dois jogos, com ou sem MSU-1)"""
 import sys
 
@@ -111,6 +114,11 @@ def patch(r):
         chama(0x15335, 4, H('48b500') + b'\x8f' + le(ONDA, 3) + H('68221caa80'))
         # onda ligada no fundo 2 ($0580) ou 1 ($0540)? rolagem atual a 16 px ou mais da tabela -> liga os canais sem o 3
         nmi += H('ad8005898000d00cad4005898000f01ea5a28002a5aa38') + b'\xef' + le(ONDA, 3) + H('18691000c92000900ae220a58829f78d0c426b')
+    if jogo == 1994:                            # $E0:9025, fatia em bytes ($400 -> $200) e em palavras ($200 -> $100)
+        for o, v, n in ((0x30103D, 'c90004', 'c90002'), (0x301043, 'e90004', 'e90002'), (0x30104F, '690004', '690002'),
+                        (0x301056, 'a90002', 'a90001'), (0x301062, 'a90004', 'a90002')):
+            assert r[o:o + 3] == H(v), hex(o)
+            r[o:o + 3] = H(n)
     chama(d['nmi'][0], 5, nmi + H('e220' + d['nmi'][1] + '8d0c42'))
     assert not any(r[base:base + len(code)]) and len(code) < 0x8000, 'banco ocupado'
     r[base:base + len(code)] = code
