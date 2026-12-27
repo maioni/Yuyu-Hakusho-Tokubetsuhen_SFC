@@ -7,7 +7,7 @@ Reference for how the project is built and the technical facts learned. Read thi
   - `enUS/` — English, version **1.0**, patch `enUS/patch/Yuyu_enUS_v1.0.ips`
   - `ptBR/` — Portuguese (Brazil), version **8.0**, patch `ptBR/patch/Yuyu_PTBR_v8.0.ips`
 - Each folder is self-contained and builds with its own `.bat` (`Yuyu_enUS.bat` / `Yuyu_ptBR.bat`: Atlas inserts text, xkas applies code and graphics) on top of the headerless 2 MB Japanese ROM (`YuJ.smc`).
-- The repo never contains the ROM. Credit line on the title: `V1.0 EN-US 2026 MAIONI / SNIPERDMAA - STONEBOAT 2017-2025` (PT: `V8.0 PT-BR ...`).
+- The repo never contains the ROM. Credit line on the title: `PT-BR MAIONI-2026 STONEBOAT-2025` / `EN-US MAIONI-2026 STONEBOAT-2025`. Set it with `tools/title/credito.py` on the finished ROM. In Portuguese it uses 29 of the 29 free tiles: a longer text does not fit.
 - User workflow: compile locally in `C:\Users\admin\Downloads\Yuyu-Hakusho-Tokubetsuhen_SFC`. The old `...-main` folder must not be touched.
 
 ## 2. ROM layout facts (LoROM, 2 MB base)

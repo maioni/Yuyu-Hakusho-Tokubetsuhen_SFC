@@ -388,7 +388,7 @@ if len(pool)>=6:                                             # credito em fonte 
     ADV=lambda ch:2 if ch==' ' else len(F[ch][0])+1
     XS=lambda T:[sum(ADV(c) for c in T[:i]) for i in range(len(T))]
     TWF=lambda T:sum(ADV(c) for c in T)-1
-    T=('EN-US' if lang=='enUS' else 'PT-BR')+' MAIONI-2026 STONEBOAT-2017-2025';TW_=TWF(T)
+    T=('EN-US' if lang=='enUS' else 'PT-BR')+' MAIONI-2026 STONEBOAT-2025';TW_=TWF(T)
     def credit(T,TW_,two=True):
         HH=16 if two else 8;G0=5 if two else 1
         best=None

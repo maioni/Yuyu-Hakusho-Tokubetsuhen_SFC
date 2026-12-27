@@ -8,12 +8,12 @@
 
 Fan translation (English and Brazilian Portuguese) of *Yū Yū Hakusho: Tokubetsu-hen* (Super Famicom, 1994), built on stoneboat65816's Vietnamese project. Sister project of [Yuyu-Hakusho-1993_SFC](https://github.com/maioni/Yuyu-Hakusho-1993_SFC).
 
-**Current version: ptBR v12.1 / enUS v12.1.** This repository does **not** contain the ROM. You need your own Japanese ROM (2 MB, headerless).
+**Current version: ptBR v12.2 / enUS v12.2.** This repository does **not** contain the ROM. You need your own Japanese ROM (2 MB, headerless).
 
 ### Patches
-- English: `enUS/patch/YuYuHakusho1994_enUS_v12.1.ips`
-- Brazilian Portuguese: `ptBR/patch/YuYuHakusho1994_ptBR_v12.1.ips`
-- MSU-1 (CD music, original or remix set, plus CD voices): `..._v12.1_MSU-1.ips`
+- English: `enUS/patch/YuYuHakusho1994_enUS_v12.2.ips`
+- Brazilian Portuguese: `ptBR/patch/YuYuHakusho1994_ptBR_v12.2.ips`
+- MSU-1 (CD music, original or remix set, plus CD voices): `..._v12.2_MSU-1.ips`
 
 The MSU-1 audio is **not** included; see `docs/msu1/` for the tables and how to make the `.pcm` files.
 
@@ -23,19 +23,20 @@ Older patches stay in the same folders. Per-version details: `docs/RELEASE_NOTES
 1. Use your own Japanese ROM: 2 MB (2,097,152 bytes), no header, MD5 `4442fa1537a32909dd1c6d914a12c246`. If the file has 2,097,664 bytes, remove the 512-byte header first.
 2. Open Floating IPS or Lunar IPS, choose **one** `.ips` and then the ROM. Always patch the clean Japanese ROM, never an already translated one.
 3. **Do not expand the ROM yourself.** The patch already carries the expansion: it takes the 2 MB ROM to 3.5 MB on its own. If you did expand it to 4 MB before, the patch still works.
-4. Check the result: 3,678,976 bytes and one of these MD5 (v12.1):
+4. Check the result: 3,678,976 bytes and one of these MD5 (v12.2):
 
 | Patch | MD5 of the patched ROM |
 |---|---|
-| PT-BR | `b8838e999a65d97ee05d4195efacfa2e` |
-| PT-BR MSU-1 | `ff20fa2782c509400e19ed4b1ce5317c` |
-| EN-US | `6ef49162784827f636f908e329f993ab` |
-| EN-US MSU-1 | `a3b23080e07741c71dad4f42a45f651f` |
+| PT-BR | `a615a8a0ab2e4bb2dfb21c7cf8e33deb` |
+| PT-BR MSU-1 | `317a7054e9299ce8c60428c0e4ddc64f` |
+| EN-US | `86dc7b4adae1ec30bea5c539a5dd5143` |
+| EN-US MSU-1 | `1062dbb3bb3cee987df8ce0e86e97b20` |
 
 - **Still 2 MB, black screen or freeze?** The program did not expand the file. Patch again with Floating IPS or Lunar IPS.
 - **Emulator that patches by itself (`.ips` next to the ROM)?** If it fails, make the patched file first and open that one.
 
 ### Highlights of the latest versions
+- **v12.2 — title credit:** the title screen now shows the language in both versions (PT-BR / EN-US), with a shorter credit line. The rest of the game is the same as v12.1.
 - **v12.1 — named bars:** every battle bar now has its name next to it (LIFE, GUTS, STANCE, ENERGY) and the original panel art is whole again. Also fixes the button settings screen.
 - **v12.0 — music and voices together (MSU-1 patch):** 87 CD lines of 9 fighters now play on the SNES sound chip at 16 kHz (about three times the original quality) while MSU-1 plays the music. Fighters with these voices have a cyan frame on character select. The voices come in the `.msu` file, not in the patch; without it the original voices play. The patch without MSU-1 is the same game as v11.2.
 - **v11.2 — romaji spacing:** move names no longer break in the middle of a word ("Tra ceEye" is now "Trace Eye", "Mu ddyBomb" is "Muddy Bomb"). 92 English and 75 Portuguese lines adjusted.
@@ -59,12 +60,12 @@ Older patches stay in the same folders. Per-version details: `docs/RELEASE_NOTES
 
 Tradução de fãs (inglês e português do Brasil) de *Yū Yū Hakusho: Tokubetsu-hen* (Super Famicom, 1994), baseada no projeto vietnamita de stoneboat65816. Projeto irmão do [Yuyu-Hakusho-1993_SFC](https://github.com/maioni/Yuyu-Hakusho-1993_SFC).
 
-**Versão atual: ptBR v12.1 / enUS v12.1.** O repositório **não** contém a ROM. Use a sua ROM japonesa (2 MB, sem header).
+**Versão atual: ptBR v12.2 / enUS v12.2.** O repositório **não** contém a ROM. Use a sua ROM japonesa (2 MB, sem header).
 
 ### Patches
-- Inglês: `enUS/patch/YuYuHakusho1994_enUS_v12.1.ips`
-- Português do Brasil: `ptBR/patch/YuYuHakusho1994_ptBR_v12.1.ips`
-- MSU-1 (música do CD, original ou remix, mais vozes do CD): `..._v12.1_MSU-1.ips`
+- Inglês: `enUS/patch/YuYuHakusho1994_enUS_v12.2.ips`
+- Português do Brasil: `ptBR/patch/YuYuHakusho1994_ptBR_v12.2.ips`
+- MSU-1 (música do CD, original ou remix, mais vozes do CD): `..._v12.2_MSU-1.ips`
 
 O áudio do MSU-1 **não** está incluído; veja em `docs/msu1/` as tabelas e como gerar os `.pcm`.
 
@@ -74,19 +75,20 @@ Patches antigos ficam nas mesmas pastas. Detalhes por versão em `docs/RELEASE_N
 1. Use a sua ROM japonesa: 2 MB (2.097.152 bytes), sem cabeçalho, MD5 `4442fa1537a32909dd1c6d914a12c246`. Se o arquivo tiver 2.097.664 bytes, retire antes o cabeçalho de 512 bytes.
 2. Abra o Floating IPS ou o Lunar IPS, escolha **um** `.ips` e depois a ROM. Aplique sempre na ROM japonesa limpa, nunca em uma já traduzida.
 3. **Não expanda a ROM por conta própria.** O patch já traz a expansão: leva a ROM de 2 MB para 3,5 MB sozinho. Se você já a expandiu para 4 MB, o patch também funciona.
-4. Confira o resultado: 3.678.976 bytes e um destes MD5 (v12.1):
+4. Confira o resultado: 3.678.976 bytes e um destes MD5 (v12.2):
 
 | Patch | MD5 da ROM com o patch |
 |---|---|
-| PT-BR | `b8838e999a65d97ee05d4195efacfa2e` |
-| PT-BR MSU-1 | `ff20fa2782c509400e19ed4b1ce5317c` |
-| EN-US | `6ef49162784827f636f908e329f993ab` |
-| EN-US MSU-1 | `a3b23080e07741c71dad4f42a45f651f` |
+| PT-BR | `a615a8a0ab2e4bb2dfb21c7cf8e33deb` |
+| PT-BR MSU-1 | `317a7054e9299ce8c60428c0e4ddc64f` |
+| EN-US | `86dc7b4adae1ec30bea5c539a5dd5143` |
+| EN-US MSU-1 | `1062dbb3bb3cee987df8ce0e86e97b20` |
 
 - **Continua com 2 MB, tela preta ou trava?** O programa não expandiu o arquivo. Aplique de novo com o Floating IPS ou o Lunar IPS.
 - **Emulador que aplica sozinho (`.ips` ao lado da ROM)?** Se falhar, gere antes o arquivo já com o patch e abra esse.
 
 ### Destaques das últimas versões
+- **v12.2 — crédito do título:** a tela de título agora indica o idioma nas duas versões (PT-BR / EN-US), com a linha de crédito mais curta. O resto do jogo é igual ao da v12.1.
 - **v12.1 — barras com nome:** cada barra da luta tem agora o nome ao lado (VIDA, GARRA, PRUMO, ENERGIA) e o painel original voltou a aparecer inteiro. Corrige também a tela de comandos.
 - **v12.0 — música e vozes juntas (patch MSU-1):** 87 falas do CD, de 9 personagens, tocam agora no chip de som do SNES em 16 kHz (quase o triplo da qualidade original) enquanto o MSU-1 toca a música. Quem tem essas vozes aparece com moldura ciano na seleção. As vozes vêm no arquivo `.msu`, não no patch; sem ele, tocam as originais. O patch sem MSU-1 é o mesmo jogo da v11.2.
 - **v11.2 — espaços do romaji:** os nomes dos golpes não quebram mais no meio da palavra ("Tra ceEye" agora é "Trace Eye", "Mu ddyBomb" é "Muddy Bomb"). 75 falas em português e 92 em inglês ajustadas.
