@@ -30,7 +30,7 @@ Reference for how the project is built and the technical facts learned. Read thi
 ## 4. Fight bars (v12.1)
 - Names: LIFE / VIDA (red, centre of the top), GUTS / GARRA (white; 闘気), STANCE / PRUMO (blue), ENERGY / ENERGIA (yellow). Built by `tools/hud/letras94.py`, applied to the compiled ROM before `msu94.py` / `msu94_hq.py`.
 - The letters are on BG3 (the layer of the coloured bars) over the original panel: map `$3C00`, rows 1, 20, 22 and 26; tiles `$1F0-$1FF` (debug digits) and `$1E8-$1EF` (always empty). Routine and tables at `$F0:A000` (where the old strip was), hooked at `$ED:803F`; counter in `$7F:FE20`. While the fight is idle it rewrites four table items per frame.
-- Colours: CGRAM 5 (shade of the red star) becomes white, CGRAM 9 (shade of the yellow star) becomes near black, the outline of ENERGY. In 18 real fights only colours 0 and 31 changed; do not use 31 (it tints the scene).
+- Colours: CGRAM 17 (unused magenta filler in the original) becomes white for GUTS / GARRA (BG3 palette 4). Do not touch CGRAM 5: it is the light blue of the romaji (v12.1 and v12.2 made it white by mistake). CGRAM 9 (shade of the yellow star) becomes near black, the outline of ENERGY. In 18 real fights only colours 0 and 31 changed; do not use 31 (it tints the scene).
 - The old bottom strip (`tools/hud/glued_labels.py`, tilemap row 30) is still in `code.asm`; `letras94.py` puts back the original Japanese calls and panel colours, so the panel art is whole.
 - Meaning from the Japanese game: red orb 愛 = 体力 vitality (HP); teal orb 気 = 体勢 posture/balance (BP); yellow orb 霊 = 霊気 spirit energy (MP). The HP/BP/MP letters on the orbs and the R+direction recovery are stoneboat additions (`kaifuku` in `code.asm`: R+Left BP, R+Right spirit, R+Up HP).
 

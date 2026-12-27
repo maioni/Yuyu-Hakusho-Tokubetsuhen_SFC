@@ -7,6 +7,10 @@ Tag sugerida: `ptBR-vX.Y` / `enUS-vX.Y`; anexe o `.ips` correspondente (`ptBR/pa
 
 ## PT-BR
 
+### ptBR-v12.3 / enUS-v12.3
+- Corrigido: o romaji acima do nome dos golpes voltou a ser azul-claro (estava branco na v12.1 e na v12.2). GARRA continua branca. / Fixed: the romaji above the move names is light blue again (it was white in v12.1 and v12.2). GUTS stays white.
+- Ferramenta / tool: `tools/hud/letras94.py`.
+
 ### ptBR-v12.2 / enUS-v12.2
 - Título: crédito "PT-BR MAIONI-2026 STONEBOAT-2025" e "EN-US MAIONI-2026 STONEBOAT-2025". O PT-BR não aparecia por falta de espaço. / Title: the credit line now names the language in both versions; PT-BR was missing for lack of room.
 - O resto do jogo é igual ao da v12.1. / The rest of the game is the same as v12.1.

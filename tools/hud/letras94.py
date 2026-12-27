@@ -64,15 +64,15 @@ def aplica(jp,r,lang):
     pt=lang=='ptBR'
     for o,n in((0x80E9,5),(0x8208,4),(0x7FCEE,6)):r[o:o+n]=jp[o:o+n]        # desvios da faixa antiga e as 3 cores que ela trocou no painel
     pecas={'vida':('VIDA' if pt else 'LIFE',2,0,1,3),                                   # vermelho
-        'g1':('GARRA',3,1,1,3,1) if pt else ('GUTS',2,1,1,3,1),'g2':('GARRA',3,4,1,3,1) if pt else ('GUTS',2,0,1,3,1),   # 闘気 (força do golpe), branco
+        'g1':('GARRA',3,1,4,3,1) if pt else ('GUTS',2,1,4,3,1),'g2':('GARRA',3,4,4,3,1) if pt else ('GUTS',2,0,4,3,1),   # 闘気 (força do golpe), branco
         'p1':('PRUMO',3,1,3,3) if pt else ('STANCE',4,1,3,3),'p2':('PRUMO',3,2,3,3) if pt else ('STANCE',3,0,3,3),       # azul
         **({'e1':('EnErgia',4,1,2,1)} if pt else {'e1':('ENERGY',4,1,2,1),'e2':('ENERGY',3,0,2,1)})}                     # amarelo
     e2='e2' if 'e2' in pecas else 'e1';f=lambda n,c:c-pecas[n][1]
     mapa=[(1,15,['vida']),(20,1,['g1']),(20,f('g2',31),['g2']),
         (22,1,['p1']),(22,f('p2',31),['p2']),(26,4,['e1']),(26,f(e2,28),[e2])]
     assert r[0x7FCDC:0x7FCE0]==bytes.fromhex('1f7cf706');r[0x7FCDE:0x7FCE0]=(0x0021).to_bytes(2,'little')   # contorno do amarelo (era só o sombreado da estrela)
-    assert r[0x7FCD6:0x7FCD8]==(14|27<<5|31<<10).to_bytes(2,'little'),r[0x7FCCC:0x7FCEC].hex(' ')
-    r[0x7FCD6:0x7FCD8]=b'\xff\x7f'                                            # branco de GARRA / GUTS (era só o sombreado da estrela vermelha)
+    # branco de GARRA / GUTS: cor 17 (magenta de enchimento no JP). A cor 5 é a do romaji sobre os golpes: não mexer
+    assert r[0x7FCEE:0x7FCF0]==bytes.fromhex('1f7c');r[0x7FCEE:0x7FCF0]=b'\xff\x7f'
     d=codigo(tabela(pecas,mapa,[*range(0x1F0,0x200),*range(0x1E8,0x1F0)]),0x382000,0xF0A000,0x92,0x95)
     assert len(d)<=len(r)-0x382000,len(d);r[0x382000:0x382300]=d.ljust(0x300,b'\xff')            # onde ficava a faixa antiga
     h=0x36803F;assert r[h:h+6]==bytes.fromhex('9c02219c0321');r[h:h+6]=bytes.fromhex('2200a0f0eaea')

@@ -61,6 +61,7 @@ Dates are commit dates; the PT-BR work before 2026-11-05 happened outside git (t
 - v12.0: MSU-1 music and CD voices together (87 lines, 16 kHz, `.msu` stream), cyan frame on character select.
 - v12.1: names next to the bars (user's choice: one word per bar, no kanji and no HP / BP / MP), original panel back, button settings screen fixed.
 - v12.2 (2026-12-27): title credit with the language in both versions (user's wording: STONEBOAT-2025).
+- v12.3 (2026-12-27): romaji above the move names light blue again (broken by the v12.1 bar names).
 - Waiting for the user: name boxes on 1P vs 2P select (option A: name only, B: name and title; the old fix goes over 128 sprites), recreated treble for the 62 voices that are not on the CD, smaller voice blocks (`MAXB=4`) to halve the 2-3 frame hiccups.
 
 ## Open items
