@@ -7,6 +7,11 @@ Tag sugerida: `ptBR-vX.Y` / `enUS-vX.Y`; anexe o `.ips` correspondente (`ptBR/pa
 
 ## PT-BR
 
+### ptBR-v12.4 / enUS-v12.4
+- A ROM com o patch tem 4 MB exatos, byte de tamanho `$7FD7` = `$0C` e soma certa. Antes eram 3,5 MB com `$0B`, o que dava tela preta no MiSTer (diagnóstico de Akira fubuki, no RetroGameTalk). Não testado em MiSTer nem em console. / The patched ROM is exactly 4 MB, with size byte `$7FD7` = `$0C` and a valid checksum. It was 3.5 MB with `$0B`, which gave a black screen on MiSTer (found by Akira fubuki on RetroGameTalk). Not tested on MiSTer or a console.
+- O jogo é igual ao da v12.3. / The game is the same as v12.3.
+- Ferramenta / tool: `tools/expande4mb.py` (último passo / last step).
+
 ### ptBR-v12.3 / enUS-v12.3
 - Corrigido: o romaji acima do nome dos golpes voltou a ser azul-claro (estava branco na v12.1 e na v12.2). GARRA continua branca. / Fixed: the romaji above the move names is light blue again (it was white in v12.1 and v12.2). GUTS stays white.
 - Ferramenta / tool: `tools/hud/letras94.py`.
