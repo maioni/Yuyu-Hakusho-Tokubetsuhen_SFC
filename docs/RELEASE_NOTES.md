@@ -10,7 +10,8 @@ Tag sugerida: `ptBR-vX.Y` / `enUS-vX.Y`; anexe o `.ips` correspondente (`ptBR/pa
 ### ptBR-v12.1 / enUS-v12.1
 - Barras da luta com nome: VIDA (topo), GARRA (vermelha, 闘気: quanto mais se segura, mais forte o golpe), PRUMO (azul), ENERGIA. Saiu a faixa de texto de baixo e o painel original voltou inteiro. / Battle bars named: LIFE, GUTS, STANCE, ENERGY. The bottom text strip is gone and the original panel art is whole again.
 - Corrigido: lixo amarelo na tela de comandos dos botões (v11.1 a v12.0). / Fixed: yellow garbage on the button settings screen (v11.1 to v12.0).
-- Ferramentas / tools: `tools/hud/letras94.py` (antes de / before `msu94.py`), `tools/patch_motor.py`.
+- Arquivos `.ips` refeitos em 27/12/2026: a expansão de 2 MB para 3,5 MB vai escrita por extenso e funciona também em programas mais simples e em ROM já expandida. O jogo é o mesmo, byte a byte. / Patch files rebuilt on 2026-12-27 with the expansion written out in full; the game is the same, byte for byte.
+- Ferramentas / tools: `tools/hud/letras94.py` (antes de / before `msu94.py`), `tools/patch_motor.py`, `tools/emu/mkips.py`.
 
 ### ptBR-v12.0 / enUS-v12.0
 - MSU-1: música e vozes do CD ao mesmo tempo. 87 falas de 9 personagens tocam no SPC em 16 kHz, lidas do arquivo `.msu`. / Music and CD voices together: 87 lines of 9 fighters play on the SPC at 16 kHz, read from the `.msu` file.

@@ -17,7 +17,23 @@ Fan translation (English and Brazilian Portuguese) of *Yū Yū Hakusho: Tokubets
 
 The MSU-1 audio is **not** included; see `docs/msu1/` for the tables and how to make the `.pcm` files.
 
-Apply the IPS to the Japanese ROM (Lunar IPS, Floating IPS, etc.). Older patches stay in the same folders. Per-version details: `docs/RELEASE_NOTES.md`. Project folders: `enUS/` and `ptBR/` (the Vietnamese project remains at the repository root).
+Older patches stay in the same folders. Per-version details: `docs/RELEASE_NOTES.md`. Project folders: `enUS/` and `ptBR/` (the Vietnamese project remains at the repository root).
+
+### How to apply the patch
+1. Use your own Japanese ROM: 2 MB (2,097,152 bytes), no header, MD5 `4442fa1537a32909dd1c6d914a12c246`. If the file has 2,097,664 bytes, remove the 512-byte header first.
+2. Open Floating IPS or Lunar IPS, choose **one** `.ips` and then the ROM. Always patch the clean Japanese ROM, never an already translated one.
+3. **Do not expand the ROM yourself.** The patch already carries the expansion: it takes the 2 MB ROM to 3.5 MB on its own. If you did expand it to 4 MB before, the patch still works.
+4. Check the result: 3,678,976 bytes and one of these MD5 (v12.1):
+
+| Patch | MD5 of the patched ROM |
+|---|---|
+| PT-BR | `b8838e999a65d97ee05d4195efacfa2e` |
+| PT-BR MSU-1 | `ff20fa2782c509400e19ed4b1ce5317c` |
+| EN-US | `6ef49162784827f636f908e329f993ab` |
+| EN-US MSU-1 | `a3b23080e07741c71dad4f42a45f651f` |
+
+- **Still 2 MB, black screen or freeze?** The program did not expand the file. Patch again with Floating IPS or Lunar IPS.
+- **Emulator that patches by itself (`.ips` next to the ROM)?** If it fails, make the patched file first and open that one.
 
 ### Highlights of the latest versions
 - **v12.1 — named bars:** every battle bar now has its name next to it (LIFE, GUTS, STANCE, ENERGY) and the original panel art is whole again. Also fixes the button settings screen.
@@ -52,7 +68,23 @@ Tradução de fãs (inglês e português do Brasil) de *Yū Yū Hakusho: Tokubet
 
 O áudio do MSU-1 **não** está incluído; veja em `docs/msu1/` as tabelas e como gerar os `.pcm`.
 
-Aplique o IPS na ROM japonesa. Patches antigos ficam nas mesmas pastas. Detalhes por versão em `docs/RELEASE_NOTES.md`.
+Patches antigos ficam nas mesmas pastas. Detalhes por versão em `docs/RELEASE_NOTES.md`.
+
+### Como aplicar o patch
+1. Use a sua ROM japonesa: 2 MB (2.097.152 bytes), sem cabeçalho, MD5 `4442fa1537a32909dd1c6d914a12c246`. Se o arquivo tiver 2.097.664 bytes, retire antes o cabeçalho de 512 bytes.
+2. Abra o Floating IPS ou o Lunar IPS, escolha **um** `.ips` e depois a ROM. Aplique sempre na ROM japonesa limpa, nunca em uma já traduzida.
+3. **Não expanda a ROM por conta própria.** O patch já traz a expansão: leva a ROM de 2 MB para 3,5 MB sozinho. Se você já a expandiu para 4 MB, o patch também funciona.
+4. Confira o resultado: 3.678.976 bytes e um destes MD5 (v12.1):
+
+| Patch | MD5 da ROM com o patch |
+|---|---|
+| PT-BR | `b8838e999a65d97ee05d4195efacfa2e` |
+| PT-BR MSU-1 | `ff20fa2782c509400e19ed4b1ce5317c` |
+| EN-US | `6ef49162784827f636f908e329f993ab` |
+| EN-US MSU-1 | `a3b23080e07741c71dad4f42a45f651f` |
+
+- **Continua com 2 MB, tela preta ou trava?** O programa não expandiu o arquivo. Aplique de novo com o Floating IPS ou o Lunar IPS.
+- **Emulador que aplica sozinho (`.ips` ao lado da ROM)?** Se falhar, gere antes o arquivo já com o patch e abra esse.
 
 ### Destaques das últimas versões
 - **v12.1 — barras com nome:** cada barra da luta tem agora o nome ao lado (VIDA, GARRA, PRUMO, ENERGIA) e o painel original voltou a aparecer inteiro. Corrige também a tela de comandos.
