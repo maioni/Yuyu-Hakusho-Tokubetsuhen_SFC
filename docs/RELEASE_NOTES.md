@@ -7,6 +7,17 @@ Tag sugerida: `ptBR-vX.Y` / `enUS-vX.Y`; anexe o `.ips` correspondente (`ptBR/pa
 
 ## PT-BR
 
+### ptBR-v12.7 / enUS-v12.7
+- Sem o quadro preto na troca de cena do Jin (↓+X) e do Bui (↓+Y). Era um defeito nosso, desde a v11.1. / No more black frame at the scene change of Jin (↓+X) and Bui (↓+Y). It was our bug, present since v11.1.
+- Itsuki (↓+A): o corpo não aparece mais embaralhado por 2 quadros. / Itsuki (↓+A): his body no longer shows up scrambled for 2 frames.
+- Shishiwakamaru (↑+A): sem a tela verde de 1 quadro. Existe também no jogo japonês. / Shishiwakamaru (↑+A): no more 1-frame green screen, which is also in the Japanese game.
+- Leitura japonesa (romaji) igual à do original em 14 falas (13 em inglês): Kurama, Hiei, Jin, Shishiwakamaru, Karasu, Toguro mais velho, Touya (só ptBR), precisão e outras. / Romaji now matches the original on 14 lines (13 in English): Kurama, Hiei, Jin, Shishiwakamaru, Karasu, elder Toguro, Touya (ptBR only), accuracy and others.
+- Hiei: "Não subestime o Jagan!" / "Do not mock the Jagan!". Toguro mais velho: a fala agora tem nome e aspas. Touya (ptBR): a fala cabe na caixa. / Elder Toguro's line now has a name and quotes. Touya's ptBR line fits the box.
+- Guia em PDF atualizado (`docs/guide/`). / Updated PDF guide.
+- Os arquivos do MSU-1 (`.msu`, `.pcm`) são os mesmos da v12.5. / The MSU-1 files are the same as in v12.5.
+- Testado só no Snes9x. / Tested in Snes9x only.
+- Ferramentas / tools: `tools/patch_motor.py`, `tools/ruby/textos127.py`.
+
 ### ptBR-v12.6 / enUS-v12.6
 - Leitura japonesa (romaji) igual à do original em três golpes: Purotekuto (Aura de Defesa), Batoru (Aura de Combate), Kuesutā Main (Mina do Dominador). / Romaji now matches the original on three moves: Purotekuto (Guard Aura), Batoru (Battle Aura), Kuesutā Main (Ruler Mine).
 - Só em inglês: "Hunf" virou "Hmph" (Bui, Toguro); a mensagem da mina dizia que ela grudou no Karasu e agora é "Ruler Mine clung on!!", sem nome, como em japonês. / English only: "Hunf" is now "Hmph" (Bui, Toguro); the mine message named Karasu as the target and is now "Ruler Mine clung on!!", without a name, as in Japanese.

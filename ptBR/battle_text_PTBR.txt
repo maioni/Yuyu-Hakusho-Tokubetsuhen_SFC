@@ -95,7 +95,7 @@ Narrador 『<name>partiu pro soco!!』<end>
 
 #WRITE(Ptr, $1D560)
 //『<$4C><$20>命<$9A><$20>中<$9B><$20>率が ア~ップ!』<end>
-Narrador <$4C><$20>『A taxa<$9A><$20> de <$9B><$20>acerto subiu!』<end>
+Narrador 『A tax<$4E><$20>a de <$4F><$20>acerto<$82><$20> subiu!』<end>
 
 //POINTER #15 @ $1D562 - STRING #15 @ $1D954
 
@@ -137,7 +137,7 @@ Narrador <$0C><$20>『Fi<$40><$20>cou mais fácil esquivar!』<end>
 
 #WRITE(Ptr, $1D56E)
 //『<$4C><$20>命<$9A><$20>中<$9B><$20>率が ダウ～ン!!』<end>
-Narrador 『<name>p<$4C><$20>erdeu p<$9A><$20>reci<$9B><$20>são!』<end>
+Narrador 『<name>pe<$4E><$20>rdeu <$4F><$20>precis<$82><$20>ão!』<end>
 
 //POINTER #22 @ $1D570 - STRING #22 @ $1DA44
 
@@ -413,7 +413,7 @@ Kurama 「<$14><$20>Dan<$15><$20>ça d<$16><$20>as <$17><$20>Flor<$18><$20>es ao
 
 #WRITE(Ptr, $1D5CA)
 //蔵馬 ｢きれいな<$3E><$20>薇<$4E><$20>薔には <$A2><$20>棘があるのさ．．．．」<end>
-Kurama 「<$3E><$20>Toda ro<$4E><$20>sa bela tem<$A2><$20> espinhos...」<end>
+Kurama 「Toda ros<$1B><$20>a bela <$4D><$20>tem espinhos...」<end>
 
 //POINTER #68 @ $1D5CC - STRING #68 @ $1E062
 
@@ -509,7 +509,7 @@ Hiei 「Só uma <$CB><$20>ima<$CC><$20>gem residual...」<end>
 
 #WRITE(Ptr, $1D5EA)
 //飛影 ｢<$27><$20>邪<$0B><$20>眼の<$B7>魔<$10>をなめるなよ!!」<end>
-Hiei 「<$27><$20>Não subestime<$0B><$20> o Olho Maligno!」<end>
+Hiei 「Nã<$50><$20>o sube<$6C><$20>sti<$9A><$20>me <$9B><$20>o Jagan!」<end>
 
 //POINTER #84 @ $1D5EC - STRING #84 @ $1E252
 
@@ -545,7 +545,7 @@ Hiei 「Hmpf...」<end>
 
 #WRITE(Ptr, $1D5F6)
 //<$D7><$10><$D7><$10><$D7><$10><$D7><$10><$D7><$10> <$4D><$20>妖<$D7><$10><$11><$20>剣<end>
-                <$4D><$20>Espada D<$11><$20>emoníaca<end>
+                Espa<$3E><$20>da D<$08><$20>emoníaca<end>
 
 //POINTER #90 @ $1D5F8 - STRING #90 @ $1E2EC
 
@@ -791,7 +791,7 @@ Tōya 「Hunf!」<end>
 
 #WRITE(Ptr, $1D648)
 //『<$2B><$20>氷の<$4D><$20>妖<$0C><$20>気が あたりにひりがる!!』<end>
-『<$9C><$20>A ener<$93><$20>gi<$94><$20>a demoníaca gélida se espalha!』<end>
+『A aura <$9C><$20>gélida<$93><$20> se<$94><$20> espalha!』<end>
 
 //POINTER #131 @ $1D64A - STRING #131 @ $1E7A6
 
@@ -809,7 +809,7 @@ Jin 「Hunf!!」<end>
 
 #WRITE(Ptr, $1D64E)
 //陣 ｢<$3F><$20>爆<$41><$20>風<$24><$20>障<$48><$20>壁!!」<end>
-Jin 「Barrei<$14><$20>ra <$0B><$20>de V<$22><$20>ento Explosivo!」<end>
+Jin 「Barreir<$6D><$20>a de V<$C4><$20>ento <$D6><$20>Explosivo!」<end>
 
 //POINTER #134 @ $1D650 - STRING #134 @ $1E800
 
@@ -863,7 +863,7 @@ Jin 「Tô empolgado!」<end>
 
 #WRITE(Ptr, $1D660)
 //陣 ｢いい<$0A><$20>風だなァ!」<end>
-Jin 「<$0A><$20>Que vento bom!」<end>
+Jin 「Que v<$CF><$20>ento bom!」<end>
 
 //POINTER #143 @ $1D662 - STRING #143 @ $1E91A
 
@@ -911,13 +911,13 @@ Shishiwakamaru <$2A><$20>「Es<$4B><$20>pada d<$2B><$20>o Lame<$3F><$20>nto<$08>
 
 #WRITE(Ptr, $1D670)
 //死々若丸 ｢<$3F><$20>爆<$35><$20>吐<$39><$20>髑<$25><$20>触<$2E><$20>葬!!!」<end>
-Shishiwakamaru 「<$4D><$20>Fu<$4E><$20>neral da<$4F><$20> Cave<$50><$20>ira!」<end>
+Shishiwakamaru<$D7><$20> 「Fune<$D8><$20>ral da<$D9><$20> Cave<$F0><$20>ira!」<end>
 
 //POINTER #151 @ $1D672 - STRING #151 @ $1EA28
 
 #WRITE(Ptr, $1D672)
 //死々若丸 ｢<$3F><$20>爆<$35><$20>吐<$07><$20>怨<$3F><$20>縛<$28><$20>呪!!」<end>
-Shishiwakamaru 「<$4D><$20>Mald<$27><$20>ição<$29><$20> do Ranc<$3C><$20>or!」<end>
+Shishiwakamaru <$20><$20>「Maldiç<$F1><$20>ão do<$F2><$20> Ranco<$F3><$20>r!」<end>
 
 //POINTER #152 @ $1D674 - STRING #152 @ $1EA50
 
@@ -953,7 +953,7 @@ Shishiwakamaru 「Hunf!」<end>
 
 #WRITE(Ptr, $1D67E)
 //『<$20><$20>死の<$4D><$20>妖<$0C><$20>気で あたりをつつんだ!!』<end>
-『<$20><$20>A energia d<$4D><$20>a morte envo<$0C><$20>lveu o local!!』<end>
+『A energia d<$39><$20>a mort<$93><$20>e <$94><$20>envolveu o local!!』<end>
 
 //POINTER #158 @ $1D680 - STRING #158 @ $1EB14
 
@@ -977,7 +977,7 @@ Karasu 「<$EB><$20>Granad<$EC><$20>a de Mão」<end>
 
 #WRITE(Ptr, $1D686)
 //<$D7><$10><$D7><$10><$D7><$10><$D7><$10><$D7><$10> <$83><$20>閃<$84><$20>光<$85><$20>弾<end>
-Karasu 「<$6C><$20>Bomba<$6D><$20> de Luz!」<end>
+Karasu「<$F4><$20>Bomba<$F5><$20> de Lu<$F6><$20>z」<end>
 
 //POINTER #162 @ $1D688 - STRING #162 @ $1EB80
 
@@ -1211,7 +1211,7 @@ Toguro 「Muhyoo!!」<end>
 
 #WRITE(Ptr, $1D6D4)
 //戸愚呂 ｢なん<$38><$20>度でも<$BB><$20>元<$BC><$20>通りになるぞ．．．．」<end>
-<$38><$20>Volto ao nor<$BB><$20>mal quantas v<$BC><$20>ezes quiser...<end>
+Toguro 「Volto <$F9><$20>ao nor<$FA><$20>mal sempre...」<end>
 
 //POINTER #201 @ $1D6D6 - STRING #201 @ $1F02E
 
@@ -1343,7 +1343,7 @@ Toguro 「80%!」<end>
 
 #WRITE(Ptr, $1D700)
 //<$D7><$10><$D7><$10><$D7><$10><$D7><$10><$BD><$20>脳<$BF><$20>内<$C0><$20>快<$C1><$20>楽<$C4><$20>物<$BF><$20>質<end>
-       Su<$BD><$20>b<$BF><$20>stânc<$C0><$20>ia do <$C1><$20>Praz<$C4><$20>er Cer<$BF><$20>ebral<end>
+       Substânc<$F7><$20>ia do <$F8><$20>Prazer Cerebral<end>
 
 //POINTER #223 @ $1D702 - STRING #223 @ $1F2A2
 

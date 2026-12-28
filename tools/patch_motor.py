@@ -17,6 +17,10 @@ do fundo; se a cena troca antes de o jogo refazer a tabela, a onda fica desligad
 
 4. Só 1994: no fim do NMI a tradução envia os desenhos da tela de comandos ($E0:9025) em fatias de $400 bytes, sem folga.
 Com o tempo gasto pelas correções acima, o fim de cada fatia perdia-se (lixo amarelo, v11.1 a v12.0). Fatias de $200.
+5. Só 1994 (v12.7), função ajustes: nas cenas em modo 7 a floresta é feita de sprites, então eles não são escondidos (Jin ↓+X e
+Bui ↓+Y tinham um quadro preto); o mesmo personagem voltando com gráficos novos também fica escondido até eles chegarem
+(Itsuki ↓+A); e a cor da aura (cor 31) espera um quadro quando o escurecimento termina (quadro verde do Shishiwakamaru ↑+A, também
+no jogo japonês). Numa ROM que já tem o resto, o script aplica só esta parte.
 uso: python3 tools/patch_motor.py rom.sfc   (altera no lugar; aceita os dois jogos, com ou sem MSU-1)"""
 import sys
 
@@ -92,7 +96,35 @@ def cena(r, jogo, d, chama):
         r[ini + 4:ini + 7] = b'\x82' + le(fim - ini - 7, 2)     # BRL fim (passa de 127 bytes)
 
 
+def soma_rom(r):
+    r[0x7FDC:0x7FE0] = H('ffff0000')            # soma de verificação
+    s = sum(r) & 0xFFFF
+    r[0x7FDC:0x7FE0] = le(s ^ 0xFFFF, 2) + le(s, 2)
+
+
+def ajustes(r):
+    base = (JOGOS[1994]['banco'] & 0x7F) << 15
+    fim = base + 0x8000
+    while r[fim - 1] == 0: fim -= 1
+    soma, tm, antes = le(ATRASO + 2, 3), le(COPIA + 2, 3), COPIA + 0x20     # antes: $88 e $84 (cor da aura) do quadro anterior
+    trocas = [
+        # LDA $0122 / AND #$00FF: em modo 7 responde 0, como fora da luta
+        (H('ad220129ff00') + H('f017ad2001'), 6, H('a593290700490700f006ad220129ff006b')),
+        # CMP soma: mesmo personagem só conta como igual se os sprites já estavam na tela
+        (b'\xcf' + soma + H('f0'), 4, b'\xcf' + soma + H('d012') + b'\xaf' + tm + H('291000491000f006') + b'\xaf' + soma + H('c2026b')),
+        # STA USA: o escurecimento terminou ($88 de $38 a 0) e a aura já mudou de cor -> cor 31 preta neste quadro
+        (b'\x8f' + le(USA, 3) + H('a9012d1242'), 4, b'\x8f' + le(USA, 3) + b'\xaf' + le(antes, 3) + H('c938d017a588d013') + b'\xaf' + le(antes + 1, 3)
+         + H('c584f00ba91f8d21219c22219c2221') + H('a588') + b'\x8f' + le(antes, 3) + H('a584') + b'\x8f' + le(antes + 1, 3) + H('6b'))]
+    for velho, tam, rotina in trocas:
+        o = r.index(velho, base, fim); assert r.find(velho, o + 1, fim) < 0
+        r[o:o + tam] = b'\x22' + le(0x8000 + fim - base, 2) + bytes([JOGOS[1994]['banco']]) + b'\xea' * (tam - 4)
+        r[fim:fim + len(rotina)] = rotina; fim += len(rotina)
+    soma_rom(r)
+    return 1994, fim - base
+
+
 def patch(r):
+    if r[JOGOS[1994]['nmi'][0]] == 0x22: return ajustes(r)
     jogo = next(j for j, d in JOGOS.items() if r[d['nmi'][0]:d['nmi'][0] + 5] == H(d['nmi'][1] + '8d0c42'))
     d = JOGOS[jogo]; banco = d['banco']; base = (banco & 0x7F) << 15
     code = bytearray()
@@ -122,9 +154,8 @@ def patch(r):
     chama(d['nmi'][0], 5, nmi + H('e220' + d['nmi'][1] + '8d0c42'))
     assert not any(r[base:base + len(code)]) and len(code) < 0x8000, 'banco ocupado'
     r[base:base + len(code)] = code
-    r[0x7FDC:0x7FE0] = H('ffff0000')            # soma de verificação
-    s = sum(r) & 0xFFFF
-    r[0x7FDC:0x7FE0] = le(s ^ 0xFFFF, 2) + le(s, 2)
+    if jogo == 1994: return ajustes(r)
+    soma_rom(r)
     return jogo, len(code)
 
 

@@ -8,12 +8,12 @@
 
 Fan translation (English and Brazilian Portuguese) of *Yū Yū Hakusho: Tokubetsu-hen* (Super Famicom, 1994), built on stoneboat65816's Vietnamese project. Sister project of [Yuyu-Hakusho-1993_SFC](https://github.com/maioni/Yuyu-Hakusho-1993_SFC).
 
-**Current version: ptBR v12.6 / enUS v12.6.** This repository does **not** contain the ROM. You need your own Japanese ROM (2 MB, headerless).
+**Current version: ptBR v12.7 / enUS v12.7.** This repository does **not** contain the ROM. You need your own Japanese ROM (2 MB, headerless).
 
 ### Patches
-- English: `enUS/patch/YuYuHakusho1994_enUS_v12.6.ips`
-- Brazilian Portuguese: `ptBR/patch/YuYuHakusho1994_ptBR_v12.6.ips`
-- MSU-1 (CD music, original or remix set, plus CD voices): `..._v12.6_MSU-1.ips`
+- English: `enUS/patch/YuYuHakusho1994_enUS_v12.7.ips`
+- Brazilian Portuguese: `ptBR/patch/YuYuHakusho1994_ptBR_v12.7.ips`
+- MSU-1 (CD music, original or remix set, plus CD voices): `..._v12.7_MSU-1.ips`
 
 The MSU-1 audio is **not** included; see `docs/msu1/` for the tables and how to make the `.pcm` files.
 
@@ -23,19 +23,20 @@ Older patches stay in the same folders. Per-version details: `docs/RELEASE_NOTES
 1. Use your own Japanese ROM: 2 MB (2,097,152 bytes), no header, MD5 `4442fa1537a32909dd1c6d914a12c246`. If the file has 2,097,664 bytes, remove the 512-byte header first.
 2. Open Floating IPS or Lunar IPS, choose **one** `.ips` and then the ROM. Always patch the clean Japanese ROM, never an already translated one.
 3. **Do not expand the ROM yourself.** The patch already carries the expansion: it takes the 2 MB ROM to 4 MB on its own. If you did expand it to 4 MB before, the patch still works.
-4. Check the result: 4,194,304 bytes and one of these MD5 (v12.6):
+4. Check the result: 4,194,304 bytes and one of these MD5 (v12.7):
 
 | Patch | MD5 of the patched ROM |
 |---|---|
-| PT-BR | `34a47737b8816b1b047da7aa0cb76663` |
-| PT-BR MSU-1 | `a6ce1ca845176c4e85cdf6ddd11854ff` |
-| EN-US | `d8021013d224778aabb8bfabd1107e6c` |
-| EN-US MSU-1 | `d0b4a85f438d5f6722900d973bfde161` |
+| PT-BR | `741baa05181086a1fe64abf8e6f38eb3` |
+| PT-BR MSU-1 | `c4d1b5cdef092a6ced850a631f6dda7a` |
+| EN-US | `8d1366b1b1a0c718b126f04c12da2f90` |
+| EN-US MSU-1 | `835c211df4b1c1b6bdc80b0b05ee0924` |
 
 - **Still 2 MB, black screen or freeze?** The program did not expand the file. Patch again with Floating IPS or Lunar IPS.
 - **Emulator that patches by itself (`.ips` next to the ROM)?** If it fails, make the patched file first and open that one.
 
 ### Highlights of the latest versions
+- **v12.7 — graphics and text fixes:** no more black frame in Jin's ↓+X and Bui's ↓+Y (it came in v11.1); no scrambled Itsuki in ↓+A; no green flash in Shishiwakamaru's ↑+A (also in the Japanese game). The Japanese reading over 13 lines now matches the original. Hiei now says "Do not mock the Jagan!".
 - **v12.6 — text fixes:** the Japanese reading over three moves now matches the original: Purotekuto (Guard Aura), Batoru (Battle Aura) and Kuesutā Main (Ruler Mine). In English, "Hunf" is now "Hmph", and the Ruler Mine message no longer names Karasu as the target.
 - **v12.5 — name boxes in 1P vs 2P:** both fighters now have the box behind the name and the title on character select, as in the other modes.
 - **v12.5 — R forward, L back:** on character select, R goes to the next version of the fighter (color, form) and L goes back to the previous one. Both used to go forward only.
@@ -69,12 +70,12 @@ Move list, secret forms, passwords and a feature guide for the 1993 and 1994 gam
 
 Tradução de fãs (inglês e português do Brasil) de *Yū Yū Hakusho: Tokubetsu-hen* (Super Famicom, 1994), baseada no projeto vietnamita de stoneboat65816. Projeto irmão do [Yuyu-Hakusho-1993_SFC](https://github.com/maioni/Yuyu-Hakusho-1993_SFC).
 
-**Versão atual: ptBR v12.6 / enUS v12.6.** O repositório **não** contém a ROM. Use a sua ROM japonesa (2 MB, sem header).
+**Versão atual: ptBR v12.7 / enUS v12.7.** O repositório **não** contém a ROM. Use a sua ROM japonesa (2 MB, sem header).
 
 ### Patches
-- Inglês: `enUS/patch/YuYuHakusho1994_enUS_v12.6.ips`
-- Português do Brasil: `ptBR/patch/YuYuHakusho1994_ptBR_v12.6.ips`
-- MSU-1 (música do CD, original ou remix, mais vozes do CD): `..._v12.6_MSU-1.ips`
+- Inglês: `enUS/patch/YuYuHakusho1994_enUS_v12.7.ips`
+- Português do Brasil: `ptBR/patch/YuYuHakusho1994_ptBR_v12.7.ips`
+- MSU-1 (música do CD, original ou remix, mais vozes do CD): `..._v12.7_MSU-1.ips`
 
 O áudio do MSU-1 **não** está incluído; veja em `docs/msu1/` as tabelas e como gerar os `.pcm`.
 
@@ -84,19 +85,20 @@ Patches antigos ficam nas mesmas pastas. Detalhes por versão em `docs/RELEASE_N
 1. Use a sua ROM japonesa: 2 MB (2.097.152 bytes), sem cabeçalho, MD5 `4442fa1537a32909dd1c6d914a12c246`. Se o arquivo tiver 2.097.664 bytes, retire antes o cabeçalho de 512 bytes.
 2. Abra o Floating IPS ou o Lunar IPS, escolha **um** `.ips` e depois a ROM. Aplique sempre na ROM japonesa limpa, nunca em uma já traduzida.
 3. **Não expanda a ROM por conta própria.** O patch já traz a expansão: leva a ROM de 2 MB para 4 MB sozinho. Se você já a expandiu para 4 MB, o patch também funciona.
-4. Confira o resultado: 4.194.304 bytes e um destes MD5 (v12.6):
+4. Confira o resultado: 4.194.304 bytes e um destes MD5 (v12.7):
 
 | Patch | MD5 da ROM com o patch |
 |---|---|
-| PT-BR | `34a47737b8816b1b047da7aa0cb76663` |
-| PT-BR MSU-1 | `a6ce1ca845176c4e85cdf6ddd11854ff` |
-| EN-US | `d8021013d224778aabb8bfabd1107e6c` |
-| EN-US MSU-1 | `d0b4a85f438d5f6722900d973bfde161` |
+| PT-BR | `741baa05181086a1fe64abf8e6f38eb3` |
+| PT-BR MSU-1 | `c4d1b5cdef092a6ced850a631f6dda7a` |
+| EN-US | `8d1366b1b1a0c718b126f04c12da2f90` |
+| EN-US MSU-1 | `835c211df4b1c1b6bdc80b0b05ee0924` |
 
 - **Continua com 2 MB, tela preta ou trava?** O programa não expandiu o arquivo. Aplique de novo com o Floating IPS ou o Lunar IPS.
 - **Emulador que aplica sozinho (`.ips` ao lado da ROM)?** Se falhar, gere antes o arquivo já com o patch e abra esse.
 
 ### Destaques das últimas versões
+- **v12.7 — correções de imagem e texto:** sem o quadro preto no ↓+X do Jin e no ↓+Y do Bui (vinha desde a v11.1); sem o Itsuki embaralhado no ↓+A; sem o clarão verde no ↑+A do Shishiwakamaru (existe também no jogo japonês). A leitura japonesa de 14 falas agora é a do original. O Hiei agora diz "Não subestime o Jagan!".
 - **v12.6 — correções de texto:** a leitura japonesa sobre três golpes agora é a do original: Purotekuto (Aura de Defesa), Batoru (Aura de Combate) e Kuesutā Main (Mina do Dominador). Em inglês, "Hunf" virou "Hmph" e a mensagem da mina não diz mais que o alvo é o Karasu.
 - **v12.5 — caixas de nome em 1J vs 2J:** os dois lutadores têm agora a caixa atrás do nome e do título na seleção, como nos outros modos.
 - **v12.5 — R avança, L volta:** na seleção, R vai para a próxima versão do lutador (cor, forma) e L volta para a anterior. Antes os dois só avançavam.
