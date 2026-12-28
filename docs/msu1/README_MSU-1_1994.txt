@@ -7,7 +7,7 @@ Which CD track (MP3/FLAC) matches each game .pcm file
 All files go in the SAME folder and share the SAME base name as the ROM:
 
     RomName.sfc        <- ROM with the MSU-1 patch applied
-    RomName.msu        <- CD voices (v12.0); empty = SNES voices
+    RomName.msu        <- voices (v12.0); empty = SNES voices
     RomName-1.pcm      <- track 1
     RomName-2.pcm      <- track 2
     ...
@@ -23,7 +23,8 @@ In the provided packs the base name is already:
 
 Since v12.0 the voices of 9 fighters play together with the music. They come in
 the .msu file (87 CD lines, 16 kHz), not as .pcm tracks. Fighters with these
-voices have a cyan frame on the character select screen.
+voices have a cyan frame on the character select screen. Since v12.5 the .msu
+file also holds the other 62 lines, taken from the cartridge.
 
 Emulators with MSU-1 support: Snes9x, bsnes/higan, Mesen (Mesen2/MesenCE)
 and Super ZSNES 0.201 or newer. The old ZSNES (1.51) does NOT support it.

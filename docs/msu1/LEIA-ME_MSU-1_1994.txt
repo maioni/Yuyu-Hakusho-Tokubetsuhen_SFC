@@ -7,7 +7,7 @@ Equivalência entre as faixas do CD (MP3) e os arquivos .pcm do jogo
 Todos os arquivos ficam na MESMA pasta e com o MESMO nome base da ROM:
 
     NomeDaRom.sfc        <- ROM com o patch MSU-1 aplicado
-    NomeDaRom.msu        <- vozes do CD (v12.0); vazio = vozes do SNES
+    NomeDaRom.msu        <- vozes (v12.0); vazio = vozes do SNES
     NomeDaRom-1.pcm      <- faixa 1
     NomeDaRom-2.pcm      <- faixa 2
     ...
@@ -24,6 +24,7 @@ Nos pacotes entregues o nome base já é:
 Desde a v12.0 as vozes de 9 personagens tocam junto com a música. Elas vêm no
 arquivo .msu (87 falas do CD, 16 kHz) e não são faixas .pcm. Quem tem essas vozes
 aparece com moldura ciano na tela de seleção.
+Desde a v12.5 o .msu traz também as outras 62 falas, tiradas do cartucho.
 
 Emuladores com MSU-1: Snes9x, bsnes/higan, Mesen (Mesen2/MesenCE) e
 Super ZSNES 0.201 ou mais novo. O ZSNES antigo (1.51) NÃO suporta.

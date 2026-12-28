@@ -21,6 +21,9 @@ python3 tools/msu1/msu94_hq.py rom_MSU-1.sfc jogo.sfc
 
 - O teste de som (VOZ) ainda toca a voz original.
 
+## As 62 falas que não estão no CD (v12.5)
+`vozes_cartucho.py` grava essas falas em `N.pcm` a partir da ROM; junte-as aos `.pcm` do CD na mesma pasta antes da `mkvozhq.py`. São as amostras do cartucho a 6000 Hz (tom `$0578`) ou 4000 Hz (`$0350`), a velocidade da gravação do CD (o jogo toca a 5681 e 3444 Hz), com um ajuste fixo medido nas falas que existem nos dois. Agudos recriados foram testados e recusados: soam metálicos.
+
 ## Moldura na seleção
 Os lutadores com voz do CD têm moldura ciano (`tools/msu1/borda94.py`, aplicado pela `msu94_hq.py`): Yusuke, Kuwabara, Kurama/Yoko, Hiei, Toguro novo/100%, Itsuki, Sensui e, só na forma jovem, Genkai.
 - Mapa na BG1 (desligada nessa tela no jogo original), ligado quando todos os retratos chegam e desligado quando saem; a VRAM volta a zeros.

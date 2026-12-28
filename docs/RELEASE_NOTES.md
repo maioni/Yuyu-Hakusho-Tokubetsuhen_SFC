@@ -7,6 +7,14 @@ Tag sugerida: `ptBR-vX.Y` / `enUS-vX.Y`; anexe o `.ips` correspondente (`ptBR/pa
 
 ## PT-BR
 
+### ptBR-v12.5 / enUS-v12.5
+- Seleção em 1J vs 2J: caixa atrás do nome e do título dos dois lutadores. As molduras dos cursores usam menos sprites para caber no limite de 128. / 1P vs 2P select: a box behind the name and title of both fighters. The cursor frames use fewer sprites to stay under the limit of 128.
+- Seleção: R avança e L volta entre as versões do lutador. / Select: R goes forward and L goes back through the versions of a fighter.
+- MSU-1: o `.msu` novo traz as 149 falas. As 62 que não estão no CD são as do cartucho na velocidade do CD, com um ajuste fixo de graves e agudos. O `.msu` novo funciona também na v12.4. / The new `.msu` holds all 149 lines. The 62 that are not on the CD are the cartridge samples at CD speed with a fixed tone adjustment. It also works with v12.4.
+- Guia em PDF: `docs/guide/`. / PDF guide.
+- Testado só no Snes9x. / Tested in Snes9x only.
+- Ferramentas / tools: `tools/plates/caixa_2j.py`, `tools/paletas/paletas94.py`, `tools/msu1/vozes_cartucho.py`.
+
 ### ptBR-v12.4 / enUS-v12.4
 - A ROM com o patch tem 4 MB exatos, byte de tamanho `$7FD7` = `$0C` e soma certa. Antes eram 3,5 MB com `$0B`, o que dava tela preta no MiSTer (diagnóstico de Akira fubuki, no RetroGameTalk). Não testado em MiSTer nem em console. / The patched ROM is exactly 4 MB, with size byte `$7FD7` = `$0C` and a valid checksum. It was 3.5 MB with `$0B`, which gave a black screen on MiSTer (found by Akira fubuki on RetroGameTalk). Not tested on MiSTer or a console.
 - O jogo é igual ao da v12.3. / The game is the same as v12.3.

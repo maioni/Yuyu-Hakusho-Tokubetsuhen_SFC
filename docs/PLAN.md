@@ -63,7 +63,9 @@ Dates are commit dates; the PT-BR work before 2026-11-05 happened outside git (t
 - v12.2 (2026-12-27): title credit with the language in both versions (user's wording: STONEBOAT-2025).
 - v12.3 (2026-12-27): romaji above the move names light blue again (broken by the v12.1 bar names).
 - v12.4 (2026-12-27): exact 4 MB ROM, size byte $0C and checksum, for MiSTer (`tools/expande4mb.py`, always the last step).
-- Waiting for the user: name boxes on 1P vs 2P select (option A: name only, B: name and title; the old fix goes over 128 sprites), recreated treble for the 62 voices that are not on the CD, smaller voice blocks (`MAXB=4`) to halve the 2-3 frame hiccups.
+- v12.5 (2026-12-28): name boxes on 1P vs 2P (user's option B), R forward / L back, the 62 voices that are not on the CD (user's option A: no synthetic treble, it sounded metallic), PDF guide in `docs/guide/`.
+- Known text slips, not fixed yet: EN "Hunf!!" should be "Hmph!!"; the romaji of Bui's Guard Aura and Battle Aura is wrong; the Ruler Mine message names Karasu instead of the foe.
+- Idea on hold: smaller voice blocks (`MAXB=4`) to halve the 2-3 frame hiccups.
 
 ## Open items
 1. **Tutorial 4th line glitch** (all dialogue boxes): the 4th text line shows a horizontal line through the letters. The original also has 4-line pages (25 pages with 3 `<line>`); the box clears 0x1000 bytes (4 lines x 64 tiles). Suspect: the dialog tilemap (`serifu_map.bin`) rows or the tile offset of line 4. Next step: compare rendered VRAM of line 4 against the map.

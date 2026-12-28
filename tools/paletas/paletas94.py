@@ -1,6 +1,6 @@
 """Paletas alternativas na seleção (1994): L/R alternam a paleta do lutador sob o cursor.
 
-Ciclo com L ou R: paleta 1 -> paleta 2 -> transformação paleta 1 -> transformação paleta 2 -> paleta 1.
+Ciclo com R: paleta 1 -> paleta 2 -> transformação paleta 1 -> transformação paleta 2 -> paleta 1. L: o contrário.
 A transformação só entra no ciclo com o código secreto ativo (ou sempre, com secretos=True).
 A paleta 2 é a variante que o jogo já usa quando os dois escolhem o mesmo lutador
 ($0E12/$1012 = FFFF -> $81:84FC + 0x20). Mesmo lutador com a mesma paleta: o jogador 2 recebe a outra.
@@ -108,7 +108,8 @@ def build(r, secretos=False):
     a(L('tem'), 'bd4802 df' + c, ('b', 0xf0, 'mesma'),
       'a90000 9f' + v + ' bf' + c, ('j', 'pinta'),                  # célula nova: devolve a cor da anterior
       'bd4802 9f' + c)
-    a(L('mesma'), 'bf' + v, ('b', 0xd0, 'era2'),
+    a(L('mesma'), 'a552 892000', ('b', 0xf0, 'frente'), ('J', 'tras'))
+    a(L('frente'), 'bf' + v, ('b', 0xd0, 'era2'),
       'a90100 9f' + v + ' bd4802', ('j', 'pinta'), ('b', 0x80, 'fim'))   # paleta 1 -> 2 (retrato recolorido)
     a(L('era2'), 'a90000 9f' + v + ' bd4802', ('j', 'pinta'))          # paleta 2 -> 1 (+ transformação)
     if not secretos:
@@ -119,6 +120,16 @@ def build(r, secretos=False):
     a(L('semflag'), '68 fa 9d4802 9f' + c, ('b', 0x80, 'fim'))
     a(L('fimx'), 'fa')
     a(L('fim'), 'a552 29cfff 8552 38 6b')                            # consome L/R; refaz com a nova célula
+    # L: paleta 2 -> 1 na mesma célula; paleta 1 -> paleta 2 da outra forma (ou do próprio, se não tem forma)
+    a(L('tras'), 'bf' + v, ('b', 0xf0, 'tras1'), 'a90000 9f' + v, ('b', 0x80, 'trasp'))
+    a(L('tras1'), 'a90100 9f' + v)
+    if not secretos:
+        a('aff8ff7e', ('b', 0xf0, 'trasp'))
+    a('da bd4802 aa', ('l', 0xbf, 'nxt'), '29ff00 c9ff00', ('b', 0xf0, 'trasx'), '48',
+      ('l', 0xbf, 'flg'), ('b', 0xf0, 'trass'), 'aa a90000 9d0000')
+    a(L('trass'), '68 fa 9d4802 9f' + c, ('b', 0x80, 'trasp'))
+    a(L('trasx'), 'fa')
+    a(L('trasp'), 'bd4802', ('j', 'pinta'), ('J', 'fim'))
     # ---- pinta: A = célula ($0248), X = cursor; paleta 2 -> retrato usa a paleta de objeto 4 (X=0) / 6 (X=2)
     t_v, t_p, t_o = le(0x7FFE0C, 3).hex(), le(0x7FFE0E, 3).hex(), le(0x7FFE10, 3).hex()
     a(L('pinta'), 'da 5a 48 bf' + v + ' 8f' + t_v + ' 8a 18 690400 8f' + t_p,
