@@ -64,7 +64,8 @@ Dates are commit dates; the PT-BR work before 2026-11-05 happened outside git (t
 - v12.3 (2026-12-27): romaji above the move names light blue again (broken by the v12.1 bar names).
 - v12.4 (2026-12-27): exact 4 MB ROM, size byte $0C and checksum, for MiSTer (`tools/expande4mb.py`, always the last step).
 - v12.5 (2026-12-28): name boxes on 1P vs 2P (user's option B), R forward / L back, the 62 voices that are not on the CD (user's option A: no synthetic treble, it sounded metallic), PDF guide in `docs/guide/`.
-- Known text slips, not fixed yet: EN "Hunf!!" should be "Hmph!!"; the romaji of Bui's Guard Aura and Battle Aura is wrong; the Ruler Mine message names Karasu instead of the foe.
+- v12.6 (2026-12-28): text fixes from `tools/ruby/textos126.py` (romaji of Bui's auras and of the Ruler Mine, EN Hmph, EN mine message without a name).
+- Widescreen: tested and dropped by the user (2026-12-28).
 - Idea on hold: smaller voice blocks (`MAXB=4`) to halve the 2-3 frame hiccups.
 
 ## Open items

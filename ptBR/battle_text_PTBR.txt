@@ -959,7 +959,7 @@ Shishiwakamaru 「Hunf!」<end>
 
 #WRITE(Ptr, $1D680)
 //<$D7><$10><$D7><$10><$D7><$10><$D7><$10> <$57><$20>支<$58><$20>配<$59><$20>者<$5A><$20>機<$5B><$20>雷<end>
-               <$D5><$20>Mina<$D6><$20> do D<$D7><$20>ominad<$D8><$20>or <$D9><$20> <end>
+               <$43><$20>Mina d<$6B><$20>o Dom<$72><$20>inador<end>
 
 //POINTER #159 @ $1D682 - STRING #159 @ $1EB34
 
@@ -1145,13 +1145,13 @@ Bui 「Haa!!」<end>
 
 #WRITE(Ptr, $1D6BE)
 //<$D7><$10><$D7><$10><$D7><$10><$D7><$10><$D7><$10><$7E><$20>武<$7F><$20>装オ－ラ<end>
-                 <$7E><$20>Aura<$7F><$20> de Combate<end>
+                 Aur<$34><$20>a de C<$35><$20>ombate<end>
 
 //POINTER #190 @ $1D6C0 - STRING #190 @ $1EEC2
 
 #WRITE(Ptr, $1D6C0)
 //<$D7><$10><$D7><$10><$D7><$10><$D7><$10><$D7><$10><$86><$20>護<$87><$20>身オ－ラ<end>
-                 <$86><$20> Aura <$87><$20>de Defesa<end>
+                 <$36><$20>Aura d<$69><$20>e Def<$6A><$20>esa<end>
 
 //POINTER #191 @ $1D6C2 - STRING #191 @ $1EEDC
 

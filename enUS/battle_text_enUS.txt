@@ -961,7 +961,7 @@ Shishiwakamaru 「Hmph!」<end>
 
 #WRITE(Ptr, $1D680)
 //<$D7><$10><$D7><$10><$D7><$10><$D7><$10> <$57><$20>支<$58><$20>配<$59><$20>者<$5A><$20>機<$5B><$20>雷<end>
-                 <$D5><$20>   Rul<$D6><$20>er Mi<$D7><$20>ne     <$D8><$20>    <$D9><$20> <end>
+               <$43><$20>     Rul<$6B><$20>er Min<$72><$20>e<end>
 
 //POINTER #159 @ $1D682 - STRING #159 @ $1EB34
 
@@ -1051,7 +1051,7 @@ Karasu 「Have you treated your hair?」<end>
 
 #WRITE(Ptr, $1D69E)
 //『<$57><$20>支<$58><$20>配<$59><$20>者<$5A><$20>機<$5B><$20>雷が とりついた!!』<end>
-『<$D5><$20>Ruler<$D6><$20> Min<$D7><$20>e clung<$D8><$20> to<$D9><$20> <name>』<end>
+『Ru<$43><$20>ler Mi<$6B><$20>ne cl<$72><$20>ung on!!』<end>
 
 //POINTER #174 @ $1D6A0 - STRING #174 @ $1ECF0
 
@@ -1087,7 +1087,7 @@ Bui 「Nuooo!!」<end>
 
 #WRITE(Ptr, $1D6AA)
 //武威 ｢ふんっ!!」<end>
-Bui 「Hunf!!」<end>
+Bui 「Hmph!!」<end>
 
 //POINTER #180 @ $1D6AC - STRING #180 @ $1ED9A
 
@@ -1147,13 +1147,13 @@ Bui 「Haa!!」<end>
 
 #WRITE(Ptr, $1D6BE)
 //<$D7><$10><$D7><$10><$D7><$10><$D7><$10><$D7><$10><$7E><$20>武<$7F><$20>装オ－ラ<end>
-                 <$7E><$20>Battl<$7F><$20>e Aura<end>
+                 <$34><$20>Battle<$35><$20> Aura<end>
 
 //POINTER #190 @ $1D6C0 - STRING #190 @ $1EEC2
 
 #WRITE(Ptr, $1D6C0)
 //<$D7><$10><$D7><$10><$D7><$10><$D7><$10><$D7><$10><$86><$20>護<$87><$20>身オ－ラ<end>
-                  <$86><$20>Guard<$87><$20> Aura<end>
+             <$36><$20>    Gua<$69><$20>rd Au<$6A><$20>ra<end>
 
 //POINTER #191 @ $1D6C2 - STRING #191 @ $1EEDC
 
@@ -1309,7 +1309,7 @@ Toguro 「..Hmph..!!」<end>
 
 #WRITE(Ptr, $1D6F4)
 //戸愚呂 ｢ふんっ!!」<end>
-Toguro 「Hunf!」<end>
+Toguro 「Hmph!」<end>
 
 //POINTER #217 @ $1D6F6 - STRING #217 @ $1F210
 

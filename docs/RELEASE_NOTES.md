@@ -7,6 +7,13 @@ Tag sugerida: `ptBR-vX.Y` / `enUS-vX.Y`; anexe o `.ips` correspondente (`ptBR/pa
 
 ## PT-BR
 
+### ptBR-v12.6 / enUS-v12.6
+- Leitura japonesa (romaji) igual à do original em três golpes: Purotekuto (Aura de Defesa), Batoru (Aura de Combate), Kuesutā Main (Mina do Dominador). / Romaji now matches the original on three moves: Purotekuto (Guard Aura), Batoru (Battle Aura), Kuesutā Main (Ruler Mine).
+- Só em inglês: "Hunf" virou "Hmph" (Bui, Toguro); a mensagem da mina dizia que ela grudou no Karasu e agora é "Ruler Mine clung on!!", sem nome, como em japonês. / English only: "Hunf" is now "Hmph" (Bui, Toguro); the mine message named Karasu as the target and is now "Ruler Mine clung on!!", without a name, as in Japanese.
+- Os arquivos do MSU-1 (`.msu`, `.pcm`) são os mesmos da v12.5. / The MSU-1 files are the same as in v12.5.
+- Testado só no Snes9x. / Tested in Snes9x only.
+- Ferramenta / tool: `tools/ruby/textos126.py`.
+
 ### ptBR-v12.5 / enUS-v12.5
 - Seleção em 1J vs 2J: caixa atrás do nome e do título dos dois lutadores. As molduras dos cursores usam menos sprites para caber no limite de 128. / 1P vs 2P select: a box behind the name and title of both fighters. The cursor frames use fewer sprites to stay under the limit of 128.
 - Seleção: R avança e L volta entre as versões do lutador. / Select: R goes forward and L goes back through the versions of a fighter.
