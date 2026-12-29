@@ -36,6 +36,7 @@ Older patches stay in the same folders. Per-version details: `docs/RELEASE_NOTES
 - **Emulator that patches by itself (`.ips` next to the ROM)?** If it fails, make the patched file first and open that one.
 
 ### Highlights of the latest versions
+- **HD mode (optional):** smoothing filters for Snes9x and RetroArch on Windows, Linux and Mac, with a step-by-step guide in [`hd/`](hd/README.md).
 - **v12.7 — graphics and text fixes:** no more black frame in Jin's ↓+X and Bui's ↓+Y (it came in v11.1); no scrambled Itsuki in ↓+A; no green flash in Shishiwakamaru's ↑+A (also in the Japanese game). The Japanese reading over 13 lines now matches the original. Hiei now says "Do not mock the Jagan!".
 - **v12.6 — text fixes:** the Japanese reading over three moves now matches the original: Purotekuto (Guard Aura), Batoru (Battle Aura) and Kuesutā Main (Ruler Mine). In English, "Hunf" is now "Hmph", and the Ruler Mine message no longer names Karasu as the target.
 - **v12.5 — name boxes in 1P vs 2P:** both fighters now have the box behind the name and the title on character select, as in the other modes.
@@ -98,6 +99,7 @@ Patches antigos ficam nas mesmas pastas. Detalhes por versão em `docs/RELEASE_N
 - **Emulador que aplica sozinho (`.ips` ao lado da ROM)?** Se falhar, gere antes o arquivo já com o patch e abra esse.
 
 ### Destaques das últimas versões
+- **Modo HD (opcional):** filtros de suavização para Snes9x e RetroArch no Windows, Linux e Mac, com passo a passo em [`hd/`](hd/README.md).
 - **v12.7 — correções de imagem e texto:** sem o quadro preto no ↓+X do Jin e no ↓+Y do Bui (vinha desde a v11.1); sem o Itsuki embaralhado no ↓+A; sem o clarão verde no ↑+A do Shishiwakamaru (existe também no jogo japonês). A leitura japonesa de 14 falas agora é a do original. O Hiei agora diz "Não subestime o Jagan!".
 - **v12.6 — correções de texto:** a leitura japonesa sobre três golpes agora é a do original: Purotekuto (Aura de Defesa), Batoru (Aura de Combate) e Kuesutā Main (Mina do Dominador). Em inglês, "Hunf" virou "Hmph" e a mensagem da mina não diz mais que o alvo é o Karasu.
 - **v12.5 — caixas de nome em 1J vs 2J:** os dois lutadores têm agora a caixa atrás do nome e do título na seleção, como nos outros modos.

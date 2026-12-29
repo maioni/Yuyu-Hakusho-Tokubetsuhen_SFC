@@ -15,6 +15,7 @@ Tag sugerida: `ptBR-vX.Y` / `enUS-vX.Y`; anexe o `.ips` correspondente (`ptBR/pa
 - Hiei: "Não subestime o Jagan!" / "Do not mock the Jagan!". Toguro mais velho: a fala agora tem nome e aspas. Touya (ptBR): a fala cabe na caixa. / Elder Toguro's line now has a name and quotes. Touya's ptBR line fits the box.
 - Guia em PDF atualizado (`docs/guide/`). / Updated PDF guide.
 - Os arquivos do MSU-1 (`.msu`, `.pcm`) são os mesmos da v12.5. / The MSU-1 files are the same as in v12.5.
+- Modo HD opcional: filtros e guia em `hd/`. A ROM não muda. / Optional HD mode: filters and guide in `hd/`. The ROM does not change.
 - Testado só no Snes9x. / Tested in Snes9x only.
 - Ferramentas / tools: `tools/patch_motor.py`, `tools/ruby/textos127.py`.
 
