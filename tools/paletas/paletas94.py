@@ -96,9 +96,12 @@ def retratos_pal2(r):
     return bytes(tbl), bytes(orig)
 
 
-def build(r, secretos=False):
+def build(r, secretos=False, extra=None):
     a = Asm(0x8000)
     v, c = le(VAR, 3).hex(), le(VAR + 4, 3).hex()
+    # Karasu transformado (karasu94.py): F = forma ligada na seleção, G = luta com a forma fixa (+0 P1, +2 P2)
+    # Fd = forma do retrato que está sendo pintado
+    F, G, Fd = (le(VAR + x, 3).hex() for x in (0x1e, 0x22, 0x26))
     # ---- L/R: chamado em $89:E42C com X = cursor (0/2), Y = registro da célula; volta C=1 para refazer
     if secretos:                                                   # transformações liberadas sem código
         a(L('lr'), 'a9ffff 8ff8ff7e')
@@ -106,12 +109,12 @@ def build(r, secretos=False):
         a(L('lr'))
     a('a552 893000', ('b', 0xd0, 'tem'), '18 6b')
     a(L('tem'), 'bd4802 df' + c, ('b', 0xf0, 'mesma'),
-      'a90000 9f' + v + ' bf' + c, ('j', 'pinta'),                  # célula nova: devolve a cor da anterior
+      'a90000 9f' + v, *(['9f' + F] if extra else []), ' bf' + c, ('j', 'volta' if extra else 'pinta'),   # célula nova: devolve a cor da anterior
       'bd4802 9f' + c)
     a(L('mesma'), 'a552 892000', ('b', 0xf0, 'frente'), ('J', 'tras'))
     a(L('frente'), 'bf' + v, ('b', 0xd0, 'era2'),
       'a90100 9f' + v + ' bd4802', ('j', 'pinta'), ('b', 0x80, 'fim'))   # paleta 1 -> 2 (retrato recolorido)
-    a(L('era2'), 'a90000 9f' + v + ' bd4802', ('j', 'pinta'))          # paleta 2 -> 1 (+ transformação)
+    a(L('era2'), 'a90000 9f' + v, *([('j', 'troca')] if extra else []), ' bd4802', ('j', 'pinta'))          # paleta 2 -> 1 (+ transformação)
     if not secretos:
         a('aff8ff7e', ('b', 0xf0, 'fim'))                            # só com o código secreto
     a('da bd4802 aa', ('l', 0xbf, 'nxt'), '29ff00 c9ff00', ('b', 0xf0, 'fimx'),
@@ -122,7 +125,7 @@ def build(r, secretos=False):
     a(L('fim'), 'a552 29cfff 8552 38 6b')                            # consome L/R; refaz com a nova célula
     # L: paleta 2 -> 1 na mesma célula; paleta 1 -> paleta 2 da outra forma (ou do próprio, se não tem forma)
     a(L('tras'), 'bf' + v, ('b', 0xf0, 'tras1'), 'a90000 9f' + v, ('b', 0x80, 'trasp'))
-    a(L('tras1'), 'a90100 9f' + v)
+    a(L('tras1'), 'a90100 9f' + v, *([('j', 'troca')] if extra else []))
     if not secretos:
         a('aff8ff7e', ('b', 0xf0, 'trasp'))
     a('da bd4802 aa', ('l', 0xbf, 'nxt'), '29ff00 c9ff00', ('b', 0xf0, 'trasx'), '48',
@@ -132,11 +135,17 @@ def build(r, secretos=False):
     a(L('trasp'), 'bd4802', ('j', 'pinta'), ('J', 'fim'))
     # ---- pinta: A = célula ($0248), X = cursor; paleta 2 -> retrato usa a paleta de objeto 4 (X=0) / 6 (X=2)
     t_v, t_p, t_o = le(0x7FFE0C, 3).hex(), le(0x7FFE0E, 3).hex(), le(0x7FFE10, 3).hex()
-    a(L('pinta'), 'da 5a 48 bf' + v + ' 8f' + t_v + ' 8a 18 690400 8f' + t_p,
+    a(L('pinta'), 'da 5a 48')
+    if extra:                                                      # o retrato mostra a escolha deste jogador: outra célula = cor e forma normais
+        a('df' + c, ('b', 0xf0, 'dele'), 'a90000 8f' + Fd, ('b', 0x80, 'pv0'), L('dele'), 'bf' + F + ' 8f' + Fd)
+    a('bf' + v, L('pv0'), '8f' + t_v + ' 8a 18 690400 8f' + t_p,
       '68 4a c90100', ('b', 0xb0, 'pc1'), ('J', 'pout'))
     a(L('pc1'), 'c91500', ('b', 0x90, 'pc2'), ('J', 'pout'))
-    a(L('pc2'), '48 0a 0a 0a 0a 0a 18 691605 8f' + t_o + ' af' + t_v, ('b', 0xf0, 'prest'),
-      '68 0a 0a 0a 0a 0a aa af' + t_p + ' 0a 0a 0a 0a 0a 18 690009 a8')
+    a(L('pc2'), '48 0a 0a 0a 0a 0a 18 691605 8f' + t_o)
+    if extra:                                                      # Karasu transformado: paletas 21 e 22
+        a('a301 c90a00', ('b', 0xd0, 'nkar'), ('j', 'poe'), 'af' + Fd, ('b', 0xf0, 'nkar'), '68 af' + t_v + ' 18 691500', ('b', 0x80, 'pcal'))
+    a(L('nkar'), 'af' + t_v, ('b', 0xf0, 'prest'), '68')
+    a(L('pcal'), '0a 0a 0a 0a 0a aa af' + t_p + ' 0a 0a 0a 0a 0a 18 690009 a8')
     a(L('pcp'), ('l', 0xbf, 'rtbl'), 'da bb 9f00007e fa e8 e8 c8 c8 8a 291f00', ('b', 0xd0, 'pcp'),
       'af' + t_p + ' 0a 0a 0a 0a 0a 18 690001 c5bc', ('b', 0xb0, 'pd1'), '85bc')
     a(L('pd1'), '18 692000 c5be', ('b', 0x90, 'pd2'), '85be')
@@ -146,7 +155,10 @@ def build(r, secretos=False):
     a(L('pout'), '7a fa 60')
     # ---- confirmação: $89:CF2B (STA $0E18,X ; CPX #0), X = 0 (P1) ou $200 (P2), A = slot
     a(L('conf'), '9d180e 48 da 8a eb 29ff00 aa',                     # X = 0 / 2
-      'bd5002 df' + c, ('b', 0xd0, 'p1'), 'bf' + v, ('b', 0xf0, 'p1'), 'a9ffff', ('b', 0x80, 'p2'))
+      *(['a90000 9f' + G] if extra else []),
+      'bd5002 df' + c, ('b', 0xd0, 'p1'),
+      *(['bf' + F, ('b', 0xf0, 'semk'), 'a90100 9f' + G + ' da a303 aa a92800 9d1a0e fa', L('semk')] if extra else []),
+      'bf' + v, ('b', 0xf0, 'p1'), 'a9ffff', ('b', 0x80, 'p2'))
     a(L('p1'), 'a90000')
     a(L('p2'), 'fa 9d120e 68 e00000 6b')
     # ---- mesmo lutador ($89:CFA1): o P2 recebe a paleta que o P1 não usa
@@ -190,12 +202,17 @@ def build(r, secretos=False):
     for t, f in FLAG.items():
         flg[t:t + 2] = le(f)
     rtbl, rorig = retratos_pal2(r)
+    if extra:
+        extra(a, dict(F=F, G=G, Fd=Fd), L)
+        rtbl += extra.paletas
     a(L('nxt'), bytes(nxt), L('flg'), bytes(flg), L('rtbl'), rtbl, L('rorig'), rorig)
     code, lab = a.build()
 
     base = fo(BANK, 0x8000)
     assert all(x == 0 for x in r[base:base + len(code)]), 'banco $EE ocupado'
     r[base:base + len(code)] = code
+    if extra:
+        extra.lab = lab
     jsl = lambda k: bytes([0x22]) + le(lab[k]) + bytes([BANK])
     # E42C: JSL lr ; BCC $E44A ; BRA $E403 ; NOPs até $E44A
     o = fo(0x89, 0xe42c)

@@ -7,6 +7,18 @@ Tag sugerida: `ptBR-vX.Y` / `enUS-vX.Y`; anexe o `.ips` correspondente (`ptBR/pa
 
 ## PT-BR
 
+### ptBR-v13.0 / enUS-v13.0
+- Karasu transformado na seleção: R duas vezes sobre ele e a luta começa com o Karasu loiro e sem máscara, até o fim. O jogo já tinha a forma, mas ela só aparecia no meio da luta. / Transformed Karasu on character select: press R twice on him and the fight starts with blond, unmasked Karasu, to the end. The game had the form, but only mid-fight.
+- Ele tem cor alternativa, retrato e imagem de VS próprios, feitos com a arte do jogo. Vale para 1J e 2J. / He has an alternate color, a portrait and a VS picture of his own, made from the game's art. For both players.
+- O retrato mostra a escolha (cor e forma) de quem está com o cursor em cima, para todos os lutadores. / The portrait shows the choice (color and form) of the player whose cursor is on it, for every fighter.
+- No Combate Livre, a cor da luta anterior não volta escondida na luta seguinte. / In Free Battle, the color from the previous fight no longer comes back hidden in the next one.
+- O Karasu normal não mudou: a máscara ainda cai quando ele é lançado longe com pouca vida, e ↑+B o transforma por um tempo. / Regular Karasu is unchanged: the mask still falls when he is blown away on low life, and ↑+B transforms him for a while.
+- Limite: na chave do torneio e na ordem das equipes, o retrato pequeno ainda aparece com a máscara. / Known limit: the small portraits on the tournament bracket and team order still show the mask.
+- Guia em PDF: seção nova com transformações, golpes que ficam mais fortes, o que rebate e absorve, e o Hiei absorvendo o Dragão Negro. / PDF guide: new section on transformations, power-ups, what reflects and absorbs, and Hiei absorbing the Black Dragon Wave.
+- Os arquivos do MSU-1 (`.msu`, `.pcm`) são os mesmos da v12.5. / The MSU-1 files are the same as in v12.5.
+- Testado só no Snes9x; campeonato não testado com esta versão. / Tested in Snes9x only; Championship not tested with this version.
+- Ferramentas / tools: `tools/paletas/karasu94.py`, `tools/paletas/paletas94.py`.
+
 ### ptBR-v12.7 / enUS-v12.7
 - Sem o quadro preto na troca de cena do Jin (↓+X) e do Bui (↓+Y). Era um defeito nosso, desde a v11.1. / No more black frame at the scene change of Jin (↓+X) and Bui (↓+Y). It was our bug, present since v11.1.
 - Itsuki (↓+A): o corpo não aparece mais embaralhado por 2 quadros. / Itsuki (↓+A): his body no longer shows up scrambled for 2 frames.

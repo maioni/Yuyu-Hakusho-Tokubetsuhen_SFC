@@ -20,3 +20,11 @@ paleta 2 recebe a cor recolorida (moldura dourada) numa paleta de objeto livre d
 4 nas equipes); no torneio o gancho também grava `$02D0,X = FFFF` para a luta usar a paleta 2.
 Limites: uma paleta livre por tela (se os dois jogadores usam a paleta 2, só o P1 aparece recolorido)
 e, na Equipe, só o último lutador onde se apertou L/R fica com a paleta 2.
+
+## Karasu transformado (`karasu94.py`, v13.0)
+
+    python3 tools/paletas/karasu94.py ROM_v12.7.sfc saida.sfc
+
+Último passo, sobre a ROM pronta: já acerta o checksum. Ciclo do Karasu com R: normal → cor 2 → sem máscara → sem máscara cor 2.
+Variáveis novas: `$7F:FE1E` (forma escolhida), `$7F:FE22` (forma fixa na luta), `$7F:FE26` (forma do retrato), +0 = 1J, +2 = 2J.
+`karasu94.bin`: retratos `$E0-$FF` originais e com o Karasu novo, paletas e a imagem do VS comprimida no formato do jogo.

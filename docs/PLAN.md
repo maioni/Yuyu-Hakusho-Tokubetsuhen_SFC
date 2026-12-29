@@ -66,6 +66,7 @@ Dates are commit dates; the PT-BR work before 2026-11-05 happened outside git (t
 - v12.5 (2026-12-28): name boxes on 1P vs 2P (user's option B), R forward / L back, the 62 voices that are not on the CD (user's option A: no synthetic treble, it sounded metallic), PDF guide in `docs/guide/`.
 - v12.6 (2026-12-28): text fixes from `tools/ruby/textos126.py` (romaji of Bui's auras and of the Ruler Mine, EN Hmph, EN mine message without a name).
 - v12.7 (2026-12-28): `ajustes` in `tools/patch_motor.py` (mode 7 scenes keep their sprites, same fighter returning with new graphics stays hidden until they arrive, aura colour waits one frame after a fade) and `tools/ruby/textos127.py` (readings). Run both over the v12.6 ROMs, motor first.
+- v13.0 (2026-12-29): unmasked Karasu on character select. `tools/paletas/karasu94.py` runs on the finished v12.7 ROM (rebuilds the palette code at `$EE:8000`, new code at `$EE:9100`, data at `$EE:A000`, VS entry at `$89:F930`) and fixes the checksum. The form is state `$28` in `$0E1A`; `$0E18` = `$28` picks the unmasked art, set only at fight start (`$80:A068`) because the VS screen has no picture for it. `$82:E715` (end of the timed transformation) is skipped when the form was picked on select. Portrait tiles go through the game's own VRAM queue (`$0C80`) so they change in the same frame as the colors.
 - Widescreen: tested and dropped by the user (2026-12-28).
 - Idea on hold: smaller voice blocks (`MAXB=4`) to halve the 2-3 frame hiccups.
 
