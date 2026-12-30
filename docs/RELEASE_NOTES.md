@@ -7,6 +7,14 @@ Tag sugerida: `ptBR-vX.Y` / `enUS-vX.Y`; anexe o `.ips` correspondente (`ptBR/pa
 
 ## PT-BR
 
+### ptBR-v13.1 / enUS-v13.1
+- Teste de som (OPÇÕES > SOM): com o patch MSU-1, VOZ toca as vozes melhoradas do `.msu`, como na luta. Antes tocava as do cartucho. / Sound test (OPTIONS > SOUND): with the MSU-1 patch, VOICE plays the improved voices from the `.msu` file, as in fights. It used to play the cartridge ones.
+- FAIXA vai de 00 a 11: 10 = vitória no Torneio, 11 = encerramento. O jogo original só listava 00 a 09. Vale também para o patch normal. / TRACK goes from 00 to 11: 10 = Tournament victory, 11 = ending. The original game only listed 00 to 09. Also in the standard patch.
+- Se você apertar A enquanto uma voz ainda carrega, a próxima espera até 1 segundo. / If you press A while a voice is still loading, the next one waits up to 1 second.
+- Os arquivos do MSU-1 (`.msu`, `.pcm`) são os mesmos da v12.5. / The MSU-1 files are the same as in v12.5.
+- Testado só no Snes9x: as 95 vozes, as 12 faixas, botões ao acaso e uma luta depois. / Tested in Snes9x only: all 95 voices, all 12 tracks, random buttons and a fight afterwards.
+- Ferramenta / tool: `tools/msu1/som94.py`.
+
 ### ptBR-v13.0 / enUS-v13.0
 - Karasu transformado na seleção: R duas vezes sobre ele e a luta começa com o Karasu loiro e sem máscara, até o fim. O jogo já tinha a forma, mas ela só aparecia no meio da luta. / Transformed Karasu on character select: press R twice on him and the fight starts with blond, unmasked Karasu, to the end. The game had the form, but only mid-fight.
 - Ele tem cor alternativa, retrato e imagem de VS próprios, feitos com a arte do jogo. Vale para 1J e 2J. / He has an alternate color, a portrait and a VS picture of his own, made from the game's art. For both players.

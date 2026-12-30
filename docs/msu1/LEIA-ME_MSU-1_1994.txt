@@ -64,7 +64,8 @@ músicas originais do jogo, e são essas que correspondem aos .pcm.
   YuYuHakusho1994_MSU1-12.pcm   22. Elimination Championship    loop
 
 No teste de som do jogo, a faixa 00 é o -1.pcm, a 01 é o -2.pcm e assim por
-diante até a 09 (-10.pcm). O -11 e o -12 só tocam nas telas de torneio.
+diante até a 11 (-12.pcm). -11 = vitória no Torneio, -12 = encerramento. Antes
+da v13.1 parava na 09.
 
 Não usadas pelo jogo: 1-10 (remixes) e 23-31 (vozes).
 (Correspondência 1994 também confirmada por comparação de áudio.)

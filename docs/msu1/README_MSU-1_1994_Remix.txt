@@ -62,7 +62,7 @@ CD tracks 1-10 are the remixes (Grand Mix) of the in-game songs.
   YuYuHakusho1994_MSU1-12.pcm   22. Elimination Championship    loop
 
 In the game's sound test, track 00 is -1.pcm, 01 is -2.pcm, and so on up to
-09 (-10.pcm). -11 and -12 only play on the tournament screens.
+11 (-12.pcm). -11 = Tournament victory, -12 = ending. Before v13.1 it stopped at 09.
 
 Not used in this pack: 11-20 (originals) and 23-31 (voices).
 
