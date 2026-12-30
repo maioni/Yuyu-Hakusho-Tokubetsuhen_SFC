@@ -14,6 +14,8 @@ Tag sugerida: `ptBR-vX.Y` / `enUS-vX.Y`; anexe o `.ips` correspondente (`ptBR/pa
 - Os arquivos do MSU-1 (`.msu`, `.pcm`) são os mesmos da v12.5. / The MSU-1 files are the same as in v12.5.
 - Testado só no Snes9x: as 95 vozes, as 12 faixas, botões ao acaso e uma luta depois. / Tested in Snes9x only: all 95 voices, all 12 tracks, random buttons and a fight afterwards.
 - Ferramenta / tool: `tools/msu1/som94.py`.
+- Conjunto MSU-1 Anime: músicas do anime para este mesmo patch (`docs/msu1/LEIA-ME_MSU-1_1994_Anime.txt`, `tools/msu1/anime94.py`). O áudio não está incluído. / MSU-1 Anime set: anime songs for this same patch (`docs/msu1/README_MSU-1_1994_Anime.txt`). Audio not included.
+- Guia em PDF: como saber se o MSU-1 e as vozes estão funcionando (moldura azul) e o que são as notas S, A, B e C. / PDF guide: how to tell MSU-1 and the voices are working (blue frame), and what the S, A, B and C ratings mean.
 
 ### ptBR-v13.0 / enUS-v13.0
 - Karasu transformado na seleção: R duas vezes sobre ele e a luta começa com o Karasu loiro e sem máscara, até o fim. O jogo já tinha a forma, mas ela só aparecia no meio da luta. / Transformed Karasu on character select: press R twice on him and the fight starts with blond, unmasked Karasu, to the end. The game had the form, but only mid-fight.

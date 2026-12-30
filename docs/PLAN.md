@@ -79,7 +79,8 @@ Dates are commit dates; the PT-BR work before 2026-11-05 happened outside git (t
 5. Visual check in game of the 26 romaji lines changed (Rose Whip, Yo-Yo, bombs, Bui, Kamiya, Hagiri, Sensui).
 6. Black screen after the Sensui demo / ending FIM screen (to investigate).
 7. Yellow orb letter never confirmed in game (MP kept as in stoneboat's version).
-8. User actions: delete remote branch `ptbr-translation`; decide what to do with the old `...-main` folder (never delete without explicit confirmation).
+8. Glitches seen in v13.1, not fixed yet (list in `docs/GLITCHES.md`; add every new one found during any analysis).
+9. User actions: delete remote branch `ptbr-translation`; decide what to do with the old `...-main` folder (never delete without explicit confirmation).
 
 ## Working rules
 - Update only the project folder without `-main`; never touch the old one.

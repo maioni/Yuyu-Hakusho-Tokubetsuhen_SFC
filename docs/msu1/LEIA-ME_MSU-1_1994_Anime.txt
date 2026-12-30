@@ -1,0 +1,59 @@
+YU YU HAKUSHO TOKUBETSU-HEN (1994) (SFC) - MSU-1 ANIME
+Músicas do anime no lugar das do jogo
+=====================================================================
+
+1. O QUE É
+----------
+É o mesmo patch MSU-1 da v13.1 (o mesmo .sfc e o mesmo .msu, com as vozes
+melhoradas). Só as músicas mudam: os .pcm vêm da trilha sonora do anime.
+O áudio NÃO está incluído. Você gera os .pcm a partir dos seus CDs.
+
+
+2. AS MÚSICAS
+-------------
+  OST1 = Yu Yu Hakusho Original Soundtrack
+  OST2 = Yu Yu Hakusho Original Soundtrack Vol. 2 ~Makai no Tobira-hen~
+  SB   = Yu Yu Hakusho Smile Bomb (canções)
+  jogo = Tokubetsu-hen Game Music Ensemble (a música do próprio jogo)
+
+  .pcm  Onde toca               Música                      CD    Faixa  Desde   Tipo
+  --------------------------------------------------------------------------------------
+  -1    Abertura                The Smile Bomb              OST1  01     0:00    toca 1 vez
+  -2    Menus e seleção         I Can't Forgive You!        OST2  04     0:00    loop
+  -3    Floresta                Time Limit                  OST1  09     1:58    loop
+  -4    Domo das Trevas         A Time to Fight             OST1  03     2:05    loop
+  -5    Colina                  Yusuke Power Up!            OST2  03     0:30    loop
+  -6    Dimensão                Sensui's Territory          OST2  05     0:00    loop
+  -7    Subespaço (Itsuki)      Door of the Demon World     OST2  02     0:00    loop
+  -8    Apresentação de golpes  The Sun Will Shine Again    SB    05     0:13,5  toca 1 vez
+  -9    Fim da luta             Match End                   jogo  19     0:00    toca 1 vez
+  -10   Chave do Torneio        Monster Suite               OST1  10     2:00    loop
+  -11   Vitória no Torneio      The Smile Bomb (instr.)     OST2  01     0:00    loop
+  -12   Encerramento            Give Me an Unbalanced Kiss  OST2  12     0:00    toca 1 vez
+
+"Desde" é o ponto da faixa em que a música começa no jogo.
+
+
+3. COMO GERAR OS .PCM
+---------------------
+Precisa de Python 3 com numpy, do ffmpeg e das faixas em FLAC, WAV ou MP3, com
+o número da faixa no começo do nome (ex.: "09. Time Limit.flac").
+
+    python3 tools/msu1/anime94.py pasta_OST1 pasta_OST2 pasta_SB pasta_original saida
+
+pasta_original é o conjunto original (LEIA-ME_MSU-1_1994.txt): dele saem o volume
+de referência e a faixa 9. Os pontos foram marcados nessas edições dos CDs; em
+outra edição, confira os tempos.
+
+
+4. ARQUIVOS
+-----------
+Tudo na MESMA pasta e com o MESMO nome base:
+
+    YuYuHakusho1994_MSU1.sfc       ROM com o patch MSU-1
+    YuYuHakusho1994_MSU1.msu       vozes
+    YuYuHakusho1994_MSU1-1.pcm     faixa 1, e assim por diante até a -12
+
+Sem um .pcm, toca a música do SNES. Só com o .sfc e o .msu, sem nenhum .pcm, você
+tem as vozes melhoradas com a música do cartucho.
+Para misturar os conjuntos (original, remix e anime), troque os .pcm de mesmo número.

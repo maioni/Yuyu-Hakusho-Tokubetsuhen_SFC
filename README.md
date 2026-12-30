@@ -13,7 +13,7 @@ Fan translation (English and Brazilian Portuguese) of *Yū Yū Hakusho: Tokubets
 ### Patches
 - English: `enUS/patch/YuYuHakusho1994_enUS_v13.1.ips`
 - Brazilian Portuguese: `ptBR/patch/YuYuHakusho1994_ptBR_v13.1.ips`
-- MSU-1 (CD music, original or remix set, plus CD voices): `..._v13.1_MSU-1.ips`
+- MSU-1 (CD music: original, remix or anime set, plus CD voices): `..._v13.1_MSU-1.ips`
 
 The MSU-1 audio is **not** included; see `docs/msu1/` for the tables and how to make the `.pcm` files.
 
@@ -37,6 +37,7 @@ Older patches stay in the same folders. Per-version details: `docs/RELEASE_NOTES
 
 ### Highlights of the latest versions
 - **HD mode (optional):** smoothing filters for Snes9x and RetroArch on Windows, Linux and Mac, with a step-by-step guide in [`hd/`](hd/README.md).
+- **MSU-1 Anime set:** songs from the anime soundtrack for every scene, with the same v13.1 MSU-1 patch. Track list and the script that makes the `.pcm` files from your own CDs: [`README_MSU-1_1994_Anime.txt`](docs/msu1/README_MSU-1_1994_Anime.txt).
 - **v13.1 — sound test:** in the options, TRACK now goes from 00 to 11: 10 is the Tournament victory song and 11 the ending song, which the original left out. With the MSU-1 patch, VOICE plays the improved voices there too.
 - **v13.0 — play as unmasked Karasu:** on character select, press R twice on Karasu and he starts the fight already transformed, blond and without the mask, and stays that way to the end. The game had this form but only showed it mid-fight. It has an alternate color, its own portrait and its own VS picture, all made from the game's own art. Works for both players, in one-on-one, Team and Tournament.
 - **v13.0 — each player sees their own choice:** the portrait now shows the color and form chosen by whoever has the cursor on it, for every fighter.
@@ -82,7 +83,7 @@ Tradução de fãs (inglês e português do Brasil) de *Yū Yū Hakusho: Tokubet
 ### Patches
 - Inglês: `enUS/patch/YuYuHakusho1994_enUS_v13.1.ips`
 - Português do Brasil: `ptBR/patch/YuYuHakusho1994_ptBR_v13.1.ips`
-- MSU-1 (música do CD, original ou remix, mais vozes do CD): `..._v13.1_MSU-1.ips`
+- MSU-1 (música do CD: conjunto original, remix ou anime, mais vozes do CD): `..._v13.1_MSU-1.ips`
 
 O áudio do MSU-1 **não** está incluído; veja em `docs/msu1/` as tabelas e como gerar os `.pcm`.
 
@@ -106,6 +107,7 @@ Patches antigos ficam nas mesmas pastas. Detalhes por versão em `docs/RELEASE_N
 
 ### Destaques das últimas versões
 - **Modo HD (opcional):** filtros de suavização para Snes9x e RetroArch no Windows, Linux e Mac, com passo a passo em [`hd/`](hd/README.md).
+- **Conjunto MSU-1 Anime:** músicas da trilha do anime em todas as cenas, com o mesmo patch MSU-1 da v13.1. Lista das faixas e o script que gera os `.pcm` a partir dos seus CDs: [`LEIA-ME_MSU-1_1994_Anime.txt`](docs/msu1/LEIA-ME_MSU-1_1994_Anime.txt).
 - **v13.1 — teste de som:** nas opções, FAIXA agora vai de 00 a 11: 10 é a música de vitória no Torneio e 11 a do encerramento, que o original deixou de fora. Com o patch MSU-1, VOZ toca ali também as vozes melhoradas.
 - **v13.0 — jogue com o Karasu sem máscara:** na seleção, aperte R duas vezes no Karasu e ele começa a luta já transformado, loiro e sem a máscara, e fica assim até o fim. O jogo tinha essa forma, mas só a mostrava no meio da luta. Ela tem cor alternativa, retrato e imagem de VS próprios, tudo feito com a arte do jogo. Vale para os dois jogadores, no um contra um, em Equipe e no Torneio.
 - **v13.0 — cada jogador vê a própria escolha:** o retrato mostra a cor e a forma de quem está com o cursor em cima, para todos os lutadores.
