@@ -66,6 +66,7 @@ Dates are commit dates; the PT-BR work before 2026-11-05 happened outside git (t
 - v12.5 (2026-12-28): name boxes on 1P vs 2P (user's option B), R forward / L back, the 62 voices that are not on the CD (user's option A: no synthetic treble, it sounded metallic), PDF guide in `docs/guide/`.
 - v12.6 (2026-12-28): text fixes from `tools/ruby/textos126.py` (romaji of Bui's auras and of the Ruler Mine, EN Hmph, EN mine message without a name).
 - v12.7 (2026-12-28): `ajustes` in `tools/patch_motor.py` (mode 7 scenes keep their sprites, same fighter returning with new graphics stays hidden until they arrive, aura colour waits one frame after a fade) and `tools/ruby/textos127.py` (readings). Run both over the v12.6 ROMs, motor first.
+- v13.2 (2026-12-30): text fixes, `tools/textos_v132.py` runs on the finished v13.1 ROMs (standard and MSU-1).
 - v13.1 (2026-12-30): sound test. `tools/msu1/som94.py` runs on the finished v13.0 ROM (standard and MSU-1, code at `$EC:B200`, RAM `$7F:FE54`). The voice test now uses the fight voice queue (`$80:FC72`, stepped with `$80:FBD0` every frame), so it streams from the `.msu`; the track list has 12 entries (songs 8 and 10 of `$80:FB78` added). The ending uses one song only (track 12) from the cast list to the FIM screen, about 4 minutes. Tournament victory = track 11, attract move demo = track 8, tournament bracket = track 10 (6 to 8 s at a time), Itsuki ↑+Y = track 7.
 - v13.0 (2026-12-29): unmasked Karasu on character select. `tools/paletas/karasu94.py` runs on the finished v12.7 ROM (rebuilds the palette code at `$EE:8000`, new code at `$EE:9100`, data at `$EE:A000`, VS entry at `$89:F930`) and fixes the checksum. The form is state `$28` in `$0E1A`; `$0E18` = `$28` picks the unmasked art, set only at fight start (`$80:A068`) because the VS screen has no picture for it. `$82:E715` (end of the timed transformation) is skipped when the form was picked on select. Portrait tiles go through the game's own VRAM queue (`$0C80`) so they change in the same frame as the colors.
 - Widescreen: tested and dropped by the user (2026-12-28).
@@ -79,7 +80,7 @@ Dates are commit dates; the PT-BR work before 2026-11-05 happened outside git (t
 5. Visual check in game of the 26 romaji lines changed (Rose Whip, Yo-Yo, bombs, Bui, Kamiya, Hagiri, Sensui).
 6. Black screen after the Sensui demo / ending FIM screen (to investigate).
 7. Yellow orb letter never confirmed in game (MP kept as in stoneboat's version).
-8. Glitches seen in v13.1, not fixed yet (list in `docs/GLITCHES.md`; add every new one found during any analysis).
+8. Open glitches (list in `docs/GLITCHES.md`; add every new one found during any analysis).
 9. User actions: delete remote branch `ptbr-translation`; decide what to do with the old `...-main` folder (never delete without explicit confirmation).
 
 ## Working rules

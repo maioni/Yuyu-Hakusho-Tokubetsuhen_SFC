@@ -7,6 +7,17 @@ Tag sugerida: `ptBR-vX.Y` / `enUS-vX.Y`; anexe o `.ips` correspondente (`ptBR/pa
 
 ## PT-BR
 
+### ptBR-v13.2 / enUS-v13.2
+- Resultado do Torneio: "Nível B" sai inteiro em verde e os pontos ficam alinhados. Em inglês, a letra do Rank não fica mais escondida atrás dos números. / Tournament result: the Rank letter is no longer hidden behind the points; in Portuguese, the level is fully green and the points are aligned.
+- Anúncio do vencedor em português: Yūsuke, Tōya e Yōko com o mácron. / Portuguese winner announcement: Yūsuke, Tōya and Yōko now have the macron.
+- Apresentação de golpes: "Esquiva", "Equilíbrio" e "Power" sem letras grudadas nem vãos; "Yōko" em vez de "Youko"; palavras coladas separadas; em inglês, nomes na ordem ocidental. / Move demo: header spacing fixed ("Power"), names in Western order; in Portuguese, "Yōko" instead of "Youko" and glued words separated.
+- Ainda aberto: em inglês, "If you" e "of your" quase colados no resultado do Torneio. Lista em `docs/GLITCHES.md`. / Still open: "If you" and "of your" are almost glued on the English Tournament result. List in `docs/GLITCHES.md`.
+- Lentidão no Purgatório do Hiei: vem do jogo original e não mudou. / Slowdown in Hiei's Purgatory: it comes from the original game and is unchanged.
+- Os arquivos do MSU-1 (`.msu`, `.pcm`) são os mesmos da v12.5. / The MSU-1 files are the same as in v12.5.
+- Testado só no Snes9x: Torneio até o resultado e anúncio do vencedor, nos dois idiomas. / Tested in Snes9x only: Tournament up to the result and the winner announcement, both languages.
+- Guia em PDF: nota D explicada. / PDF guide: D rating explained.
+- Ferramenta / tool: `tools/textos_v132.py`.
+
 ### ptBR-v13.1 / enUS-v13.1
 - Teste de som (OPÇÕES > SOM): com o patch MSU-1, VOZ toca as vozes melhoradas do `.msu`, como na luta. Antes tocava as do cartucho. / Sound test (OPTIONS > SOUND): with the MSU-1 patch, VOICE plays the improved voices from the `.msu` file, as in fights. It used to play the cartridge ones.
 - FAIXA vai de 00 a 11: 10 = vitória no Torneio, 11 = encerramento. O jogo original só listava 00 a 09. Vale também para o patch normal. / TRACK goes from 00 to 11: 10 = Tournament victory, 11 = ending. The original game only listed 00 to 09. Also in the standard patch.
