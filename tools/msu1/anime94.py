@@ -21,16 +21,16 @@ def volta(f, t, saida, ref):
     g = min(np.sqrt((r ** 2).mean()) / np.sqrt((b ** 2).mean()), 32000 / np.abs(b).max())
     with open(saida, 'wb') as h: h.write(b'MSU1' + struct.pack('<I', 0) + np.rint(b * g).astype(np.int16).tobytes())
 
-def main():
-    if len(sys.argv) < 6: sys.exit(__doc__)
+def main(F=F, jogo=1994, copia=(9,)):
+    if len(sys.argv) < 6: sys.exit(sys.modules['__main__'].__doc__)
     cds, orig, out = sys.argv[1:4], sys.argv[4], sys.argv[5]; os.makedirs(out, exist_ok=True)
-    nome = lambda d, n: os.path.join(d, f'YuYuHakusho1994_MSU1-{n}.pcm')
-    for n in [int(x) for x in sys.argv[6:]] or range(1, 13):
-        if n == 9: shutil.copy(nome(orig, 9), nome(out, 9)); continue
+    nome = lambda d, n: os.path.join(d, f'YuYuHakusho{jogo}_MSU1-{n}.pcm')
+    for n in [int(x) for x in sys.argv[6:]] or sorted([*F, *copia]):
+        if n in copia: shutil.copy(nome(orig, n), nome(out, n)); continue
         cd, k, t, modo, *dur = F[n]; fs = sorted(glob.glob(os.path.join(glob.escape(cds[cd - 1]), k + '[-. ]*')))
         if not fs: sys.exit(f'Falta a faixa {k} em {cds[cd - 1]}')
-        if modo == 'volta': volta(fs[0], t, nome(out, n), nome(orig, n)); print(n, os.path.basename(fs[0])); continue
-        w = os.path.join(out, 'tmp.wav')
+        if modo == 'volta': volta(fs[0], t, nome(out, n), nome(orig, n)); print(n, os.path.basename(fs[0]), flush=True); continue
+        w = os.path.join(out, f'tmp{n}.wav')
         subprocess.run(['ffmpeg', '-v', 'error', '-y', '-ss', str(t), *(['-t', str(dur[0])] if dur else []), '-i', fs[0], '-ac', '2', '-ar', str(SR), '-c:a', 'pcm_s16le', w], check=True)
         subprocess.run([sys.executable, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'mkremix.py'), w, nome(out, n), nome(orig, n), *(['once'] if modo == 'once' else [])], check=True); os.remove(w)
 
