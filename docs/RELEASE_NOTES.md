@@ -15,7 +15,7 @@ Tag sugerida: `ptBR-vX.Y` / `enUS-vX.Y`; anexe o `.ips` correspondente (`ptBR/pa
 - Lentidão no Purgatório do Hiei: vem do jogo original e não mudou. / Slowdown in Hiei's Purgatory: it comes from the original game and is unchanged.
 - Os arquivos do MSU-1 (`.msu`, `.pcm`) são os mesmos da v12.5. / The MSU-1 files are the same as in v12.5.
 - Testado só no Snes9x: Torneio até o resultado e anúncio do vencedor, nos dois idiomas. / Tested in Snes9x only: Tournament up to the result and the winner announcement, both languages.
-- Guia em PDF: nota D explicada. / PDF guide: D rating explained.
+- Guia em PDF: duas páginas novas sobre os orbs (fotos, como ganhar e que botão usar, nos dois jogos), ficha de golpes do Karasu sem máscara e nota D explicada. / PDF guide: two new pages on the orbs (pictures, how to get them and which button to press, both games), a move card for unmasked Karasu, and the D rating explained.
 - Ferramenta / tool: `tools/textos_v132.py`.
 
 ### ptBR-v13.1 / enUS-v13.1

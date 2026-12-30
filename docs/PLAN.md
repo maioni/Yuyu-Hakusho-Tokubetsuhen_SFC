@@ -79,7 +79,7 @@ Dates are commit dates; the PT-BR work before 2026-11-05 happened outside git (t
 4. "Mine of the Ruler" / "Mina do Dominador" ruby overlap.
 5. Visual check in game of the 26 romaji lines changed (Rose Whip, Yo-Yo, bombs, Bui, Kamiya, Hagiri, Sensui).
 6. Black screen after the Sensui demo / ending FIM screen (to investigate).
-7. Yellow orb letter never confirmed in game (MP kept as in stoneboat's version).
+7. Done (2026-12-30): orbs confirmed in game. They show up in the middle sphere, go to whoever lands the next hit, and are used with Y or A with no direction held. Round / square: HP +23% / +29% of full life, BP part / all of the stance, MP about +6 / +9.
 8. Open glitches (list in `docs/GLITCHES.md`; add every new one found during any analysis).
 9. User actions: delete remote branch `ptbr-translation`; decide what to do with the old `...-main` folder (never delete without explicit confirmation).
 
