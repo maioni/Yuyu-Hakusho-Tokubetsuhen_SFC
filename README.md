@@ -8,12 +8,12 @@
 
 Fan translation (English and Brazilian Portuguese) of *Yū Yū Hakusho: Tokubetsu-hen* (Super Famicom, 1994), built on stoneboat65816's Vietnamese project. Sister project of [Yuyu-Hakusho-1993_SFC](https://github.com/maioni/Yuyu-Hakusho-1993_SFC).
 
-**Current version: ptBR v13.2 / enUS v13.2.** This repository does **not** contain the ROM. You need your own Japanese ROM (2 MB, headerless).
+**Current version: ptBR v14.0 / enUS v14.0.** This repository does **not** contain the ROM. You need your own Japanese ROM (2 MB, headerless).
 
 ### Patches
-- English: `enUS/patch/YuYuHakusho1994_enUS_v13.2.ips`
-- Brazilian Portuguese: `ptBR/patch/YuYuHakusho1994_ptBR_v13.2.ips`
-- MSU-1 (CD music: original, remix or anime set, plus CD voices): `..._v13.2_MSU-1.ips`
+- English: `enUS/patch/YuYuHakusho1994_enUS_v14.0.ips`
+- Brazilian Portuguese: `ptBR/patch/YuYuHakusho1994_ptBR_v14.0.ips`
+- MSU-1 (CD music: original, remix or anime set, plus CD voices): `..._v14.0_MSU-1.ips`
 
 The MSU-1 audio is **not** included; see `docs/msu1/` for the tables and how to make the `.pcm` files.
 
@@ -23,21 +23,24 @@ Older patches stay in the same folders. Per-version details: `docs/RELEASE_NOTES
 1. Use your own Japanese ROM: 2 MB (2,097,152 bytes), no header, MD5 `4442fa1537a32909dd1c6d914a12c246`. If the file has 2,097,664 bytes, remove the 512-byte header first.
 2. Open Floating IPS or Lunar IPS, choose **one** `.ips` and then the ROM. Always patch the clean Japanese ROM, never an already translated one.
 3. **Do not expand the ROM yourself.** The patch already carries the expansion: it takes the 2 MB ROM to 4 MB on its own. If you did expand it to 4 MB before, the patch still works.
-4. Check the result: 4,194,304 bytes and one of these MD5 (v13.2):
+4. Check the result: 4,194,304 bytes and one of these MD5 (v14.0):
 
 | Patch | MD5 of the patched ROM |
 |---|---|
-| PT-BR | `3098a93f7b16ba884a467f5fa0dbf103` |
-| PT-BR MSU-1 | `fd55d4c7da4293d1086dc44f60a2fc9f` |
-| EN-US | `da7946f3dcfaee86c88b9035772722be` |
-| EN-US MSU-1 | `9a6feda76229496b536eb3fefe3d6007` |
+| PT-BR | `e352544b6809447404ef138e55c3f974` |
+| PT-BR MSU-1 | `9ba1c873647f7c5c0b2cccfa71d900f1` |
+| EN-US | `2ef8819842c31c859bff3e295faf8558` |
+| EN-US MSU-1 | `caa42aebd9e669b059b8b8ba08372902` |
 
 - **Still 2 MB, black screen or freeze?** The program did not expand the file. Patch again with Floating IPS or Lunar IPS.
 - **Emulator that patches by itself (`.ips` next to the ROM)?** If it fails, make the patched file first and open that one.
 
 ### Highlights of the latest versions
+- **v14.0 — energy balls:** Yusuke's, Genkai's and Sensui's Rei Gan and Bui's ↓+Y now stay on screen for the whole flight. In the Japanese game the ball left early and the scene stayed empty.
+- **v14.0 — faster scenes:** 46% fewer lost frames than the Japanese game across all moves; the charging scene of Hiei's Purgatory runs at full speed.
+- **v14.0 — text:** credits in Western name order, move names centered, and readings above the lines recalculated for every fighter name.
 - **HD mode (optional):** smoothing filters for Snes9x and RetroArch on Windows, Linux and Mac, with a step-by-step guide in [`hd/`](hd/README.md).
-- **MSU-1 Anime set:** songs from the anime soundtrack for every scene, with the same v13.2 MSU-1 patch. Track list and the script that makes the `.pcm` files from your own CDs: [`README_MSU-1_1994_Anime.txt`](docs/msu1/README_MSU-1_1994_Anime.txt).
+- **MSU-1 Anime set:** songs from the anime soundtrack for every scene, with the same v14.0 MSU-1 patch. Track list and the script that makes the `.pcm` files from your own CDs: [`README_MSU-1_1994_Anime.txt`](docs/msu1/README_MSU-1_1994_Anime.txt).
 - **v13.2 — text fixes:** the Rank letter on the Tournament result is no longer hidden behind the points, names in the move demo follow Western order, and spacing and macron errors were fixed.
 - **v13.1 — sound test:** in the options, TRACK now goes from 00 to 11: 10 is the Tournament victory song and 11 the ending song, which the original left out. With the MSU-1 patch, VOICE plays the improved voices there too.
 - **v13.0 — play as unmasked Karasu:** on character select, press R twice on Karasu and he starts the fight already transformed, blond and without the mask, and stays that way to the end. The game had this form but only showed it mid-fight. It has an alternate color, its own portrait and its own VS picture, all made from the game's own art. Works for both players, in one-on-one, Team and Tournament.
@@ -79,12 +82,12 @@ Move list, secret forms, passwords and a feature guide for the 1993 and 1994 gam
 
 Tradução de fãs (inglês e português do Brasil) de *Yū Yū Hakusho: Tokubetsu-hen* (Super Famicom, 1994), baseada no projeto vietnamita de stoneboat65816. Projeto irmão do [Yuyu-Hakusho-1993_SFC](https://github.com/maioni/Yuyu-Hakusho-1993_SFC).
 
-**Versão atual: ptBR v13.2 / enUS v13.2.** O repositório **não** contém a ROM. Use a sua ROM japonesa (2 MB, sem header).
+**Versão atual: ptBR v14.0 / enUS v14.0.** O repositório **não** contém a ROM. Use a sua ROM japonesa (2 MB, sem header).
 
 ### Patches
-- Inglês: `enUS/patch/YuYuHakusho1994_enUS_v13.2.ips`
-- Português do Brasil: `ptBR/patch/YuYuHakusho1994_ptBR_v13.2.ips`
-- MSU-1 (música do CD: conjunto original, remix ou anime, mais vozes do CD): `..._v13.2_MSU-1.ips`
+- Inglês: `enUS/patch/YuYuHakusho1994_enUS_v14.0.ips`
+- Português do Brasil: `ptBR/patch/YuYuHakusho1994_ptBR_v14.0.ips`
+- MSU-1 (música do CD: conjunto original, remix ou anime, mais vozes do CD): `..._v14.0_MSU-1.ips`
 
 O áudio do MSU-1 **não** está incluído; veja em `docs/msu1/` as tabelas e como gerar os `.pcm`.
 
@@ -94,21 +97,24 @@ Patches antigos ficam nas mesmas pastas. Detalhes por versão em `docs/RELEASE_N
 1. Use a sua ROM japonesa: 2 MB (2.097.152 bytes), sem cabeçalho, MD5 `4442fa1537a32909dd1c6d914a12c246`. Se o arquivo tiver 2.097.664 bytes, retire antes o cabeçalho de 512 bytes.
 2. Abra o Floating IPS ou o Lunar IPS, escolha **um** `.ips` e depois a ROM. Aplique sempre na ROM japonesa limpa, nunca em uma já traduzida.
 3. **Não expanda a ROM por conta própria.** O patch já traz a expansão: leva a ROM de 2 MB para 4 MB sozinho. Se você já a expandiu para 4 MB, o patch também funciona.
-4. Confira o resultado: 4.194.304 bytes e um destes MD5 (v13.2):
+4. Confira o resultado: 4.194.304 bytes e um destes MD5 (v14.0):
 
 | Patch | MD5 da ROM com o patch |
 |---|---|
-| PT-BR | `3098a93f7b16ba884a467f5fa0dbf103` |
-| PT-BR MSU-1 | `fd55d4c7da4293d1086dc44f60a2fc9f` |
-| EN-US | `da7946f3dcfaee86c88b9035772722be` |
-| EN-US MSU-1 | `9a6feda76229496b536eb3fefe3d6007` |
+| PT-BR | `e352544b6809447404ef138e55c3f974` |
+| PT-BR MSU-1 | `9ba1c873647f7c5c0b2cccfa71d900f1` |
+| EN-US | `2ef8819842c31c859bff3e295faf8558` |
+| EN-US MSU-1 | `caa42aebd9e669b059b8b8ba08372902` |
 
 - **Continua com 2 MB, tela preta ou trava?** O programa não expandiu o arquivo. Aplique de novo com o Floating IPS ou o Lunar IPS.
 - **Emulador que aplica sozinho (`.ips` ao lado da ROM)?** Se falhar, gere antes o arquivo já com o patch e abra esse.
 
 ### Destaques das últimas versões
+- **v14.0 — bolas de energia:** o Rei Gan do Yusuke, da Genkai e do Sensui e o ↓+Y do Bui ficam na tela o voo todo. No jogo japonês a bola saía cedo e a cena ficava vazia.
+- **v14.0 — cenas mais rápidas:** 46% menos quadros perdidos que o jogo japonês no total dos golpes; a carga do Purgatório do Hiei roda na velocidade cheia.
+- **v14.0 — textos:** créditos em inglês na ordem ocidental, nomes de golpe centralizados e leituras em cima das falas recalculadas para todos os nomes.
 - **Modo HD (opcional):** filtros de suavização para Snes9x e RetroArch no Windows, Linux e Mac, com passo a passo em [`hd/`](hd/README.md).
-- **Conjunto MSU-1 Anime:** músicas da trilha do anime em todas as cenas, com o mesmo patch MSU-1 da v13.2. Lista das faixas e o script que gera os `.pcm` a partir dos seus CDs: [`LEIA-ME_MSU-1_1994_Anime.txt`](docs/msu1/LEIA-ME_MSU-1_1994_Anime.txt).
+- **Conjunto MSU-1 Anime:** músicas da trilha do anime em todas as cenas, com o mesmo patch MSU-1 da v14.0. Lista das faixas e o script que gera os `.pcm` a partir dos seus CDs: [`LEIA-ME_MSU-1_1994_Anime.txt`](docs/msu1/LEIA-ME_MSU-1_1994_Anime.txt).
 - **v13.2 — correções de texto:** resultado do Torneio, anúncio do vencedor (Yūsuke, Tōya, Yōko) e apresentação de golpes, sem letras grudadas nem cores erradas.
 - **v13.1 — teste de som:** nas opções, FAIXA agora vai de 00 a 11: 10 é a música de vitória no Torneio e 11 a do encerramento, que o original deixou de fora. Com o patch MSU-1, VOZ toca ali também as vozes melhoradas.
 - **v13.0 — jogue com o Karasu sem máscara:** na seleção, aperte R duas vezes no Karasu e ele começa a luta já transformado, loiro e sem a máscara, e fica assim até o fim. O jogo tinha essa forma, mas só a mostrava no meio da luta. Ela tem cor alternativa, retrato e imagem de VS próprios, tudo feito com a arte do jogo. Vale para os dois jogadores, no um contra um, em Equipe e no Torneio.

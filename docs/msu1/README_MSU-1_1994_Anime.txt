@@ -4,7 +4,7 @@ Songs from the anime in place of the game music
 
 1. WHAT IT IS
 -------------
-The same v13.2 MSU-1 patch (same .sfc and same .msu, with the improved voices).
+The same v14.0 MSU-1 patch (same .sfc and same .msu, with the improved voices).
 Only the music changes: the .pcm files come from the anime soundtrack.
 The audio is NOT included. You make the .pcm files from your own CDs.
 

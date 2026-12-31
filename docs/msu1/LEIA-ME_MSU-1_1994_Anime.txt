@@ -4,7 +4,7 @@ Músicas do anime no lugar das do jogo
 
 1. O QUE É
 ----------
-É o mesmo patch MSU-1 da v13.2 (o mesmo .sfc e o mesmo .msu, com as vozes
+É o mesmo patch MSU-1 da v14.0 (o mesmo .sfc e o mesmo .msu, com as vozes
 melhoradas). Só as músicas mudam: os .pcm vêm da trilha sonora do anime.
 O áudio NÃO está incluído. Você gera os .pcm a partir dos seus CDs.
 

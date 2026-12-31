@@ -7,16 +7,12 @@ Tag sugerida: `ptBR-vX.Y` / `enUS-vX.Y`; anexe o `.ips` correspondente (`ptBR/pa
 
 ## PT-BR
 
-### ptBR-v13.4 / enUS-v13.4 (teste, não publicada / test, not released)
+### ptBR-v14.0 / enUS-v14.0
 - Rei Gan do Yusuke, da Genkai e do Sensui (↓+X) e golpe do Bui (↓+Y): a bola fica visível o voo todo. No jogo japonês ela saía cedo e a cena ficava vazia. / Yusuke's, Genkai's and Sensui's Rei Gan (↓+X) and Bui's ↓+Y: the ball stays visible for the whole flight. In the Japanese game it left early and the scene stayed empty.
 - A lâmina de vento do Jin (↓+X) atravessa a cena toda. / Jin's wind blade (↓+X) crosses the whole scene.
 - Purgatório das Chamas do Hiei (↓+Y): a carga da chama roda na velocidade cheia; antes caía pela metade. / Hiei's flame Purgatory (↓+Y): the charging scene runs at full speed; it used to run at half.
-- Cenas mais rápidas: no total dos golpes, 49% menos quadros perdidos que na v13.3 e 46% menos que no jogo japonês. / Faster scenes: across all moves, 49% fewer lost frames than v13.3 and 46% fewer than the Japanese game.
+- Cenas mais rápidas: no total dos golpes, 49% menos quadros perdidos que na v13.2 e 46% menos que no jogo japonês. / Faster scenes: across all moves, 49% fewer lost frames than v13.2 and 46% fewer than the Japanese game.
 - O jogo não para mais à espera do chip de som quando uma voz começa. / The game no longer waits for the sound chip when a voice starts.
-- Os arquivos do MSU-1 são os mesmos da v12.5. Testado só no Snes9x. / The MSU-1 files are the same as in v12.5. Tested in Snes9x only.
-- Ferramentas / tools: `tools/patch_voo.py`, `tools/patch_veloz.py`, `tools/patch_mascara.py`.
-
-### ptBR-v13.3 / enUS-v13.3 (teste, não publicada / test, not released)
 - Créditos da abertura e do final em inglês com os nomes na ordem ocidental, como no resto do jogo. / English opening and ending credits now use Western name order, like the rest of the game.
 - Em português, "Yōko" em vez de "Youko" na abertura; "Ryūtoku" com mácron nos dois idiomas. / Portuguese opening: "Yōko" instead of "Youko"; "Ryūtoku" with the macron in both languages.
 - Em inglês, "If you" e "of your" separados no resultado do Torneio. / English Tournament result: "If you" and "of your" are properly spaced.
@@ -26,7 +22,8 @@ Tag sugerida: `ptBR-vX.Y` / `enUS-vX.Y`; anexe o `.ips` correspondente (`ptBR/pa
 - "Karasu 「" com espaço na Bomba de Luz; endereço do YouTube na introdução sem vãos. / Space before the Flash Bomb line; no gaps in the YouTube address in the intro.
 - Soma de verificação da ROM corrigida (estava errada na v13.2, sem efeito no jogo). / ROM checksum fixed (wrong in v13.2, no effect on the game).
 - Os arquivos do MSU-1 são os mesmos da v12.5. Testado só no Snes9x. / The MSU-1 files are the same as in v12.5. Tested in Snes9x only.
-- Ferramentas / tools: `tools/textos_v133.py`, `tools/title_v133.py`, `tools/abertura_v133.py`, `tools/ponto_v133.py`, `tools/ruby/nomes_v133.py`, `tools/ruby/centro_v133.py`, `tools/checksum.py`.
+- Guia em PDF: todas as telas mudadas, japonês e tradução lado a lado; diferença entre os orbs redondos e quadrados. / PDF guide: every changed screen, Japanese and translated, side by side; how to tell round and square orbs apart.
+- Ferramentas / tools: `tools/patch_voo.py`, `tools/patch_veloz.py`, `tools/patch_mascara.py`, `tools/textos_v133.py`, `tools/title_v133.py`, `tools/abertura_v133.py`, `tools/ponto_v133.py`, `tools/ruby/nomes_v133.py`, `tools/ruby/centro_v133.py`, `tools/checksum.py`.
 
 ### ptBR-v13.2 / enUS-v13.2
 - Resultado do Torneio: "Nível B" sai inteiro em verde e os pontos ficam alinhados. Em inglês, a letra do Rank não fica mais escondida atrás dos números. / Tournament result: the Rank letter is no longer hidden behind the points; in Portuguese, the level is fully green and the points are aligned.
