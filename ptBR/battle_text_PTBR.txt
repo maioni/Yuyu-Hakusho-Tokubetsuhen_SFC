@@ -47,13 +47,13 @@ Narrador 『Opa! <name>cambaleou!!』<end>
 
 #WRITE(Ptr, $1D550)
 //『<$24><$20>衝<$12><$20>撃<$3B><$20>波がかすめた!!』<end>
-『<name>foi ro<$91><$20>çado<$40><$20> pela o<$03><$20>nda!』<end>
+『<name>foi ro<$91><$20>çado<$40><$20> pela <$03><$20>onda!』<end>
 
 //POINTER #7 @ $1D552 - STRING #7 @ $1D842
 
 #WRITE(Ptr, $1D552)
 //『<$24><$20>衝<$12><$20>撃<$3B><$20>波にのみこまれたぁ－－－!!』<end>
-『<name>f<$91><$20>oi en<$40><$20>golido<$03><$20> pela onda!』<end>
+『<name>foi<$91><$20> eng<$40><$20>olido <$03><$20>pela onda!』<end>
 
 //POINTER #8 @ $1D554 - STRING #8 @ $1D86E
 
@@ -83,13 +83,13 @@ Narrador 『<name>partiu pro soco!!』<end>
 
 #WRITE(Ptr, $1D55C)
 //『<$37><$20>闘<$20><$20>志を<$C6><$20>燃やした!!』<end>
-『<name>acendeu<$11><$20> o <$78><$20>espíri<$79><$20>to de luta!!』<end>
+『<name>acendeu o <$11><$20>esp<$78><$20>írito<$79><$20> de luta!!』<end>
 
 //POINTER #13 @ $1D55E - STRING #13 @ $1D918
 
 #WRITE(Ptr, $1D55E)
 //『<$53><$20>霊<$98>魔<$10>を<$C3><$20>高めた!!』<end>
-『<name>ganhou p<$00><$20>oder<$8D><$20> espi<$7B><$20>ritu<$A3><$20>al!』<end>
+『<name>ganhou pod<$00><$20>er e<$8D><$20>spir<$7B><$20>itua<$A3><$20>l!』<end>
 
 //POINTER #14 @ $1D560 - STRING #14 @ $1D934
 
@@ -113,7 +113,7 @@ Narrador <$0C><$20>『Fi<$40><$20>cou mais fácil esquivar!』<end>
 
 #WRITE(Ptr, $1D566)
 //『<$94><$20>防<$95><$20>御<$98>力<$10>が ア~ップ!』<end>
-『<name>a<$8B><$20>ume<$8C><$20>ntou<$8D><$20> a de<$7B><$20>fesa!!』<end>
+『<name>aumen<$8B><$20>tou<$8C><$20> a de<$8D><$20>fesa<$7B><$20>!!』<end>
 
 //POINTER #18 @ $1D568 - STRING #18 @ $1D9C2
 
@@ -137,13 +137,13 @@ Narrador <$0C><$20>『Fi<$40><$20>cou mais fácil esquivar!』<end>
 
 #WRITE(Ptr, $1D56E)
 //『<$4C><$20>命<$9A><$20>中<$9B><$20>率が ダウ～ン!!』<end>
-Narrador 『<name>pe<$4E><$20>rdeu <$4F><$20>precis<$82><$20>ão!』<end>
+Narrador 『<name>per<$4E><$20>deu pre<$4F><$20>cisão!<$82><$20>』<end>
 
 //POINTER #22 @ $1D570 - STRING #22 @ $1DA44
 
 #WRITE(Ptr, $1D570)
 //『<$C5><$20>全<$26><$20>身から<$B7>力<$10>がぬけていく!!』<end>
-『<name>sente<$98><$20> as f<$99><$20>orças s<$9A><$20>umir<$9B><$20>em!』<end>
+『<name>s<$98><$20>ente<$99><$20> as forç<$9A><$20>as s<$9B><$20>umirem!』<end>
 
 //POINTER #23 @ $1D572 - STRING #23 @ $1DA6A
 
@@ -173,13 +173,13 @@ Narrador 『<name>pe<$4E><$20>rdeu <$4F><$20>precis<$82><$20>ão!』<end>
 
 #WRITE(Ptr, $1D57A)
 //『<$4D><$20>妖<$98>魔<$10>を<$C3><$20>高めた!!』<end>
-『<name>ganhou<$93><$20> po<$8D><$20>der <$7B><$20>demo<$A3><$20>níaco!』<end>
+『<name>ganhou <$93><$20>pod<$8D><$20>er d<$7B><$20>emon<$A3><$20>íaco!』<end>
 
 //POINTER #28 @ $1D57C - STRING #28 @ $1DB12
 
 #WRITE(Ptr, $1D57C)
 //『<$2F><$20>体<$98>魔<$10>が<$CC><$20>大きく<$09><$20>回<$99><$20>復したぁ－－!!』<end>
-『<name>r<$86><$20>ecup<$8D><$20>erou<$7B><$20> mui<$A1><$20>ta vi<$A2><$20>da!!』<end>
+『<name>rec<$86><$20>uper<$8D><$20>ou m<$7B><$20>uita v<$A1><$20>ida!!<$A2><$20>』<end>
 
 //POINTER #29 @ $1D57E - STRING #29 @ $1DB40
 
@@ -215,7 +215,7 @@ Narrador 『<$A4><$20>Os do<$A5><$20>is golpes se anularam!!』<end>
 
 #WRITE(Ptr, $1D588)
 //『<$53><$20>霊<$0C><$20>気が みなぎった~ッ!!!』<end>
-『<name>e<$00><$20>mana<$94><$20> energia espiritual!』<end>
+『<name>emana e<$00><$20>nerg<$94><$20>ia espiritual!』<end>
 
 //POINTER #35 @ $1D58A - STRING #35 @ $1DBFC
 
@@ -227,7 +227,7 @@ Narrador 『<$A4><$20>Os do<$A5><$20>is golpes se anularam!!』<end>
 
 #WRITE(Ptr, $1D58C)
 //『あいての<$53><$20>霊<$0C><$20>気を<$0D><$20>吸<$23><$20>収した~っ!!』<end>
-『<name>a<$00><$20>bsor<$94><$20>veu <$95><$20>a ene<$96><$20>rgia dele!』<end>
+『<name>abso<$00><$20>rveu<$94><$20> a en<$95><$20>ergi<$96><$20>a dele!』<end>
 
 //POINTER #37 @ $1D58E - STRING #37 @ $1DC5A
 
@@ -407,7 +407,7 @@ Kurama 「<$14><$20>Dan<$15><$20>ça d<$16><$20>as <$17><$20>Flor<$18><$20>es ao
 
 #WRITE(Ptr, $1D5C8)
 //『<$4A><$20>魔<$09><$20>界のオジギソウを<$24><$20>召<$A1><$20>喚した!!』<end>
-『<name>i<$2A><$20>nvo<$A1><$20>cou a <$83><$20>mimo<$84><$20>sa do Makai!!』<end>
+『<name>invo<$2A><$20>cou<$A1><$20> a mim<$83><$20>osa <$84><$20>do Makai!!』<end>
 
 //POINTER #67 @ $1D5CA - STRING #67 @ $1E02E
 
@@ -977,7 +977,7 @@ Karasu 「<$EB><$20>Granad<$EC><$20>a de Mão」<end>
 
 #WRITE(Ptr, $1D686)
 //<$D7><$10><$D7><$10><$D7><$10><$D7><$10><$D7><$10> <$83><$20>閃<$84><$20>光<$85><$20>弾<end>
-Karasu「<$F4><$20>Bomba<$F5><$20> de Lu<$F6><$20>z」<end>
+Karasu 「<$F4><$20>Bomba<$F5><$20> de Lu<$F6><$20>z」<end>
 
 //POINTER #162 @ $1D688 - STRING #162 @ $1EB80
 

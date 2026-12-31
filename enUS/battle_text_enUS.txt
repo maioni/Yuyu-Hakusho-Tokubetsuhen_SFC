@@ -53,7 +53,7 @@ Narrator 『Whoa! <name>staggered!!』<end>
 
 #WRITE(Ptr, $1D552)
 //『<$24><$20>衝<$12><$20>撃<$3B><$20>波にのみこまれたぁ－－－!!』<end>
-『<name>was engul<$91><$20>fed b<$40><$20>y the <$03><$20>wave!』 <end>
+『<name>was engu<$91><$20>lfed <$40><$20>by the<$03><$20> wave!』 <end>
 
 //POINTER #8 @ $1D554 - STRING #8 @ $1D86E
 
@@ -83,13 +83,13 @@ Narrator 『<name>went for a punch!!』<end>
 
 #WRITE(Ptr, $1D55C)
 //『<$37><$20>闘<$20><$20>志を<$C6><$20>燃やした!!』<end>
-『<name>fired <$11><$20>up <$78><$20>fighti<$79><$20>ng spirit!!』<end>
+『<name>fire<$11><$20>d u<$78><$20>p figh<$79><$20>ting spirit!!』<end>
 
 //POINTER #13 @ $1D55E - STRING #13 @ $1D918
 
 #WRITE(Ptr, $1D55E)
 //『<$53><$20>霊<$98>魔<$10>を<$C3><$20>高めた!!』<end>
-『<name>raise<$00><$20>d spi<$8D><$20>rit <$7B><$20>powe<$A3><$20>r!』<end>
+『<name>rai<$00><$20>sed <$8D><$20>spir<$7B><$20>it po<$A3><$20>wer!』<end>
 
 //POINTER #14 @ $1D560 - STRING #14 @ $1D934
 
@@ -113,7 +113,7 @@ Narrator <$0C><$20>『Do<$40><$20>dging got easier!』<end>
 
 #WRITE(Ptr, $1D566)
 //『<$94><$20>防<$95><$20>御<$98>力<$10>が ア~ップ!』<end>
-『<name>r<$8B><$20>ais<$8C><$20>ed de<$8D><$20>fens<$7B><$20>e!!』<end>
+『<name>rais<$8B><$20>ed <$8C><$20>defe<$8D><$20>nse!!<$7B><$20>』<end>
 
 //POINTER #18 @ $1D568 - STRING #18 @ $1D9C2
 
@@ -137,7 +137,7 @@ Narrator <$0C><$20>『Do<$40><$20>dging got easier!』<end>
 
 #WRITE(Ptr, $1D56E)
 //『<$4C><$20>命<$9A><$20>中<$9B><$20>率が ダウ～ン!!』<end>
-Narrator 『<name>lo<$4E><$20>st acc<$4F><$20>uracy<$82><$20>!』<end>
+Narrator 『<name>l<$4E><$20>ost acc<$4F><$20>uracy!<$82><$20>』<end>
 
 //POINTER #22 @ $1D570 - STRING #22 @ $1DA44
 
@@ -173,13 +173,13 @@ Narrator 『<name>lo<$4E><$20>st acc<$4F><$20>uracy<$82><$20>!』<end>
 
 #WRITE(Ptr, $1D57A)
 //『<$4D><$20>妖<$98>魔<$10>を<$C3><$20>高めた!!』<end>
-『<name>raised<$93><$20> de<$8D><$20>mon <$7B><$20>powe<$A3><$20>r!』<end>
+『<name>raised <$93><$20>dem<$8D><$20>on p<$7B><$20>ower<$A3><$20>!』<end>
 
 //POINTER #28 @ $1D57C - STRING #28 @ $1DB12
 
 #WRITE(Ptr, $1D57C)
 //『<$2F><$20>体<$98>魔<$10>が<$CC><$20>大きく<$09><$20>回<$99><$20>復したぁ－－!!』<end>
-『<name>r<$86><$20>ecov<$8D><$20>ered<$7B><$20> a lot<$A1><$20> of v<$A2><$20>itality!!』<end>
+『<name>rec<$86><$20>over<$8D><$20>ed a<$7B><$20> lot <$A1><$20>of vi<$A2><$20>tality!!』<end>
 
 //POINTER #29 @ $1D57E - STRING #29 @ $1DB40
 
@@ -227,7 +227,7 @@ Narrator 『<$A4><$20>Both<$A5><$20> attacks cancelled out!!』<end>
 
 #WRITE(Ptr, $1D58C)
 //『あいての<$53><$20>霊<$0C><$20>気を<$0D><$20>吸<$23><$20>収した~っ!!』<end>
-『<name>absorbed <$00><$20>the o<$94><$20>ppon<$95><$20>ent <$96><$20>energy!』<end>
+『<name>absorbed t<$00><$20>he o<$94><$20>ppon<$95><$20>ent <$96><$20>energy!』<end>
 
 //POINTER #37 @ $1D58E - STRING #37 @ $1DC5A
 
@@ -407,7 +407,7 @@ Kurama 「Fl<$14><$20>owe<$15><$20>r Da<$16><$20>nc<$17><$20>e in<$18><$20> the 
 
 #WRITE(Ptr, $1D5C8)
 //『<$4A><$20>魔<$09><$20>界のオジギソウを<$24><$20>召<$A1><$20>喚した!!』<end>
-『<name>sum<$2A><$20>mon<$A1><$20>ed a M<$83><$20>akai<$84><$20> mimosa!!』<end>
+『<name>sum<$2A><$20>mo<$A1><$20>ned a <$83><$20>Maka<$84><$20>i mimosa!!』<end>
 
 //POINTER #67 @ $1D5CA - STRING #67 @ $1E02E
 
@@ -979,7 +979,7 @@ Karasu 「<$EB><$20>Hand G<$EC><$20>renade」<end>
 
 #WRITE(Ptr, $1D686)
 //<$D7><$10><$D7><$10><$D7><$10><$D7><$10><$D7><$10> <$83><$20>閃<$84><$20>光<$85><$20>弾<end>
-Karas<$F4><$20>u「Flas<$F5><$20>h Bomb<$F6><$20>」<end>
+Karasu <$F4><$20>「Flash<$F5><$20> Bomb<$F6><$20>」<end>
 
 //POINTER #162 @ $1D688 - STRING #162 @ $1EB80
 
