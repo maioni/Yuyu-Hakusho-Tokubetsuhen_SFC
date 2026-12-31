@@ -73,12 +73,9 @@ Dates are commit dates; the PT-BR work before 2026-11-05 happened outside git (t
 - Idea on hold: smaller voice blocks (`MAXB=4`) to halve the 2-3 frame hiccups.
 
 ## Open items
-1. **Tutorial 4th line glitch** (all dialogue boxes): the 4th text line shows a horizontal line through the letters. The original also has 4-line pages (25 pages with 3 `<line>`); the box clears 0x1000 bytes (4 lines x 64 tiles). Suspect: the dialog tilemap (`serifu_map.bin`) rows or the tile offset of line 4. Next step: compare rendered VRAM of line 4 against the map.
-2. **PRESS START / PRESSIONE START** should look the same in both versions (size, font, position). Find where the text is stored first (blinking DMA to VRAM `$6220`, see SPEC).
-3. Title element positions differ between EN and PT (logo, banner, press start); user noticed, wants them aligned.
-4. "Mine of the Ruler" / "Mina do Dominador" ruby overlap.
+1-4. Done (v13.3, 2026-12-31): 4th dialogue line no longer happens, title aligned, Ruler Mine ruby fixed in v12.6. See `docs/GLITCHES.md`.
 5. Visual check in game of the 26 romaji lines changed (Rose Whip, Yo-Yo, bombs, Bui, Kamiya, Hagiri, Sensui).
-6. Black screen after the Sensui demo / ending FIM screen (to investigate).
+6. Done (2026-12-31): no black screen found. To jump to the ending: `$00=$10`, `$02=0`, `$04=2` from the main menu (`$04`: 0 opening, 4 move demo, 6 Tournament result).
 7. Done (2026-12-30): orbs confirmed in game. They show up in the middle sphere, go to whoever lands the next hit, and are used with Y or A with no direction held. Round / square: HP +23% / +29% of full life, BP part / all of the stance, MP about +6 / +9.
 8. Open glitches (list in `docs/GLITCHES.md`; add every new one found during any analysis).
 9. User actions: delete remote branch `ptbr-translation`; decide what to do with the old `...-main` folder (never delete without explicit confirmation).
