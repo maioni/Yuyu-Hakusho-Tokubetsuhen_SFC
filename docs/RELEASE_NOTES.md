@@ -13,10 +13,11 @@ Tag sugerida: `ptBR-vX.Y` / `enUS-vX.Y`; anexe o `.ips` correspondente (`ptBR/pa
 - Em inglês, "If you" e "of your" separados no resultado do Torneio. / English Tournament result: "If you" and "of your" are properly spaced.
 - Tela de título: PRESSIONE START na mesma altura do PRESS START. / Title screen: the Portuguese PRESSIONE START sits at the same height as the English one.
 - Romaji das falas que começam com o nome do lutador recalculado para todos os nomes (21 falas), como "yōryoku taka". / Romaji on lines starting with the fighter's name recalculated for every name (21 lines), such as "yōryoku taka".
+- Nomes de golpe como "Dance of Death" centralizados na caixa, com a leitura também no centro (33 falas por idioma). / Move names such as "Dance of Death" are now centered in the box, reading included (33 lines per language).
 - "Karasu 「" com espaço na Bomba de Luz; endereço do YouTube na introdução sem vãos. / Space before the Flash Bomb line; no gaps in the YouTube address in the intro.
 - Soma de verificação da ROM corrigida (estava errada na v13.2, sem efeito no jogo). / ROM checksum fixed (wrong in v13.2, no effect on the game).
 - Os arquivos do MSU-1 são os mesmos da v12.5. Testado só no Snes9x. / The MSU-1 files are the same as in v12.5. Tested in Snes9x only.
-- Ferramentas / tools: `tools/textos_v133.py`, `tools/title_v133.py`, `tools/abertura_v133.py`, `tools/ponto_v133.py`, `tools/ruby/nomes_v133.py`, `tools/checksum.py`.
+- Ferramentas / tools: `tools/textos_v133.py`, `tools/title_v133.py`, `tools/abertura_v133.py`, `tools/ponto_v133.py`, `tools/ruby/nomes_v133.py`, `tools/ruby/centro_v133.py`, `tools/checksum.py`.
 
 ### ptBR-v13.2 / enUS-v13.2
 - Resultado do Torneio: "Nível B" sai inteiro em verde e os pontos ficam alinhados. Em inglês, a letra do Rank não fica mais escondida atrás dos números. / Tournament result: the Rank letter is no longer hidden behind the points; in Portuguese, the level is fully green and the points are aligned.

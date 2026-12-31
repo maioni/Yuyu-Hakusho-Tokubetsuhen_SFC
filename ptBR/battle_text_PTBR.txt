@@ -443,7 +443,7 @@ Kurama 「Haaa!!」<end>
 
 #WRITE(Ptr, $1D5D4)
 //<$D7><$10><$D7><$10><$D7><$10><$D7><$10><$4B><$20>夢<$13><$20>幻<$08><$20>花の<$08><$20>花<$42><$20>粉<end>
-             <$15><$20>Pól<$BC><$20>en da Flor Onírica<end>
+             Pólen da<$15><$20> Fl<$BC><$20>or Onírica<end>
 
 //POINTER #73 @ $1D5D6 - STRING #73 @ $1E0E6
 
@@ -551,7 +551,7 @@ Hiei 「Hmpf...」<end>
 
 #WRITE(Ptr, $1D5F8)
 //<$D7><$10><$D7><$10><$D7><$10><$D7><$10> 16<$09><$20>回<$A7><$20>斬り!!!<end>
-                    <$CD><$20>16 Co<$CE><$20>rtes!!!<end>
+                   16<$CD><$20> Cort<$CE><$20>es!!!<end>
 
 //POINTER #91 @ $1D5FA - STRING #91 @ $1E30C
 
@@ -575,7 +575,7 @@ Hiei 「<$02><$20>Chamas Mortais」<end>
 
 #WRITE(Ptr, $1D600)
 //<$D7><$10><$D7><$10><$D7><$10><$D7><$10> <$53><$20>霊<$D7><$10><$15><$20>光<$D7><$10><$32><$20>弾<end>
-               <$00><$20>  Onda<$0C><$20> Esp<$0D><$20>iritual<end>
+                 <$00><$20>Onda E<$0C><$20>spir<$0D><$20>itual<end>
 
 //POINTER #95 @ $1D602 - STRING #95 @ $1E382
 
@@ -593,7 +593,7 @@ Genkai 「<$00><$20>Espelh<$0C><$20>o de <$2C><$20>Luz <$2D><$20>Espi<$0B><$20>r
 
 #WRITE(Ptr, $1D606)
 //<$D7><$10><$D7><$10><$D7><$10><$D7><$10><$D7><$10> <$53><$20>霊<$D7><$10><$0B><$20>丸<end>
-                      <$00><$20>Rei Ga<$01><$20>n<end>
+                     <$00><$20>  Rei G<$01><$20>an<end>
 
 //POINTER #98 @ $1D608 - STRING #98 @ $1E3DA
 
@@ -1037,7 +1037,7 @@ Karasu 「Haa!」<end>
 
 #WRITE(Ptr, $1D69A)
 //<$D7><$10><$D7><$10><$D7><$10><$D7><$10><$D7><$10> <$20><$20>死の<$4A><$20>舞い<end>
-                 <$D5><$20>Dança<$DA><$20> da <$DB><$20>Morte<end>
+                  D<$D5><$20>ança<$DA><$20> da <$DB><$20>Morte<end>
 
 //POINTER #172 @ $1D69C - STRING #172 @ $1EC9E
 
@@ -1139,7 +1139,7 @@ Bui 「Haa!!」<end>
 
 #WRITE(Ptr, $1D6BC)
 //<$D7><$10><$D7><$10><$D7><$10><$D7><$10><$D7><$10> <$38><$20>怒<$D7><$10><$18><$20>号<end>
-                 <$87><$20>Rugido de Fúria<end>
+                 Rugid<$87><$20>o de Fúria<end>
 
 //POINTER #189 @ $1D6BE - STRING #189 @ $1EEA8
 
@@ -1151,7 +1151,7 @@ Bui 「Haa!!」<end>
 
 #WRITE(Ptr, $1D6C0)
 //<$D7><$10><$D7><$10><$D7><$10><$D7><$10><$D7><$10><$86><$20>護<$87><$20>身オ－ラ<end>
-                 <$36><$20>Aura d<$69><$20>e Def<$6A><$20>esa<end>
+                 <$36><$20> Aura <$69><$20>de Def<$6A><$20>esa<end>
 
 //POINTER #191 @ $1D6C2 - STRING #191 @ $1EEDC
 
@@ -1217,13 +1217,13 @@ Toguro 「Volto <$F9><$20>ao nor<$FA><$20>mal sempre...」<end>
 
 #WRITE(Ptr, $1D6D6)
 //<$D7><$10><$D7><$10><$D7><$10><$D7><$10><$D7><$10> <$A7><$20>擬<$D7><$10><$2F><$20>態<end>
-                    <$DC><$20>Forma Falsa<end>
+                    Fo<$DC><$20>rma Falsa<end>
 
 //POINTER #202 @ $1D6D8 - STRING #202 @ $1F046
 
 #WRITE(Ptr, $1D6D8)
 //<$D7><$10><$D7><$10><$D7><$10><$D7><$10><$D7><$10> <$C7><$20>護<$D7><$10><$2F><$20>態<end>
-                <$90><$20>Forma Defensiva<end>
+                Forma<$90><$20> Defensiva<end>
 
 //POINTER #203 @ $1D6DA - STRING #203 @ $1F05E
 
@@ -1247,25 +1247,25 @@ Toguro 「Kukuku... Meu <$8E><$20>coraç<$8F><$20>ão está aqui...」<end>
 
 #WRITE(Ptr, $1D6E0)
 //<$D7><$10><$D7><$10><$D7><$10><$D7><$10><$D7><$10><$3F><$20>爆<$3A><$20>肉<$15><$20>鋼<$2F><$20>体<end>
-         <$20><$20>   Corp<$85><$20>o de Aç<$0C><$20>o <$86><$20>Explosivo<end>
+            C<$20><$20>orpo <$85><$20>de Aço <$0C><$20>Exp<$86><$20>losivo<end>
 
 //POINTER #207 @ $1D6E2 - STRING #207 @ $1F0EC
 
 #WRITE(Ptr, $1D6E2)
 //<$D7><$10><$D7><$10><$D7><$10><$D7><$10><$D7><$10> <$38><$20>怒<$D7><$10><$18><$20>号<end>
-                 <$87><$20>Rugido de Fúria<end>
+                 Rugid<$87><$20>o de Fúria<end>
 
 //POINTER #208 @ $1D6E4 - STRING #208 @ $1F104
 
 #WRITE(Ptr, $1D6E4)
 //<$D7><$10><$D7><$10><$D7><$10><$D7><$10><$D7><$10> <$0F><$20>空<$D7><$10><$11><$20>拳<end>
-                    <$51><$20>Pun<$08><$20>ho Vazio<end>
+                    Pun<$51><$20>ho<$08><$20> Vazio<end>
 
 //POINTER #209 @ $1D6E6 - STRING #209 @ $1F11C
 
 #WRITE(Ptr, $1D6E6)
 //<$D7><$10><$D7><$10><$D7><$10><$D7><$10><$D7><$10> <$20><$20>指<$D7><$10><$32><$20>弾<end>
-                 <$39><$20>Disp<$0D><$20>aro de Dedo<end>
+                 Dis<$39><$20>paro<$0D><$20> de Dedo<end>
 
 //POINTER #210 @ $1D6E8 - STRING #210 @ $1F134
 
@@ -1319,13 +1319,13 @@ Toguro 「80%!」<end>
 
 #WRITE(Ptr, $1D6F8)
 //<$D7><$10><$D7><$10><$D7><$10><$D7><$10><$D7><$10> <$22><$20>手<$D7><$10><$37><$20>刀<end>
-                    <$B4><$20>Golpe <$11><$20>de Mão<end>
+                    G<$B4><$20>olpe d<$11><$20>e Mão<end>
 
 //POINTER #219 @ $1D6FA - STRING #219 @ $1F240
 
 #WRITE(Ptr, $1D6FA)
 //<$D7><$10><$D7><$10><$D7><$10><$D7><$10><$D7><$10> <$20><$20>指<$D7><$10><$3C><$20>圧<end>
-                  <$5E><$20>Digit<$5F><$20>opressão<end>
+                  Di<$5E><$20>gitopr<$5F><$20>essão<end>
 
 //POINTER #220 @ $1D6FC - STRING #220 @ $1F258
 
@@ -1349,7 +1349,7 @@ Toguro 「80%!」<end>
 
 #WRITE(Ptr, $1D702)
 //<$D7><$10><$D7><$10><$D7><$10><$D7><$10><$D7><$10> <$0C><$20>奇<$45><$20>跡の<$30><$20>手<end>
-                 <$94><$20> Mã<$B5><$20>o Mila<$B6><$20>grosa<end>
+                  M<$94><$20>ão <$B5><$20>Milagr<$B6><$20>osa<end>
 
 //POINTER #224 @ $1D704 - STRING #224 @ $1F2BE
 
@@ -1457,7 +1457,7 @@ Hagiri 「<$39><$20>Cruz<$41><$20> da <$42><$20>Marc<$12><$20>a d<$44><$20>a Mor
 
 #WRITE(Ptr, $1D726)
 //<$D7><$10><$D7><$10><$D7><$10><$D7><$10><$D7><$10> <$0B><$20>岩<$D7><$10><$45><$20>石<end>
-                  <$01><$20>Tiro<$B5><$20> de Pedra<end>
+                  Ti<$01><$20>ro de<$B5><$20> Pedra<end>
 
 //POINTER #242 @ $1D728 - STRING #242 @ $1F520
 
@@ -1608,7 +1608,7 @@ Sensui 「<$30><$20>Chute<$31><$20> Cor<$39><$20>tant<$3A><$20>e: <$0D><$20>Cham
 
 #WRITE(Ptr, $1D758)
 //<$D7><$10><$D7><$10><$D7><$10><$D7><$10><$D7><$10><$0C><$20>気 <$15><$20>硬 <$B4><$20>銃<end>
-             <$94><$20>   Ar<$0C><$20>ma de<$21><$20> Ki Sólido<end>
+                Ar<$94><$20>ma de<$0C><$20> Ki <$21><$20>Sólido<end>
 
 //POINTER #267 @ $1D75A - STRING #267 @ $1F844
 
@@ -1620,7 +1620,7 @@ Sensui 「Tome isto!」<end>
 
 #WRITE(Ptr, $1D75C)
 //<$D7><$10><$D7><$10><$D7><$10><$D7><$10><$D7><$10><$2C><$20>聖 <$15><$20>光 <$0C><$20>気<end>
-           <$B8><$20>   Aura<$0C><$20> de<$94><$20> Luz Sagrada<end>
+              Aura<$B8><$20> de Lu<$0C><$20>z <$94><$20>Sagrada<end>
 
 //POINTER #269 @ $1D75E - STRING #269 @ $1F878
 
@@ -1662,19 +1662,19 @@ Yōko 「<$B9><$20>H<$84><$20>ora do castigo.」<end>
 
 #WRITE(Ptr, $1D76A)
 //<$D7><$10><$D7><$10><$D7><$10><$D7><$10> <$28><$20>樹<$4D><$20>妖<$20><$20>棘<$1F><$20>斬<$12><$20>撃<end>
-         <$3C><$20>Golpe<$3E><$20> de <$39><$20>Espi<$3F><$20>nhos<$40><$20> Arbóreos<end>
+         Go<$3C><$20>lpe <$3E><$20>de Es<$39><$20>pinh<$3F><$20>os A<$40><$20>rbóreos<end>
 
 //POINTER #276 @ $1D76C - STRING #276 @ $1F956
 
 #WRITE(Ptr, $1D76C)
 //<$D7><$10><$D7><$10><$D7><$10> <$BA><$20>浮<$4D><$20>葉<$08><$20>科の<$4A><$20>魔<$09><$20>界<$25><$20>植<$44><$20>物<end>
-    <$E5><$20>Planta<$E6><$20> do<$E7><$20> Mak<$CD><$20>ai d<$E8><$20>e fol<$E4><$20>has<$E9><$20> fl<$EA><$20>utuantes<end>
+    P<$E5><$20>lanta <$E6><$20>do <$E7><$20>Maka<$CD><$20>i de <$E8><$20>folha<$E4><$20>s <$E9><$20>flut<$EA><$20>uantes<end>
 
 //POINTER #277 @ $1D76E - STRING #277 @ $1F97E
 
 #WRITE(Ptr, $1D76E)
 //<$D7><$10><$D7><$10><$D7><$10><$D7><$10><$CA><$20>薬<$4D><$20>妖<$2E><$20>草の<$08><$20>花<$42><$20>粉<end>
-   <$BB><$20> Pólen <$93><$20>da <$3B><$20>Erva<$15><$20> Me<$BC><$20>dicinal Demoníaca<end>
+    Pólen da<$BB><$20> Erva<$93><$20> Me<$3B><$20>dici<$15><$20>na<$BC><$20>l Demoníaca<end>
 
 //POINTER #278 @ $1D770 - STRING #278 @ $1F99E
 
